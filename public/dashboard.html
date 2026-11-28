@@ -605,6 +605,58 @@ details.fold > summary .count { font-size: 0.8125rem; letter-spacing: 0; text-tr
 .wkt-anytime { margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--border); }
 .wkt-anytime .eyebrow { margin: 0 0 4px; font-size: 0.6875rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--faint); }
 
+/* Today card looks (preview) */
+.tl-switch { display: flex; gap: 0; margin: 0 0 10px; border: 1px solid var(--border); border-radius: 999px; overflow: hidden; }
+.tl-switch button { flex: 1; min-height: 40px; border: 0; border-left: 1px solid var(--border); background: none; color: var(--muted); font-size: 0.8125rem; font-weight: 600; cursor: pointer; }
+.tl-switch button:first-child { border-left: 0; }
+.tl-switch button[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); }
+.tl-card { width: 100%; box-sizing: border-box; background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 14px 16px 12px; margin-bottom: 10px; }
+.tl-head { display: flex; align-items: baseline; gap: 8px; margin-bottom: 6px; }
+.tl-h { font-size: 1.125rem; font-weight: 700; color: var(--text); }
+.tl-count { font-size: 0.8125rem; color: var(--faint); margin-right: auto; font-variant-numeric: tabular-nums; }
+.tl-eyebrow { display: flex; gap: 6px; align-items: baseline; margin: 14px 0 2px; font-size: 0.6875rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--faint); }
+.tl-eyebrow span { font-weight: 500; letter-spacing: 0; }
+.tl-title { min-width: 0; color: var(--text); font-size: 0.9375rem; line-height: 1.35; }
+.tl-time { flex: 0 0 auto; margin-left: auto; font-size: 0.8125rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.tl-from { flex: 0 0 auto; font-size: 0.75rem; color: var(--faint); }
+.tl-tag { flex: 0 0 auto; font-size: 0.6875rem; font-weight: 600; padding: 1px 7px; border-radius: 999px; background: var(--chip); color: var(--muted); }
+.tl-card .done .tl-title { color: var(--faint); text-decoration: line-through; }
+.tl-card .ev .tl-title { color: var(--body); }
+.tl-glance { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--border); }
+.tl-glance p { margin: 0 0 2px; font-size: 0.8125rem; line-height: 1.45; color: var(--muted); }
+.tl-acts { padding: 0 0 10px 28px; }
+.tl-acts .cap-seg { max-width: none; margin-top: 0; }
+.tl-acts .cap-pill { min-height: 40px; }
+/* A: compact */
+.tl-a-item { border-top: 1px solid var(--hair, var(--border)); }
+.tl-a-item:first-of-type { border-top: 0; }
+.tl-a-main { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 46px; padding: 0; border: 0; background: none; text-align: left; font: inherit; color: inherit; cursor: pointer; }
+.tl-a-main .tl-title { flex: 1 1 auto; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tl-a-main .wkt-box { margin-top: 0; }
+.tl-a-item.open .tl-title { white-space: normal; }
+.tl-a .tl-time { margin-left: 0; min-width: 2.6em; text-align: right; }
+/* B: list */
+.tl-b-item { display: flex; gap: 10px; align-items: flex-start; padding: 10px 0; border-top: 1px solid var(--hair, var(--border)); }
+.tl-b-item:first-of-type { border-top: 0; }
+.tl-b-item > .cap-pill { align-self: center; min-height: 40px; }
+.tl-b-body { flex: 1 1 auto; min-width: 0; }
+.tl-b-body .tl-title { font-weight: 500; }
+.tl-sub { margin-top: 1px; font-size: 0.75rem; color: var(--faint); font-variant-numeric: tabular-nums; }
+.tl-b .cap-seg { max-width: none; margin-top: 8px; border-color: var(--hair, var(--border)); }
+.tl-b .cap-seg button { min-height: 40px; color: var(--muted); }
+/* C: grouped */
+.tl-c-group + .tl-c-group { margin-top: 2px; }
+.tl-c-item { display: flex; align-items: center; gap: 4px; min-height: 46px; }
+.tl-c-check { flex: 0 0 auto; display: grid; place-items: center; width: 40px; height: 44px; margin-left: -10px; padding: 0; border: 0; background: none; cursor: pointer; }
+.tl-c-check .wkt-box { margin-top: 0; }
+.tl-c-body { flex: 1 1 auto; min-width: 0; display: flex; gap: 6px; align-items: center; }
+.tl-c-more { flex: 0 0 auto; width: 40px; height: 44px; margin-right: -10px; border: 0; background: none; color: var(--faint); font-size: 1.25rem; line-height: 1; cursor: pointer; border-radius: 10px; }
+.tl-c-more[aria-expanded="true"] { color: var(--accent); }
+.tl-c-more-row { display: flex; gap: 8px; padding: 0 0 10px 30px; }
+.tl-c-more-row button { flex: 1; min-height: 40px; border: 1px solid var(--border); border-radius: 999px; background: none; color: var(--text); font-size: 0.8125rem; font-weight: 500; cursor: pointer; }
+.tl-c-more-row button:active, .tl-c-more-row button:focus-visible { background: var(--chip); }
+.tl-c .tl-time { margin-left: 0; }
+
 .wkt-more { margin: 12px 0; }
 .wkt-more > summary { cursor: pointer; font-weight: 700; color: var(--primary); min-height: 44px; display: flex; align-items: center; }
 .wkt-more .card { margin: 8px 0; }
@@ -4151,7 +4203,9 @@ Rules:
         case 'status': setTask(id, { status: el.dataset.to }); break;
         case 'to-today': moveTo(id, today()); break;
         case 'to-tomorrow': moveTo(id, addDays(today(), 1)); break;
-        case 'cap': capApply(id, el.dataset.to); break;
+        case 'cap': tlOpen = null; capApply(id, el.dataset.to); break;
+        case 'tl-open': tlOpen = tlOpen === id ? null : id; render(); break;
+        case 'tlook': ui.todayLook = el.dataset.to; tlOpen = null; saveUi(); render(); break;
         case 'drop': setTask(id, { status: 'dropped', droppedAt: Date.now() }); break;
         // Delete: hides the task everywhere, removes its calendar block, and keeps a tombstone (status dropped)
         // so email, school and life-admin scanners never re-add it. Undo restores it exactly.
@@ -6782,24 +6836,83 @@ Rules:
     if (free >= 20) lines.push(`About ${minLabel(Math.round(free / 15) * 15)} of free time before wind-down.`);
     return todayDayCardHtml(lines);
   }
-  // Today as a Week-style day card (same look as the Week tab), with the at-a-glance lines underneath.
+  // Today card: three looks to compare (preview). ?look=a|b|c or the switcher picks one; saved in ui.todayLook.
+  const TL_LOOKS = [['a', 'Compact'], ['b', 'List'], ['c', 'Grouped']];
+  let tlOpen = null, tlQ = false;
+  function tLook() {
+    if (!tlQ) { tlQ = true; const q = new URLSearchParams(location.search).get('look'); if (q && TL_LOOKS.some(([k]) => k === q)) { ui.todayLook = q; saveUi(); } }
+    return TL_LOOKS.some(([k]) => k === ui.todayLook) ? ui.todayLook : 'a';
+  }
+  const tlFrom = t => {
+    if (!t.date || t.date >= today()) return '';
+    const d = parseYmd(t.date), age = (parseYmd(today()) - d) / 864e5;
+    return age < 7 ? d.toLocaleDateString('en-US', { weekday: 'short' }) : d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+  };
+  const tlTime = s => esc(String(s || '').replace(/\s*([AP])M$/i, (m, a) => a.toLowerCase() === 'a' ? 'a' : 'p').replace(':00', ''));
+  const tlCat = c => esc((CATS[c] || CATS.home).label);
+  const tlOff = t => t.status === 'done' || t.who === 'omar';
+  const tlCapOpen = t => `<div class="tl-acts">${capHtml(t)}</div>`;
+  // A: one line per item, tap the row to open the capsule under it.
+  function tlRowA(e) {
+    if (e.ev) return `<div class="tl-a-item ev"><div class="tl-a-main"><span class="wkt-box cal" aria-hidden="true"></span><span class="tl-title">${esc(e.ev.title || '(No title)')}</span><span class="tl-time">${tlTime(evTime(e.ev))}</span></div></div>`;
+    const t = e.t, open = tlOpen === t.id, from = tlFrom(t), done = t.status === 'done';
+    return `<div class="tl-a-item ${done ? 'done' : ''} ${open ? 'open' : ''}">
+      <button type="button" class="tl-a-main" data-act="tl-open" data-id="${esc(t.id)}" aria-expanded="${open}">
+        <span class="wkt-box ${done ? 'on' : ''}" aria-hidden="true"></span>
+        <span class="tl-title">${esc(t.title)}</span>
+        ${t.who === 'omar' && !done ? '<span class="tl-tag">Omar</span>' : ''}${from ? `<span class="tl-from" title="Carried over">↻ ${esc(from)}</span>` : ''}
+        ${t.time ? `<span class="tl-time">${tlTime(t.time)}</span>` : ''}
+      </button>${open ? tlCapOpen(t) : ''}</div>`;
+  }
+  // B: two lines, a quiet detail line under the title, the slim capsule always there.
+  function tlRowB(e) {
+    if (e.ev) return `<div class="tl-b-item ev"><span class="wkt-box cal" aria-hidden="true"></span><div class="tl-b-body"><div class="tl-title">${esc(e.ev.title || '(No title)')}</div><div class="tl-sub">${esc(evTime(e.ev))} · Calendar</div></div></div>`;
+    const t = e.t, from = tlFrom(t), done = t.status === 'done';
+    const sub = [t.time ? esc(t.time) : '', from ? `from ${esc(from)}` : '', t.status === 'doing' ? 'in progress' : '', tlCat(t.category)].filter(Boolean).join(' · ');
+    return `<div class="tl-b-item ${done ? 'done' : ''}"><span class="wkt-box ${done ? 'on' : ''}" aria-hidden="true"></span>
+      <div class="tl-b-body"><div class="tl-title">${esc(t.title)}</div><div class="tl-sub">${sub}</div>${tlOff(t) ? '' : capHtml(t)}</div>${tlOff(t) ? capHtml(t) : ''}</div>`;
+  }
+  // C: grouped by part of day; the circle is Done, ⋯ holds Tomorrow, Let go and Omar.
+  function tlRowC(e) {
+    if (e.ev) return `<div class="tl-c-item ev"><span class="tl-c-check"><span class="wkt-box cal" aria-hidden="true"></span></span><div class="tl-c-body"><span class="tl-title">${esc(e.ev.title || '(No title)')}</span></div><span class="tl-time">${tlTime(evTime(e.ev))}</span></div>`;
+    const t = e.t, open = tlOpen === t.id, done = t.status === 'done', omar = t.who === 'omar' && !done, name = esc(t.title), id = esc(t.id);
+    const more = open ? `<div class="tl-c-more-row">${(omar ? [['todo', 'Back to me']] : [['tomorrow', 'Tomorrow'], ['letgo', 'Let go'], ['omar', 'Omar']]).map(([k, l]) =>
+      `<button type="button" data-act="cap" data-to="${k}" data-id="${id}" aria-label="${l}: ${name}">${l}</button>`).join('')}</div>` : '';
+    return `<div class="tl-c-item ${done ? 'done' : ''} ${open ? 'open' : ''}">
+      <button type="button" class="tl-c-check" data-act="cap" data-to="${done ? 'todo' : 'done'}" data-id="${id}" aria-label="${done ? 'Reopen' : 'Done'}: ${name}"><span class="wkt-box ${done ? 'on' : ''}" aria-hidden="true"></span></button>
+      <div class="tl-c-body"><span class="tl-title">${name}</span>${omar ? '<span class="tl-tag">Omar</span>' : ''}</div>
+      ${t.time ? `<span class="tl-time">${tlTime(t.time)}</span>` : ''}
+      ${done ? '' : `<button type="button" class="tl-c-more" data-act="tl-open" data-id="${id}" aria-expanded="${open}" aria-label="More for ${name}">⋯</button>`}
+    </div>${more}`;
+  }
   function todayDayCardHtml(lines) {
-    const td = today(), w = wxDay(td), { carry } = views();
+    const td = today(), w = wxDay(td), { carry } = views(), look = tLook();
     const base = Object.values(S.tasks).filter(t => t.date === td && (isOpen(t) || t.status === 'done'));
     const items = [...carry, ...base].sort(byTime);
-    const timed = items.filter(t => timeMin(t.time) < 9998), anytime = items.filter(t => !(timeMin(t.time) < 9998));
     const evs = eventsOn(td).filter(ev => !ev.allDay);
-    const rows = [
-      ...evs.map(ev => ({ m: evMin(ev), html: `<div class="week-line"><span class="dot cal"></span><span>${srcIcon(ev)} ${esc(evTime(ev))} ${esc(ev.title || '(No title)')}</span></div>` })),
-      ...timed.map(t => ({ m: timeMin(t.time), html: wktRow(t, true) }))
-    ].sort((a, b) => a.m - b.m).map(r => r.html).join('');
-    const anyHtml = anytime.length ? `<div class="wkt-anytime"><p class="eyebrow">Anytime</p>${anytime.map(t => wktRow(t, true)).join('')}</div>` : '';
-    const empty = !rows && !anyHtml ? '<div class="muted">Nothing planned</div>' : '';
-    return `<div class="wkt-cards"><div class="week-day is-today rit-brief">
-      <div class="week-day-title"><span class="wkt-dname">Today</span><span class="week-tools">${w ? `<span class="wx-chip">${esc(wxShort(w))}</span>` : ''}</span></div>
-      ${rows}${anyHtml}${empty}
-      <div class="wkt-glance">${lines.map(l => `<p class="muted">${esc(l)}</p>`).join('')}</div>
-    </div></div>`;
+    const ents = [...evs.map(ev => ({ ev, m: evMin(ev) })), ...items.map(t => ({ t, m: timeMin(t.time) }))].sort((a, b) => a.m - b.m);
+    const timed = ents.filter(e => e.m < 9998), anytime = ents.filter(e => !(e.m < 9998));
+    let body = '';
+    if (look === 'c') {
+      const groups = [['Carried over', e => e.t && tlFrom(e.t)], ['Morning', e => e.m < 720], ['Afternoon', e => e.m < 1020], ['Evening', e => e.m < 9998], ['Anytime', () => true]];
+      const left = [...ents];
+      body = groups.map(([label, test]) => {
+        const g = left.filter(test); g.forEach(e => left.splice(left.indexOf(e), 1));
+        return g.length ? `<section class="tl-c-group"><p class="tl-eyebrow">${label}<span>${g.length}</span></p>${g.map(tlRowC).join('')}</section>` : '';
+      }).join('');
+    } else {
+      const row = look === 'a' ? tlRowA : tlRowB;
+      body = timed.map(row).join('') + (anytime.length ? `<p class="tl-eyebrow">Anytime</p>${anytime.map(row).join('')}` : '');
+    }
+    const left = items.filter(isOpen).length;
+    const empty = !ents.length ? '<div class="muted">Nothing planned</div>' : '';
+    const switcher = `<div class="tl-switch" role="group" aria-label="Preview a look for Today">${TL_LOOKS.map(([k, l]) =>
+      `<button type="button" data-act="tlook" data-to="${k}" aria-pressed="${k === look}">${l}</button>`).join('')}</div>`;
+    return `${switcher}<div class="tl-card tl-${look}">
+      <div class="tl-head"><span class="tl-h">Today</span><span class="tl-count">${left} left</span>${w ? `<span class="wx-chip">${esc(wxShort(w))}</span>` : ''}</div>
+      ${body}${empty}
+      <div class="tl-glance">${lines.map(l => `<p>${esc(l)}</p>`).join('')}</div>
+    </div>`;
   }
   function eveningHtml() {
     const parts = [];
