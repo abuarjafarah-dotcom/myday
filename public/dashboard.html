@@ -1600,6 +1600,7 @@ input, select, textarea { font-size: max(16px, 1rem); }
   KINDS.forEach(k => { if (!S[k] || typeof S[k] !== 'object') S[k] = {}; });
   let pending = lsGet(LS.pending, {});           // "kind/id" -> object | null (delete), survives reloads until synced
   let ui = Object.assign({ tab: 'home', sub: 'plan', open: {}, showDone: false, wkView: 'cards', wkDay: 0, energy: 'today' }, lsGet(LS.ui, {}));
+  { const q = new URLSearchParams(location.search).get('look'); if (/^[abc]$/.test(q || '')) Object.assign(ui, { tab: 'schedule', sub: 'plan', ritual: 'day', ritualAt: Date.now(), todayLook: q }); }
   if (['reset', 'sync', 'week', 'today'].includes(ui.sub)) { ui.sub = 'plan'; ui.ritual = 'week'; }   // Week now lives in Plan
   if (!['plan', 'recap'].includes(ui.sub)) ui.sub = 'plan';
   // Deep link from a store-arrival alert: /dashboard?tab=grocery&store=Costco opens that store's list.
