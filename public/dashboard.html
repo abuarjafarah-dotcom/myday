@@ -1273,6 +1273,38 @@ input, select, textarea { font-size: max(16px, 1rem); }
 .sp-pick { background: var(--card); border: 1.5px solid var(--hair); border-radius: 12px; aspect-ratio: 1; display: grid; place-items: center; cursor: pointer; padding: 0; min-height: 44px; }
 .sp-pick[aria-pressed="true"] { border-color: var(--accent); }
 @media (prefers-reduced-motion: reduce) { .sp-card, .sp-meter i { transition: none; } }
+/* Projects: three pinned spaces as cards, the rest as slim rows, finished and archived spaces in one fold */
+@media (max-width: 639px) { .sp-grid.pinned > .sp-card:first-child { grid-column: 1 / -1; } }
+.sp-pin { position: relative; z-index: 1; width: 36px; height: 36px; border: 0; background: none; border-radius: 10px; display: grid; place-items: center; color: var(--faint); cursor: pointer; flex: none; padding: 0; }
+.sp-pin svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.sp-pin[aria-pressed="true"] { color: var(--accent); }
+.sp-pin[aria-pressed="true"] svg { fill: currentColor; }
+.sp-card .sp-pin { position: absolute; top: 6px; right: 6px; }
+.sp-rows-h { display: flex; justify-content: space-between; align-items: baseline; margin: 16px 0 6px; }
+.sp-rows-h h3 { font-size: 0.75rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 600; margin: 0; }
+.sp-rows { background: var(--card); border: 1px solid var(--hair); border-radius: 16px; overflow: hidden; margin-bottom: 10px; }
+.sp-rows > * + * { border-top: 1px solid var(--hair); }
+.sp-row { position: relative; display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 4px 6px 4px 12px; }
+.sp-row .sp-open { border-radius: 0; }
+.sp-row .sp-doodle { margin-left: -2px; }
+.sp-row-name { flex: 1 1 auto; min-width: 0; font-size: 0.9375rem; font-weight: 600; color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sp-row-meta { display: flex; align-items: center; gap: 6px; font-size: 0.8125rem; color: var(--muted); font-variant-numeric: tabular-nums; flex: none; }
+.sp-mini { width: 36px; height: 4px; border-radius: 99px; background: var(--soft); overflow: hidden; display: inline-block; }
+.sp-mini i { display: block; height: 100%; background: var(--accent); border-radius: 99px; }
+.sp-row .mini { position: relative; z-index: 1; }
+.sp-top-r { display: flex; align-items: center; gap: 6px; font-size: 0.8125rem; color: var(--muted); }
+.sp-top-btn { display: inline-flex; align-items: center; gap: 6px; background: none; border: 1px solid var(--border); color: var(--text); border-radius: 999px; min-height: 36px; padding: 0 12px; font-size: 0.8125rem; font-weight: 600; cursor: pointer; }
+.sp-top-btn svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.sp-top-btn[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); }
+.sp-top-btn[aria-pressed="true"] svg { fill: currentColor; }
+.sp-arch { margin: 0; }
+.sp-arch > summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; min-height: 44px; font-size: 0.75rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+.sp-arch > summary::-webkit-details-marker { display: none; }
+.sp-arch > summary::after { content: '▾'; font-size: 0.875rem; margin-left: 8px; }
+.sp-arch[open] > summary::after { content: '▴'; }
+.sp-arch > summary .sp-count { margin-left: auto; letter-spacing: 0; text-transform: none; font-weight: 500; }
+.sp-arch .sp-rows { margin: 4px 0 12px; }
+.done-proj .dp-open { background: none; border: 0; padding: 0; text-align: left; color: inherit; font: inherit; cursor: pointer; min-height: 44px; flex: 1 1 auto; min-width: 0; }
 .hh-sub { font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin: 4px 0 6px; display: flex; justify-content: space-between; gap: 12px; }
 </style>
 </head>
@@ -1459,20 +1491,23 @@ input, select, textarea { font-size: max(16px, 1rem); }
   <div id="spacesView"></div>
   <div id="projectsHome">
   <div class="card">
-    <h2>Completed</h2>
-    <div id="doneProjectsList"></div>
-    <div class="add-row">
-      <input type="text" id="plName" data-enter="proj-log" placeholder="Log something you did, e.g. Apple picking">
-      <input type="date" id="plDate" aria-label="Date it happened">
-      <button class="btn-add" data-act="proj-log">Add</button>
-    </div>
-  </div>
-  <div class="card">
     <h2>Ideas</h2>
     <div id="ideasList"></div>
     <div class="add-row">
       <input type="text" id="niText" data-enter="add-idea" placeholder="Something to remember, not a task">
     </div>
+  </div>
+  <div class="card">
+    <details class="sp-arch" id="spArch">
+      <summary><span>Archived</span><span class="sp-count" id="spArchCount"></span></summary>
+      <div id="archivedSpaces"></div>
+      <div id="doneProjectsList"></div>
+      <div class="add-row">
+        <input type="text" id="plName" data-enter="proj-log" placeholder="Log something you did, e.g. Apple picking">
+        <input type="date" id="plDate" aria-label="Date it happened">
+        <button class="btn-add" data-act="proj-log">Add</button>
+      </div>
+    </details>
   </div>
   </div>
 </section>
@@ -3042,19 +3077,88 @@ Rules:
   function renderProjects() {
     const view = $('spacesView'); if (!view) return;
     let p = ui.space && S.projects[ui.space];
-    if (ui.space && (!p || p.status === 'done' || p.status === 'archived')) { ui.space = null; p = null; saveUi(); }
+    if (ui.space && !p) { ui.space = null; p = null; saveUi(); }
     const home = $('projectsHome'); if (home) home.classList.toggle('hidden', !!p);
     view.innerHTML = p ? spDetailHtml(p) : spGridHtml();
+    spRenderArchived();
+  }
+
+  // Pins: meta.spacePins holds the ids she pinned, oldest first, at most three. Until she pins one,
+  // the three spaces with the most recent activity show as cards.
+  const SP_PIN_MAX = 3;
+  const spPinSvg = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/></svg>';
+  function spActivity(p) {
+    let at = Math.max(p.updatedAt || 0, p.createdAt || 0, p.reopenedAt || 0);
+    for (const t of spSteps(p)) at = Math.max(at, t.updatedAt || 0, t.completedAt || 0, t.createdAt || 0);
+    return at;
+  }
+  function spPinnedIds() {
+    const active = spActive(); const ids = new Set(active.map(p => p.id));
+    const saved = meta().spacePins;
+    if (Array.isArray(saved)) return saved.filter(id => ids.has(id)).slice(-SP_PIN_MAX);
+    return active.map(p => [p.id, spActivity(p)]).sort((a, b) => b[1] - a[1]).slice(0, SP_PIN_MAX).map(x => x[0]);
+  }
+  function spTogglePin(id) {
+    const p = S.projects[id]; if (!p) return;
+    const before = meta().spacePins;
+    const cur = spPinnedIds();
+    let next, msg;
+    if (cur.includes(id)) { next = cur.filter(x => x !== id); msg = `Unpinned ${spName(p)}`; }
+    else {
+      next = [...cur, id]; msg = `Pinned ${spName(p)}`;
+      if (next.length > SP_PIN_MAX) { const out = S.projects[next.shift()]; if (out) msg += `. ${spName(out)} moved to the list`; }
+    }
+    setMeta({ spacePins: next });
+    toast(msg, () => setMeta({ spacePins: Array.isArray(before) ? before : null }));
+  }
+  function spProgress(p) {
+    const steps = spSteps(p);
+    if (steps.length) return [steps.filter(t => t.status === 'done').length, steps.length];
+    const items = p.items || [];
+    return items.length ? [items.filter(i => i.done).length, items.length] : null;
+  }
+  function spRowHtml(p, right) {
+    const name = spName(p), pr = spProgress(p);
+    return `<div class="sp-row">
+      <button class="sp-open" data-act="sp-open" data-id="${esc(p.id)}" aria-label="Open ${esc(name)}"></button>
+      ${spSvg(spDoodleKey(p), 28)}
+      <span class="sp-row-name">${esc(name)}</span>
+      ${pr ? `<span class="sp-row-meta">${pr[0]}/${pr[1]}<span class="sp-mini"><i style="width:${Math.round(pr[0] / pr[1] * 100)}%"></i></span></span>` : ''}
+      ${right}
+    </div>`;
+  }
+  const spPinBtn = (p, on) => `<button class="sp-pin" data-act="sp-pin" data-id="${esc(p.id)}" aria-pressed="${on}" aria-label="${on ? 'Unpin' : 'Pin'} ${esc(spName(p))}">${spPinSvg}</button>`;
+  function spArchive(id) {
+    const p = S.projects[id]; if (!p) return;
+    ui.space = null; finish = null; saveUi();
+    spPatch(id, { status: 'archived', archivedAt: Date.now() });
+    toast(`Archived ${spName(p)}`, () => spPatch(id, { status: p.status || 'active', archivedAt: null }));
+  }
+  function spRestore(id) {
+    const p = S.projects[id]; if (!p) return;
+    if (p.status === 'done') reopenProject(id);
+    else spPatch(id, { status: 'active', archivedAt: null, reopenedAt: Date.now() });
+    toast(`${spName(p)} is back in Projects`);
+  }
+  function spRenderArchived() {
+    const box = $('archivedSpaces'); if (!box) return;
+    const arch = Object.values(S.projects).filter(p => p.status === 'archived').sort((a, b) => (b.archivedAt || 0) - (a.archivedAt || 0));
+    box.innerHTML = arch.length ? `<div class="sp-rows">${arch.map(p => spRowHtml(p, `<button class="mini ghost" data-act="sp-restore" data-id="${esc(p.id)}">Restore</button>`)).join('')}</div>` : '';
+    const n = arch.length + Object.values(S.projects).filter(p => p.status === 'done').length;
+    const c = $('spArchCount'); if (c) c.textContent = n ? String(n) : '';
   }
 
   function spGridHtml() {
     const projects = spActive();
+    const pins = spPinnedIds();
     let openSteps = 0;
-    const cards = projects.map(p => {
+    projects.forEach(p => { openSteps += spSteps(p).filter(isOpen).length; });
+    const pinned = pins.map(id => S.projects[id]).filter(Boolean);
+    const rest = projects.filter(p => !pins.includes(p.id));
+    const cards = pinned.map(p => {
       const steps = spSteps(p);
       const open = steps.filter(isOpen).sort(spByNext);
       const done = steps.filter(t => t.status === 'done').length;
-      openSteps += open.length;
       const item = !open.length && (p.items || []).find(i => !i.done);
       const name = spName(p);
       const action = open.length
@@ -3063,6 +3167,7 @@ Rules:
         : `<div class="sp-clear">Nothing waiting</div>`;
       return `<div class="sp-card">
         <button class="sp-open" data-act="sp-open" data-id="${esc(p.id)}" aria-label="Open ${esc(name)}"></button>
+        ${spPinBtn(p, true)}
         ${spSvg(spDoodleKey(p), 44)}
         <div class="sp-name">${esc(name)}</div>
         <div class="sp-brief">${esc(spBriefOf(p, done, steps.length))}</div>
@@ -3070,9 +3175,10 @@ Rules:
       </div>`;
     }).join('');
     return `<div class="sp-head"><h2>Projects</h2><span class="sp-sum">${projects.length} space${projects.length === 1 ? '' : 's'} · ${openSteps} open step${openSteps === 1 ? '' : 's'}</span></div>
-      <div class="sp-grid">${cards}
-        <div class="sp-new"><input type="text" id="spNew" data-enter="sp-new" placeholder="New space, e.g. Eid gifts" aria-label="New space name"><button class="btn-add" data-act="sp-new">Add space</button></div>
-      </div>`;
+      ${cards ? `<div class="sp-grid pinned">${cards}</div>` : ''}
+      ${rest.length ? `<div class="sp-rows-h"><h3>${pinned.length ? 'More spaces' : 'Spaces'}</h3><span class="sp-sum">Tap the pin to keep one on top</span></div>
+      <div class="sp-rows">${rest.map(p => spRowHtml(p, spPinBtn(p, false))).join('')}</div>` : ''}
+      <div class="sp-grid"><div class="sp-new"><input type="text" id="spNew" data-enter="sp-new" placeholder="New space, e.g. Eid gifts" aria-label="New space name"><button class="btn-add" data-act="sp-new">Add space</button></div></div>`;
   }
 
   function spDetailHtml(p) {
@@ -3141,9 +3247,14 @@ Rules:
         <div class="sp-form"><button class="btn-add" data-act="sp-save" data-id="${pid}">Save</button></div>
       </div></details>`;
 
-    const fin = finish && finish.id === p.id ? finishFormHtml(p, open.length) : `<div class="add-row"><button class="btn-secondary" data-act="proj-finish" data-id="${pid}">Mark project done</button></div>`;
+    const shelved = p.status === 'done' || p.status === 'archived';
+    const fin = shelved ? `<div class="add-row"><button class="btn-secondary" data-act="sp-restore" data-id="${pid}">Restore to Projects</button></div>`
+      : finish && finish.id === p.id ? finishFormHtml(p, open.length) : `<div class="add-row"><button class="btn-secondary" data-act="proj-finish" data-id="${pid}">Mark project done</button><button class="btn-secondary" data-act="sp-archive" data-id="${pid}">Archive</button></div>`;
+    const pinOn = !shelved && spPinnedIds().includes(p.id);
+    const topR = shelved ? `<div class="sp-top-r">${p.status === 'done' ? 'Finished' : 'Archived'}<button class="sp-top-btn" data-act="sp-restore" data-id="${pid}">Restore</button></div>`
+      : `<button class="sp-top-btn" data-act="sp-pin" data-id="${pid}" aria-pressed="${pinOn}">${spPinSvg}${pinOn ? 'Pinned' : 'Pin'}</button>`;
 
-    return `<div class="sp-top"><button class="sp-back" data-act="sp-back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>Projects</button></div>
+    return `<div class="sp-top"><button class="sp-back" data-act="sp-back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>Projects</button>${topR}</div>
       <div class="sp-hero">${spSvg(cur, 64)}<h2>${esc(name)}</h2>
         <input type="text" class="sp-brief-in" id="spBrief" data-id="${pid}" value="${esc(p.brief || '')}" placeholder="Add a one-line brief" aria-label="Brief for ${esc(name)}"></div>
       ${countdown}${comingUp}${waiting}${checklist}${ideas}${edit}${fin}`;
@@ -3225,6 +3336,9 @@ Rules:
         case 'sp-item-add': spAddItem(id); break;
         case 'sp-pick': spSaveEdit(id, el.dataset.k); break;
         case 'sp-save': spSaveEdit(id); break;
+        case 'sp-pin': spTogglePin(id); break;
+        case 'sp-archive': spArchive(id); break;
+        case 'sp-restore': spRestore(id); break;
       }
     });
     document.addEventListener('keydown', e => {
@@ -4401,9 +4515,9 @@ Rules:
       const month = d.toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
       const head = month !== last ? `<div class="grp-h"><span>${esc(month)}</span><span></span></div>` : ''; last = month;
       const steps = p.stats && p.stats.steps ? ` · ${p.stats.done}/${p.stats.steps} steps` : '';
-      return `${head}<div class="done-proj"><div class="dp-main"><div class="dp-name">${esc(p.name)}</div>
-        <div class="dp-meta">${esc(d.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' }))}${steps}${p.doneNote ? ' · ' + esc(p.doneNote) : ''}</div></div>
-        <button class="mini ghost" data-act="proj-reopen" data-id="${esc(p.id)}">Reopen</button></div>`;
+      return `${head}<div class="done-proj"><button class="dp-main dp-open" data-act="sp-open" data-id="${esc(p.id)}"><div class="dp-name">${esc(p.name)}</div>
+        <div class="dp-meta">${esc(d.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' }))}${steps}${p.doneNote ? ' · ' + esc(p.doneNote) : ''}</div></button>
+        <button class="mini ghost" data-act="sp-restore" data-id="${esc(p.id)}">Restore</button></div>`;
     }).join('');
   }
   function wireProjectsDone() {
