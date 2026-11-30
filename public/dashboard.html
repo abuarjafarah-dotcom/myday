@@ -1268,6 +1268,33 @@ input, select, textarea { font-size: max(16px, 1rem); }
 .sp-edit > summary { cursor: pointer; font-weight: 600; font-size: 0.9375rem; min-height: 44px; display: flex; align-items: center; list-style: none; color: var(--text); }
 .sp-edit > summary::-webkit-details-marker { display: none; }
 .sp-edit-body { display: grid; gap: 10px; padding-bottom: 6px; }
+/* Gift ideas (Kids' birthdays): one full-width line per gift, tap for actions */
+.gf-budget { background: none; border: 0; padding: 0 0 0 8px; min-height: 32px; font-size: 0.875rem; font-weight: 600; color: var(--text); font-variant-numeric: tabular-nums; cursor: pointer; }
+.gf-budget.over, .sp-meter.over i { color: #A4442C; }
+.sp-meter.over i { background: #A4442C; }
+.gf-tabs { display: flex; width: 100%; }
+.gf-tabs button { flex: 1 1 0; padding: 0 6px; min-width: 0; white-space: nowrap; }
+.gf-tabs small { font-weight: 500; opacity: .75; font-size: 0.75rem; font-variant-numeric: tabular-nums; }
+.gf-group { display: grid; gap: 6px; }
+.gf-gh { display: flex; justify-content: space-between; font-size: 0.8125rem; font-weight: 600; color: var(--muted); padding: 2px 4px 0; font-variant-numeric: tabular-nums; }
+.gf-main { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 10px; row-gap: 2px; align-items: baseline; width: 100%; text-align: left; background: none; border: 0; padding: 10px 14px; min-height: 48px; color: var(--text); cursor: pointer; }
+.gf-t { font-size: 0.9375rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.gf-p { display: inline-flex; gap: 6px; align-items: baseline; font-variant-numeric: tabular-nums; font-size: 0.9375rem; }
+.gf-p b { font-weight: 600; }
+.gf-none { font-size: 0.8125rem; color: var(--faint); }
+.gf-deal { font-size: 0.75rem; font-weight: 700; border-radius: 999px; padding: 1px 7px; }
+.gf-deal.down { background: var(--accent); color: var(--on-accent); }
+.gf-deal.up { color: var(--muted); }
+.gf-sub { grid-column: 1 / -1; font-size: 0.8125rem; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.gf-warn { color: #A4442C; }
+.gf-got { color: var(--accent); font-weight: 600; }
+.gf-row.bought .gf-t { color: var(--faint); text-decoration: line-through; }
+.gf-cap { margin: 0 14px 10px; max-width: none; }
+.gf-edit { padding: 0 14px 12px; }
+.gf-add .gf-kids, .gf-edit .gf-kids { flex: 0 0 auto; }
+.gf-foot { display: flex; gap: 8px; flex-wrap: wrap; }
+.gf-meta { font-size: 0.8125rem; color: var(--muted); }
+.gf-meta b { color: var(--accent); }
 .sp-edit label { display: grid; gap: 4px; font-size: 0.8125rem; color: var(--muted); font-weight: 600; }
 .sp-picker { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; }
 .sp-pick { background: var(--card); border: 1.5px solid var(--hair); border-radius: 12px; aspect-ratio: 1; display: grid; place-items: center; cursor: pointer; padding: 0; min-height: 44px; }
@@ -1846,6 +1873,7 @@ input, select, textarea { font-size: max(16px, 1rem); }
       const data = await r.json();
       const next = emptyState();
       KINDS.forEach(k => { next[k] = (data.docs && data.docs[k]) || {}; });
+      if (data.docs && data.docs.giftprices) giftPx = Object.assign({}, data.docs.giftprices);
       const serverEmpty = KINDS.every(k => !Object.keys(next[k]).length);
       if (serverEmpty && mode !== 'cloud') {
         // First device to sync uploads what it already has.
@@ -3257,7 +3285,7 @@ Rules:
     return `<div class="sp-top"><button class="sp-back" data-act="sp-back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>Projects</button>${topR}</div>
       <div class="sp-hero">${spSvg(cur, 64)}<h2>${esc(name)}</h2>
         <input type="text" class="sp-brief-in" id="spBrief" data-id="${pid}" value="${esc(p.brief || '')}" placeholder="Add a one-line brief" aria-label="Brief for ${esc(name)}"></div>
-      ${countdown}${comingUp}${waiting}${checklist}${ideas}${edit}${fin}`;
+      ${countdown}${comingUp}${isGiftSpace(p) ? giftsHtml(p) : ''}${waiting}${checklist}${ideas}${edit}${fin}`;
   }
 
   // ---------- spaces: actions ----------
@@ -3359,6 +3387,306 @@ Rules:
       if (el && el.id === 'spBrief') { const p = S.projects[el.dataset.id]; if (p && (p.brief || '') !== el.value.trim()) spPatch(p.id, { brief: el.value.trim() }); }
     });
     document.addEventListener('toggle', e => { if (e.target && e.target.id === 'spEdit') { ui.spEdit = e.target.open; saveUi(); } }, true);
+  }
+
+  // ---------- gift ideas (Kids' birthdays space) ----------
+  // Farah asked (Nov 30, 2026) for a gift list per kid: paste a product link, the app fills the name, store and
+  // price, keeps an eye on deals, and gives her a clean list to send the family (about $400 all together).
+  // The list lives on the project doc (gifts[], giftBudget). Prices the server checks (on add, on "Check prices",
+  // and once a day by Vercel cron) live in dashboard_docs kind "giftprices", which only the server writes.
+  const GIFT_KIDS = ['Hamad', 'Talal', 'Yousef'];
+  const GIFT_BUDGET = 400;
+  let giftPx = {};                                   // gift id -> { now, low, status, checkedAt, okAt, history }
+  const giftBusy = new Set();                        // gift ids being looked up right now
+  let giftChecking = false;
+  const isGiftSpace = p => /birthday/i.test(p.name || '') || (p.gifts && p.gifts.length > 0);
+  const money = n => (n === null || n === undefined || !isFinite(n)) ? '' : '$' + (Math.round(n * 100) % 100 ? Number(n).toFixed(2) : String(Math.round(n)));
+  const looksLikeUrl = s => /^https?:\/\/\S+\.\S+/i.test(s) || /^(www\.)?[a-z0-9-]+(\.[a-z0-9-]+)+\/\S*/i.test(s);
+  const giftHost = u => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch (e) { return ''; } };
+  const GIFT_STORES = [[/amazon\.|amzn\./, 'Amazon'], [/target\.com$/, 'Target'], [/walmart\.com$/, 'Walmart'], [/scheels\.com$/, 'Scheels'],
+    [/costco\.com$/, 'Costco'], [/lego\.com$/, 'LEGO'], [/kizik\.com$/, 'Kizik'], [/stonz\./, 'Stonz'], [/tonies\.com$/, 'Tonies'], [/etsy\.com$/, 'Etsy']];
+  const giftStoreOf = u => { const h = giftHost(u); if (!h) return ''; const hit = GIFT_STORES.find(([re]) => re.test(h)); if (hit) return hit[1]; const b = h.split('.').slice(-2, -1)[0] || h; return b.charAt(0).toUpperCase() + b.slice(1); };
+  // What the row shows as the price: a price she typed wins; otherwise the latest the server read; otherwise the price when added.
+  function giftPrice(g) {
+    const px = giftPx[g.id];
+    if (g.manual) return g.price;
+    if (px && px.now !== null && px.now !== undefined) return px.now;
+    return g.price;
+  }
+  function giftNote(g) {
+    const px = giftPx[g.id];
+    if (giftBusy.has(g.id)) return { text: 'Looking it up…' };
+    if (!g.url) return null;
+    if (g.manual) return null;
+    if (px && px.status === 'blocked') return { text: (g.store || 'This store') + ' blocks price checks. Tap to type the price.', warn: true };
+    if (px && px.status === 'noprice' && giftPrice(g) == null) return { text: 'No price on that page. Tap to type it.', warn: true };
+    if (px && px.status === 'error' && giftPrice(g) == null) return { text: 'Couldn’t open that link. Tap to type the price.', warn: true };
+    return null;
+  }
+  function giftDeal(g) {
+    const cur = giftPrice(g), base = g.priceAdded;
+    if (cur == null || base == null || g.manual) return null;
+    const diff = Math.round((base - cur) * 100) / 100;
+    if (diff >= 1 || (base > 0 && diff / base >= 0.03 && diff > 0)) return { down: true, text: '↓ ' + money(diff) };
+    if (diff <= -1) return { down: false, text: '↑ ' + money(-diff) };
+    return null;
+  }
+  const giftsOf = p => (p.gifts || []).filter(g => g && g.id);
+  const giftSum = list => list.reduce((s, g) => s + (Number(giftPrice(g)) || 0), 0);
+  const moneyR = n => '$' + Math.round(n || 0);
+
+  function giftRowHtml(p, g) {
+    const pid = esc(p.id), gid = esc(g.id);
+    const cur = giftPrice(g), deal = giftDeal(g), note = giftNote(g);
+    const px = giftPx[g.id];
+    const low = px && px.low != null && cur != null && !g.manual && (px.history || []).length > 1 && cur <= px.low ? 'Lowest seen' : '';
+    const bits = [g.store, g.priceAdded != null && deal ? 'was ' + money(g.priceAdded) : '', low].filter(Boolean);
+    const open = ui.giftRow === g.id;
+    const editing = ui.giftEdit === g.id;
+    const row = `<div class="gf-row ${g.bought ? 'bought' : ''}">
+        <button class="gf-main" data-act="gf-row" data-id="${pid}" data-g="${gid}" aria-expanded="${open}">
+          <span class="gf-t">${esc(g.name || giftHost(g.url) || 'Gift idea')}</span>
+          <span class="gf-p">${cur != null ? `<b>${esc(money(cur))}</b>` : '<span class="gf-none">No price</span>'}${deal ? `<span class="gf-deal ${deal.down ? 'down' : 'up'}">${esc(deal.text)}</span>` : ''}</span>
+          ${bits.length || note || g.bought ? `<span class="gf-sub">${g.bought ? '<span class="gf-got">Got it</span> · ' : ''}${esc(bits.join(' · '))}${note ? `${bits.length ? ' · ' : ''}<span class="${note.warn ? 'gf-warn' : ''}">${esc(note.text)}</span>` : ''}</span>` : ''}
+        </button>
+      </div>`;
+    const cap = open && !editing ? `<div class="gf-cap cap-seg" role="group" aria-label="Actions for ${esc(g.name || 'gift')}">
+        ${g.url ? `<button data-act="gf-open" data-id="${pid}" data-g="${gid}">Open</button>` : ''}
+        <button data-act="gf-edit" data-id="${pid}" data-g="${gid}">Edit</button>
+        <button data-act="gf-bought" data-id="${pid}" data-g="${gid}">${g.bought ? 'Not yet' : 'Got it'}</button>
+        <button data-act="gf-del" data-id="${pid}" data-g="${gid}">Remove</button>
+      </div>` : '';
+    const edit = editing ? `<div class="gf-edit sp-form">
+        <input type="text" id="gfEName" value="${esc(g.name || '')}" placeholder="Gift" aria-label="Gift name">
+        <input type="text" id="gfEPrice" inputmode="decimal" value="${cur != null ? esc(String(cur)) : ''}" placeholder="Price" aria-label="Price in dollars">
+        <input type="url" id="gfEUrl" value="${esc(g.url || '')}" placeholder="Link (optional)" aria-label="Link">
+        <div class="gf-kids cap" role="group" aria-label="Who it’s for">${GIFT_KIDS.map(k => `<button data-act="gf-ekid" data-k="${k}" aria-pressed="${(ui.giftEKid || g.kid) === k}">${k}</button>`).join('')}</div>
+        <button class="btn-add" data-act="gf-esave" data-id="${pid}" data-g="${gid}">Save</button>
+        <button class="mini ghost" data-act="gf-ecancel">Cancel</button>
+      </div>` : '';
+    return `<div class="gf-item">${row}${cap}${edit}</div>`;
+  }
+
+  function giftsHtml(p) {
+    const pid = esc(p.id);
+    const all = giftsOf(p);
+    const budget = Number(p.giftBudget) || GIFT_BUDGET;
+    const total = giftSum(all);
+    const pct = Math.min(100, Math.round(total / budget * 100));
+    const kid = GIFT_KIDS.includes(ui.giftKid) ? ui.giftKid : 'all';
+    const tab = (k, label, n, sum) => `<button data-act="gf-kid" data-k="${k}" aria-pressed="${kid === k}">${label}${n ? ` <small>${esc(moneyR(sum))}</small>` : ''}</button>`;
+    const tabs = `<div class="gf-tabs cap" role="group" aria-label="Show gifts for">${tab('all', 'All', 0, 0)}${GIFT_KIDS.map(k => { const l = all.filter(g => g.kid === k); return tab(k, k, l.length, giftSum(l)); }).join('')}</div>`;
+    const order = (a, b) => (a.bought ? 1 : 0) - (b.bought ? 1 : 0) || (a.addedAt || 0) - (b.addedAt || 0);
+    let rows;
+    if (kid === 'all') {
+      rows = GIFT_KIDS.map(k => {
+        const l = all.filter(g => g.kid === k).sort(order);
+        if (!l.length) return '';
+        return `<div class="gf-group"><div class="gf-gh"><span>${k}</span><span>${esc(moneyR(giftSum(l)))}</span></div><div class="sp-list">${l.map(g => giftRowHtml(p, g)).join('')}</div></div>`;
+      }).join('');
+      const other = all.filter(g => !GIFT_KIDS.includes(g.kid));
+      if (other.length) rows += `<div class="gf-group"><div class="gf-gh"><span>Anyone</span><span>${esc(moneyR(giftSum(other)))}</span></div><div class="sp-list">${other.sort(order).map(g => giftRowHtml(p, g)).join('')}</div></div>`;
+    } else {
+      const l = all.filter(g => g.kid === kid).sort(order);
+      rows = l.length ? `<div class="sp-list">${l.map(g => giftRowHtml(p, g)).join('')}</div>` : `<div class="empty">No ideas for ${kid} yet. Paste a link below.</div>`;
+    }
+    if (!all.length) rows = '<div class="empty">Paste a product link below and the name, store and price fill in.</div>';
+    const pickKid = kid === 'all' ? `<div class="gf-kids cap" role="group" aria-label="Who it’s for">${GIFT_KIDS.map(k => `<button data-act="gf-addkid" data-k="${k}" aria-pressed="${ui.giftAddKid === k}">${k}</button>`).join('')}</div>` : '';
+    const add = `<div class="gf-add sp-form">
+        <input type="text" id="gfNew" data-enter="gf-add" data-id="${pid}" placeholder="${kid === 'all' ? 'Paste a link or type an idea' : `Paste a link for ${kid}`}" aria-label="Paste a product link or type a gift idea" autocomplete="off">
+        ${pickKid}
+        <button class="btn-add" data-act="gf-add" data-id="${pid}">Add</button>
+      </div>`;
+    const withLinks = all.filter(g => g.url && !g.bought);
+    const checked = withLinks.map(g => giftPx[g.id] && giftPx[g.id].checkedAt).filter(Boolean);
+    const last = checked.length ? Math.max(...checked) : 0;
+    const lastTxt = last ? (ymd(new Date(last)) === today() ? new Date(last).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }) : spMD(ymd(new Date(last)))) : '';
+    const drops = all.filter(g => !g.bought && (giftDeal(g) || {}).down).length;
+    const foot = all.length ? `<div class="gf-foot">
+        <button class="mini" data-act="gf-copy" data-id="${pid}">Copy list for family</button>
+        ${typeof navigator !== 'undefined' && navigator.share ? `<button class="mini ghost" data-act="gf-share" data-id="${pid}">Share</button>` : ''}
+        ${withLinks.length ? `<button class="mini ghost" data-act="gf-check" data-id="${pid}" ${giftChecking ? 'disabled' : ''}>${giftChecking ? 'Checking…' : 'Check prices'}</button>` : ''}
+      </div>
+      ${withLinks.length ? `<div class="gf-meta">${drops ? `<b>${drops} price drop${drops === 1 ? '' : 's'}</b> · ` : ''}Prices checked daily${lastTxt ? ` · last ${esc(lastTxt)}` : ''}</div>` : ''}` : '';
+    const budgetEdit = ui.giftBudgetEdit ? `<div class="sp-form"><input type="text" id="gfBudget" inputmode="decimal" data-enter="gf-budget-save" data-id="${pid}" value="${esc(String(budget))}" aria-label="Gift budget in dollars"><button class="btn-add" data-act="gf-budget-save" data-id="${pid}">Save</button></div>` : '';
+    return `<div class="sp-sec gf">
+        <div class="sp-sec-h"><h3>Gift ideas</h3><button class="gf-budget ${total > budget ? 'over' : ''}" data-act="gf-budget" aria-label="Change the gift budget">${esc(moneyR(total))} of ${esc(moneyR(budget))}</button></div>
+        <div class="sp-meter ${total > budget ? 'over' : ''}"><i style="width:${pct}%"></i></div>
+        ${budgetEdit}
+        ${tabs}
+        ${rows}
+        ${add}
+        ${foot}
+      </div>`;
+  }
+
+  // ---------- gift ideas: actions ----------
+  const giftPatch = (pid, gid, patch) => {
+    const p = S.projects[pid]; if (!p) return;
+    spPatch(pid, { gifts: giftsOf(p).map(g => g.id === gid ? Object.assign({}, g, patch) : g) });
+  };
+  async function giftLookup(pid, gid, url) {
+    giftBusy.add(gid); render();
+    try {
+      const r = await fetch(`/api/gifts?action=lookup&id=${encodeURIComponent(gid)}&url=${encodeURIComponent(url)}`, { credentials: 'same-origin', cache: 'no-store' });
+      if (r.status === 401) { giftBusy.delete(gid); render(); toast('Sign in to look up prices. The link is saved.'); return; }
+      const d = await r.json();
+      const got = (d && d.lookup) || {};
+      if (d && d.price) giftPx[gid] = d.price;
+      const g = giftsOf(S.projects[pid] || {}).find(x => x.id === gid); if (!g) return;
+      const patch = {};
+      if (got.name && (!g.name || g.autoName)) { patch.name = got.name; patch.autoName = false; }
+      if (got.store) patch.store = got.store;
+      if (got.url && got.url !== g.url && /^https?:/i.test(got.url)) patch.url = got.url;
+      if (got.status === 'ok' && got.price != null && g.priceAdded == null && !g.manual) { patch.price = got.price; patch.priceAdded = got.price; }
+      giftBusy.delete(gid);
+      if (Object.keys(patch).length) giftPatch(pid, gid, patch); else render();
+      if (got.status === 'blocked') toast(`${got.store || 'That store'} blocks price checks. Tap the gift to type its price.`);
+      else if (got.status !== 'ok') toast('Saved. I couldn’t read a price there, so tap it to type one.');
+    } catch (e) {
+      giftBusy.delete(gid); render(); toast('Saved. The price look-up didn’t go through.');
+    }
+  }
+  function giftAdd(pid) {
+    const el = $('gfNew'); const v = el ? el.value.trim() : ''; if (!v) return;
+    const p = S.projects[pid]; if (!p) return;
+    const kid = GIFT_KIDS.includes(ui.giftKid) ? ui.giftKid : ui.giftAddKid;
+    if (!kid) { toast('Pick who it’s for first.'); return; }
+    const isUrl = looksLikeUrl(v);
+    const url = isUrl ? (/^https?:/i.test(v) ? v : 'https://' + v).split(/\s/)[0] : '';
+    const g = { id: newId('gf'), kid, addedAt: Date.now(), bought: false,
+      name: isUrl ? giftHost(url) : v, autoName: isUrl, url, store: isUrl ? giftStoreOf(url) : '', price: null, priceAdded: null };
+    el.value = '';
+    spPatch(pid, { gifts: [...giftsOf(p), g] });
+    if (url) giftLookup(pid, g.id, url);
+  }
+  function giftSaveEdit(pid, gid) {
+    const p = S.projects[pid]; const g = p && giftsOf(p).find(x => x.id === gid); if (!g) return;
+    const name = ($('gfEName') || {}).value || '';
+    const priceRaw = (($('gfEPrice') || {}).value || '').replace(/[^0-9.]/g, '');
+    let url = (($('gfEUrl') || {}).value || '').trim();
+    if (url && !/^https?:/i.test(url)) url = 'https://' + url;
+    const price = priceRaw ? Math.round(parseFloat(priceRaw) * 100) / 100 : null;
+    const patch = { name: name.trim() || g.name, kid: ui.giftEKid || g.kid, url, autoName: false };
+    const shown = giftPrice(g);
+    if (price !== shown) { patch.price = price; patch.manual = price != null; if (g.priceAdded == null) patch.priceAdded = price; }
+    const newLink = url && url !== g.url;
+    if (newLink) { patch.manual = price != null && price !== shown ? true : false; patch.priceAdded = patch.manual ? price : null; patch.store = giftStoreOf(url); delete giftPx[gid]; }
+    ui.giftEdit = null; ui.giftRow = null; ui.giftEKid = null; saveUi();
+    giftPatch(pid, gid, patch);
+    if (newLink) giftLookup(pid, gid, url);
+  }
+  function giftRemove(pid, gid) {
+    const p = S.projects[pid]; if (!p) return;
+    const before = giftsOf(p);
+    const g = before.find(x => x.id === gid);
+    ui.giftRow = null; saveUi();
+    spPatch(pid, { gifts: before.filter(x => x.id !== gid) });
+    toast(`Removed ${g ? g.name : 'gift'}`, () => spPatch(pid, { gifts: before }));
+  }
+  function giftListText(p) {
+    const all = giftsOf(p).filter(g => !g.bought);
+    const lines = ['Gift ideas for the boys', ''];
+    const groups = [...GIFT_KIDS.map(k => [k, all.filter(g => g.kid === k)]), ['Anyone', all.filter(g => !GIFT_KIDS.includes(g.kid))]];
+    groups.forEach(([k, l]) => {
+      if (!l.length) return;
+      lines.push(k);
+      l.sort((a, b) => (a.addedAt || 0) - (b.addedAt || 0)).forEach(g => {
+        const price = giftPrice(g);
+        const bits = [g.name, price != null ? money(price) : '', g.store ? `at ${g.store}` : ''].filter(Boolean).join(', ');
+        lines.push(`• ${bits}${g.url ? `\n  ${g.url}` : ''}`);
+      });
+      lines.push('');
+    });
+    const total = giftSum(all);
+    if (total) lines.push(`About ${money(Math.round(total))} all together`);
+    return lines.join('\n').trim();
+  }
+  async function giftCopy(pid) {
+    const p = S.projects[pid]; if (!p) return;
+    const text = giftListText(p);
+    try {
+      await navigator.clipboard.writeText(text);
+      toast('List copied. Paste it to the family.');
+    } catch (e) {
+      const ta = document.createElement('textarea'); ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      let ok = false; try { ok = document.execCommand('copy'); } catch (e2) {}
+      ta.remove();
+      toast(ok ? 'List copied. Paste it to the family.' : 'Couldn’t copy here. Try Share instead.');
+    }
+  }
+  async function giftShare(pid) {
+    const p = S.projects[pid]; if (!p || !navigator.share) return;
+    try { await navigator.share({ title: 'Gift ideas for the boys', text: giftListText(p) }); } catch (e) {}
+  }
+  async function giftCheck(pid) {
+    const p = S.projects[pid]; if (!p || giftChecking) return;
+    if (Object.keys(pending).some(k => k.startsWith('projects/'))) { await flush(); }
+    giftChecking = true; render();
+    try {
+      const r = await fetch('/api/gifts', { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'check' }) });
+      if (r.status === 401) { toast('Sign in to check prices.'); return; }
+      const d = await r.json();
+      Object.assign(giftPx, (d && d.prices) || {});
+      const blocked = Object.values((d && d.prices) || {}).filter(x => x.status === 'blocked').length;
+      toast(`Checked ${d.checked || 0} price${d.checked === 1 ? '' : 's'}${blocked ? `, ${blocked} store${blocked === 1 ? '' : 's'} blocked the check` : ''}.`);
+    } catch (e) {
+      toast('Couldn’t check prices right now.');
+    } finally { giftChecking = false; render(); }
+  }
+  function giftSaveBudget(pid) {
+    const v = parseFloat(((($('gfBudget') || {}).value) || '').replace(/[^0-9.]/g, ''));
+    ui.giftBudgetEdit = false; saveUi();
+    if (v > 0) spPatch(pid, { giftBudget: Math.round(v) }); else render();
+  }
+  function wireGifts() {
+    document.addEventListener('click', e => {
+      const el = e.target.closest('[data-act]'); if (!el || el.dataset.act.slice(0, 3) !== 'gf-') return;
+      const pid = el.dataset.id, gid = el.dataset.g;
+      switch (el.dataset.act) {
+        case 'gf-kid': ui.giftKid = el.dataset.k; ui.giftRow = null; ui.giftEdit = null; saveUi(); render(); break;
+        case 'gf-addkid': ui.giftAddKid = ui.giftAddKid === el.dataset.k ? null : el.dataset.k; saveUi(); { const v = ($('gfNew') || {}).value; render(); const i = $('gfNew'); if (i && v) i.value = v; } break;
+        case 'gf-add': giftAdd(pid); break;
+        case 'gf-row': ui.giftRow = ui.giftRow === gid ? null : gid; ui.giftEdit = null; saveUi(); render(); break;
+        case 'gf-open': { const g = giftsOf(S.projects[pid] || {}).find(x => x.id === gid); if (g && g.url && /^https?:/i.test(g.url)) window.open(g.url, '_blank', 'noopener'); break; }
+        case 'gf-edit': ui.giftEdit = gid; ui.giftEKid = null; saveUi(); render(); { const i = $('gfEPrice'); if (i) i.focus(); } break;
+        case 'gf-ekid': ui.giftEKid = el.dataset.k; document.querySelectorAll('[data-act="gf-ekid"]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.k === ui.giftEKid))); break;
+        case 'gf-esave': giftSaveEdit(pid, gid); break;
+        case 'gf-ecancel': ui.giftEdit = null; ui.giftEKid = null; saveUi(); render(); break;
+        case 'gf-bought': { const g = giftsOf(S.projects[pid] || {}).find(x => x.id === gid); if (!g) break; ui.giftRow = null; saveUi(); giftPatch(pid, gid, { bought: !g.bought }); if (!g.bought) toast(`Got it: ${g.name}`, () => giftPatch(pid, gid, { bought: false })); break; }
+        case 'gf-del': giftRemove(pid, gid); break;
+        case 'gf-copy': giftCopy(pid); break;
+        case 'gf-share': giftShare(pid); break;
+        case 'gf-check': giftCheck(pid); break;
+        case 'gf-budget': ui.giftBudgetEdit = !ui.giftBudgetEdit; saveUi(); render(); { const i = $('gfBudget'); if (i) i.focus(); } break;
+        case 'gf-budget-save': giftSaveBudget(pid); break;
+      }
+    });
+    document.addEventListener('keydown', e => {
+      if (e.key !== 'Enter' || e.shiftKey) return;
+      const el = e.target; const act = el.dataset && el.dataset.enter;
+      if (act === 'gf-add') { e.preventDefault(); giftAdd(el.dataset.id); }
+      if (act === 'gf-budget-save') { e.preventDefault(); giftSaveBudget(el.dataset.id); }
+    });
+    // Paste a link and it adds straight away when the kid is already chosen.
+    document.addEventListener('paste', e => {
+      const el = e.target; if (!el || el.id !== 'gfNew') return;
+      setTimeout(() => { if (looksLikeUrl(el.value.trim()) && (GIFT_KIDS.includes(ui.giftKid) || ui.giftAddKid)) giftAdd(el.dataset.id); }, 0);
+    });
+  }
+  // Yousef's first-birthday ideas Farah listed on Nov 26, 2026, added once so the list doesn't start empty.
+  function seedGiftsOnce() {
+    if (meta().giftsSeed) return;
+    const p = Object.values(S.projects).find(x => /birthday/i.test(x.name || '') && x.status !== 'done' && x.status !== 'archived');
+    if (!p) return;
+    if (!giftsOf(p).length) {
+      const at = Date.now();
+      const ideas = [['Stonz boots or Kizik shoes', ''], ['Mega train LEGO', 'Scheels'], ['Ride-on car', ''], ['SMOL bounce house', 'Target'], ['Doorway hanging swing', ''], ['Tonies', '']];
+      stage('projects', Object.assign({}, p, { gifts: ideas.map(([name, store], i) => ({ id: newId('gf'), kid: 'Yousef', name, store, url: '', price: null, priceAdded: null, bought: false, addedAt: at + i })) }));
+    }
+    setMetaStaged({ giftsSeed: 1 });
+    commit();
   }
 
   // Adds the three spaces Farah asked for (Nov 25, 2026) once, on the first load that has her cloud data.
@@ -4288,6 +4616,7 @@ Rules:
     wireDrag();
     wireProjectsDone();
     wireSpaces();
+    wireGifts();
     wireFeatures();
     wireAssist();
     wireHousehold();
@@ -4569,7 +4898,7 @@ Rules:
     if (materializing) return;
     if (!(mode === 'cloud' || (mode === 'local' && cloudNote))) return;      // wait until this phone has the latest from the cloud
     materializing = true;
-    try { materializeRoutines(); adminMaterialize(); seedSpacesOnce(); seedKidsWinterOnce(); renderHousehold(); } finally { materializing = false; }
+    try { materializeRoutines(); adminMaterialize(); seedSpacesOnce(); seedKidsWinterOnce(); seedGiftsOnce(); renderHousehold(); } finally { materializing = false; }
   }
   // School-day routines (pickup, drop-off) skip days the calendar marks as no school.
   const SCHOOL_ROUTINE = /school|pick ?-?up|drop ?-?off|carpool/i;
