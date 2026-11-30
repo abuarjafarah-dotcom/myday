@@ -1189,6 +1189,12 @@ input, select, textarea { font-size: max(16px, 1rem); }
 .wkt-item .acts { flex-wrap: nowrap; }
 .wkt-item .acts .mini { padding: 6px 9px; min-width: 44px; white-space: nowrap; }
 .sy-mealrow { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.sy-ideas { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 6px; }
+.sy-ideas-h { font-size: 0.75rem; color: var(--muted); margin-right: 2px; }
+.sy-idea { min-height: 32px; padding: 0 12px; border: 1px solid var(--border); border-radius: 999px; background: var(--card); color: var(--body); font: inherit; font-size: 0.8125rem; cursor: pointer; }
+.sy-idea:hover { border-color: var(--accent); }
+.sy-idea.ck { border-style: dashed; }
+.sy-idea-more { min-height: 32px; min-width: 32px; padding: 0 8px; border: 0; background: none; color: var(--muted); font: inherit; font-size: 0.9rem; cursor: pointer; }
 .sy-mealrow textarea { width: 100%; min-height: 96px; padding: 10px; border: 1px solid var(--border); border-radius: 10px; background: var(--card); color: var(--text); font: inherit; font-size: 1rem; }
 .rw-read { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; min-height: 52px; margin: 0 0 16px; border: 0; border-radius: 16px; background: #FFE9A8; color: #2A1F2B; font: inherit; font-size: 1.0625rem; font-weight: 700; cursor: pointer; }
 
@@ -2940,6 +2946,7 @@ Rules:
     let html = `<div class="week-status muted" role="status">${esc(status)}<br>Omar's shifts come from his calendar. Tap a day's icon to set one by hand (moon nights, sun days, house off).</div>`;
 
     {
+      const ideaPool = dinnerIdeaPool(days);
       const cards = days.map((d, i) => {
         const sh = shiftsMap()[d] || '';
         const items = itemsFor(d, i), evs = eventsOn(d);
@@ -2964,7 +2971,7 @@ Rules:
           <span class="week-tools">${wxDay(d) ? `<span class="wx-chip">${esc(wxShort(wxDay(d)))}</span>` : ''}${(() => { const o = !sh && omarDay(d); return o ? `<span class="od-auto" title="Omar, from his calendar">${o.emoji} ${esc(o.kind === 'recovery' ? 'Recovery' : o.label)}</span>` : ''; })()}${shiftBtn(d, sh, shortD(d))}<span class="muted">${open || ''}</span></span></div>
           ${evHtml}${rowsHtml}${anyHtml}${!items.length && !evs.length ? '<div class="muted">Nothing planned</div>' : ''}
           <label class="sy-meal"><span>Dinner</span><input type="text" id="wm-${d}" data-sy="meal" data-d="${d}" value="${esc(dinner)}" placeholder="What's for dinner?"></label>
-          ${mealRow(d, wk)}
+          ${mealRow(d, wk)}${dinner ? '' : ideasRow(d, i, ideaPool)}
         </div>`;
       });
       html += `<div class="wkt-cards">${cards.join('')}</div>`;
@@ -6242,6 +6249,37 @@ Rules:
     if (!lines.length) return `<div class="sy-mealrow"><button class="mini" data-act="meal-edit" data-d="${d}">Save ingredients for ${esc(name)}</button></div>`;
     return `<div class="sy-mealrow"><button class="mini ${added ? '' : 'primary'}" data-act="meal-add" data-d="${d}" ${added ? 'disabled' : ''}>${added ? 'On your grocery lists' : `Add ${lines.length} ingredient${lines.length === 1 ? '' : 's'} to grocery`}</button><button class="mini" data-act="meal-edit" data-d="${d}">Edit</button></div>`;
   }
+  // Dinner ideas: under an empty Dinner box, a few past dinners she hasn't had in the last week, longest ago first,
+  // so the week switches things up. Read from the dinner log and the Plan's saved dinners; takeout and leftovers skipped.
+  // If her own list runs short, a few cookbook mains fill in (dashed). Tapping one sets that night and adds its saved ingredients.
+  const IDEA_SKIP = /^(out|eat(ing)? out|take ?out|order(ed)? in|leftovers?)$|leftover|thanksgiving/i;
+  const IDEA_BOOK = ['Sumagiyya', 'Fattet Makdous', 'Fish with Tahini', 'Musakhan', 'Arayes', 'Mahshi', 'Malfouf', 'Kofta with tahini'];
+  let ideaShift = 0;
+  function dinnerIdeaPool(days) {
+    const td = today(), weekAgo = addDays(td, -7), seen = {};
+    const note = (name, date, takeout) => {
+      const k = mealKey(name); if (!k || IDEA_SKIP.test(k)) return;
+      const x = seen[k] || (seen[k] = { name: String(name).trim(), last: '', n: 0, takeout: false });
+      x.n++; if (takeout) x.takeout = true;
+      if (date && date > x.last) { x.last = date; x.name = String(name).trim(); }
+    };
+    const doc = dinnerDoc || {}, byId = {};
+    (Array.isArray(doc.dishes) ? doc.dishes : []).forEach(x => { if (x && x.id) byId[x.id] = x; });
+    (Array.isArray(doc.log) ? doc.log : []).forEach(e => { const dish = e && byId[e.dishId]; if (dish) note(dish.name, e.date, dish.takeout); });
+    Object.values(syncAll()).forEach(w => Object.entries((w && w.meals) || {}).forEach(([d, n]) => { if (n) note(n, d); }));
+    const planned = new Set(days.map(d => mealKey((syncWeekOf(mondayOf(d)).meals || {})[d])).filter(Boolean));
+    const mine = Object.entries(seen).filter(([k, x]) => !x.takeout && !planned.has(k) && !(x.last >= weekAgo && x.last <= td))
+      .sort((a, b) => (a[1].last < b[1].last ? -1 : a[1].last > b[1].last ? 1 : b[1].n - a[1].n)).map(([, x]) => ({ name: x.name }));
+    const have = new Set(Object.keys(seen));
+    const book = IDEA_BOOK.filter(n => !have.has(mealKey(n)) && !planned.has(mealKey(n))).map(name => ({ name, book: true }));
+    return mine.length >= 6 ? mine : mine.concat(book.slice(0, 6 - mine.length));
+  }
+  function ideasRow(d, i, pool) {
+    if (!pool || !pool.length) return '';
+    const n = Math.min(3, pool.length), start = ((i + ideaShift) * n) % pool.length, pick = [];
+    for (let j = 0; j < n; j++) pick.push(pool[(start + j) % pool.length]);
+    return `<div class="sy-ideas"><span class="sy-ideas-h">Ideas</span>${pick.map(x => `<button type="button" class="sy-idea${x.book ? ' ck' : ''}" data-act="dn-idea" data-d="${d}" data-n="${esc(x.name)}"${x.book ? ' title="From the cookbook"' : ''}>${esc(x.name)}</button>`).join('')}${pool.length > n ? '<button type="button" class="sy-idea-more" data-act="dn-more" aria-label="Show other ideas">↻</button>' : ''}</div>`;
+  }
   function saveSync(mon, patch) {
     const all = Object.assign({}, syncAll()); all[mon] = Object.assign(syncWeekOf(mon), patch);
     Object.keys(all).sort().slice(0, -10).forEach(k => delete all[k]);          // keep the last 10 weeks
@@ -7310,6 +7348,20 @@ Rules:
           mealLines(k).forEach(l => { n += addGrocery(l) || 0; });
           saveSync(mon, { mealAdded: Object.assign({}, wk.mealAdded, { [d]: k }) }); render();
           toast(n ? `${n} added to your grocery lists.` : 'Already on your grocery lists.'); break; }
+        case 'dn-more': ideaShift++; render(); break;
+        case 'dn-idea': { const d = el.dataset.d, name = el.dataset.n, mon = mondayOf(d), wk = syncWeekOf(mon), k = mealKey(name);
+          const before = new Set(Object.keys(S.grocery)), prevAdded = wk.mealAdded;
+          let n = 0; mealLines(k).forEach(l => { n += addGrocery(l) || 0; });
+          saveSync(mon, Object.assign({ meals: Object.assign({}, wk.meals, { [d]: name }) }, n || mealLines(k).length ? { mealAdded: Object.assign({}, wk.mealAdded, { [d]: k }) } : {}));
+          mealLogSet(d, name); render();
+          const fresh = Object.keys(S.grocery).filter(id => !before.has(id));
+          const day = d === today() ? 'tonight' : parseYmd(d).toLocaleDateString('en-US', { weekday: 'long' });
+          toast(`${name} for ${day}${n ? `, ${n} ingredient${n === 1 ? '' : 's'} added to grocery` : ''}.`, () => {
+            const w = syncWeekOf(mon); saveSync(mon, { meals: Object.assign({}, w.meals, { [d]: '' }), mealAdded: prevAdded });
+            fresh.forEach(id => { if (S.grocery[id]) stage('grocery', Object.assign({}, S.grocery[id], { archived: true })); });
+            commit(); mealLogSet(d, ''); render();
+          });
+          break; }
         case 'tl-work': ui.open.tlWork = !ui.open.tlWork; saveUi(); renderTimeline(); break;
         case 'plan-week': openRitual('week'); break;
         case 'week-send': sendWeekToOmar(); break;
