@@ -5,7 +5,9 @@ import { viewFor } from "@/lib/users";
 
 export const dynamic = "force-dynamic";
 
-const KINDS = new Set(["tasks", "projects", "grocery", "notes", "dumps", "meta", "trips", "rewards", "road", "overnight", "meals"]);
+const KINDS = new Set(["tasks", "projects", "grocery", "notes", "dumps", "meta", "trips", "rewards", "road", "overnight", "meals", "giftprices"]);
+// Written only by the server (the gift price check); the page can read them but not change them.
+const READ_ONLY = new Set(["giftprices"]);
 const TABLE = "dashboard_docs";
 
 async function owner() {
@@ -70,7 +72,7 @@ export async function POST(request: Request) {
     return Response.json({ error: "bad_json" }, { status: 400 });
   }
   const writes = (body.writes || []).filter(
-    (w) => w && KINDS.has(w.kind) && typeof w.id === "string" && w.id.length > 0 && w.id.length <= 200
+    (w) => w && KINDS.has(w.kind) && !READ_ONLY.has(w.kind) && typeof w.id === "string" && w.id.length > 0 && w.id.length <= 200
   );
   if (writes.length > 500) return Response.json({ error: "too_many" }, { status: 400 });
 
