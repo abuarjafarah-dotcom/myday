@@ -1264,6 +1264,79 @@ input, select, textarea { font-size: max(16px, 1rem); }
 .sp-pick[aria-pressed="true"] { border-color: var(--accent); }
 @media (prefers-reduced-motion: reduce) { .sp-card, .sp-meter i { transition: none; } }
 .hh-sub { font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin: 4px 0 6px; display: flex; justify-content: space-between; gap: 12px; }
+/* Weekly dinners (Nov 30): Plan › Week strip, prep ahead, grocery from dinners, recipe sheet */
+.dn-head { flex-wrap: wrap; row-gap: 0; }
+.dn-nav { display: inline-flex; align-items: center; gap: 0; font-size: 0.8125rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.dn-nav .mini { min-height: 36px; min-width: 32px; padding: 0 6px; font-size: 1rem; color: var(--muted); }
+.dn-day { flex: 0 0 3.6em; font-size: 0.8125rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.dn-day b { color: var(--text); font-weight: 600; }
+.dn-row.is-today .dn-day b { color: var(--accent); }
+.tl-title.dn-empty { color: var(--faint); }
+.dn-acts { padding-left: 3.6em; }
+.dn-type { display: flex; gap: 6px; margin-top: 8px; }
+.dn-type input { flex: 1 1 auto; min-width: 0; min-height: 44px; padding: 0 12px; border: 1px solid var(--border); border-radius: 10px; }
+.dn-acts .sy-mealrow { margin-top: 8px; }
+.dn-hint { margin: 6px 0 0; font-size: 0.75rem; color: var(--faint); }
+.dn-foot { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--border); }
+.dn-foot .mini { border-radius: 999px; padding: 0 14px; }
+.dn-foot .dn-lib { margin-left: auto; color: var(--accent); }
+.mini:disabled { opacity: .5; cursor: default; }
+.pa-list { margin-top: 6px; }
+.pa-row { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 52px; padding: 6px 0; border: 0; border-top: 1px solid var(--hair, var(--border)); background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; }
+.pa-row .wkt-box { margin-top: 0; }
+.pa-text { flex: 1 1 auto; min-width: 0; }
+.pa-t { display: block; font-size: 0.9375rem; line-height: 1.3; color: var(--text); }
+.pa-sub { display: block; font-size: 0.75rem; color: var(--faint); }
+.pa-when { flex: 0 0 auto; font-size: 0.75rem; color: var(--muted); white-space: nowrap; }
+.pa-row.done .pa-t { color: var(--faint); text-decoration: line-through; }
+.pa-card .tl-head .mini { min-height: 36px; color: var(--accent); }
+.dg-note { margin: 8px 0 0; font-size: 0.8125rem; line-height: 1.45; color: var(--muted); }
+.dg-note .toggle-line { padding: 0; }
+.dg-store { margin-top: 12px; }
+.dg-store-h { display: flex; align-items: baseline; justify-content: space-between; font-weight: 700; font-size: 0.9375rem; padding-bottom: 4px; border-bottom: 1px solid var(--border); }
+.dg-store-h .tl-count { margin-right: 0; }
+.dg-store .tl-eyebrow { margin-top: 10px; }
+.dg-row { display: flex; align-items: center; gap: 4px; min-height: 48px; border-top: 1px solid var(--hair, var(--border)); }
+.dg-store .tl-eyebrow + .dg-row { border-top: 0; }
+.dg-name { flex: 1 1 auto; min-width: 0; font-size: 0.9375rem; line-height: 1.3; color: var(--text); }
+.dg-for { display: block; font-size: 0.75rem; color: var(--faint); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.dg-row.on .dg-name { color: var(--faint); }
+.dg-on { flex: 0 0 auto; font-size: 0.75rem; font-weight: 600; color: var(--accent); }
+.dg-row .mini { min-height: 40px; }
+.dg-mv { font-size: 1rem; }
+.dg-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.dg-chip { min-height: 36px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--border); background: var(--soft); color: var(--muted); font-size: 0.8125rem; cursor: pointer; text-decoration: line-through; }
+html.rx-lock, html.rx-lock body { overflow: hidden; }
+.rx-sheet { position: fixed; inset: 0; z-index: 45; background: var(--bg); overflow-y: auto; -webkit-overflow-scrolling: touch; padding: env(safe-area-inset-top, 0px) max(16px, calc((100vw - 728px) / 2)) calc(32px + env(safe-area-inset-bottom, 0px)); }
+.rx-sheet[hidden] { display: none; }
+.rx-top { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; gap: 6px; padding: 12px 0 10px; background: var(--bg); }
+.rx-top h2 { flex: 1 1 auto; margin: 0; font-size: 1.125rem; font-weight: 700; color: var(--text); }
+.rx-top .mini { border-radius: 999px; padding: 0 14px; }
+.rx-x { font-size: 1.125rem; color: var(--muted) !important; min-width: 44px; }
+.rx-search { width: 100%; box-sizing: border-box; min-height: 44px; padding: 0 16px; border: 1px solid var(--border); border-radius: 999px; background: var(--card); margin-bottom: 10px; }
+.rx-seg { max-width: none; margin: 0 0 6px; }
+.rx-seg button.on { background: var(--accent); color: var(--on-accent); }
+.rx-row { display: flex; align-items: center; gap: 8px; border-top: 1px solid var(--hair, var(--border)); }
+.rx-row:first-child { border-top: 0; }
+.rx-main { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 1px; min-height: 58px; padding: 8px 0; border: 0; background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; }
+.rx-name { font-size: 1rem; font-weight: 600; color: var(--text); }
+.rx-meta { font-size: 0.75rem; font-weight: 400; color: var(--faint); }
+.rx-ar { flex: 0 0 auto; font-family: var(--serif); font-size: 0.9375rem; color: var(--muted); direction: rtl; }
+.rx-ar.big { font-size: 1.25rem; margin: 2px 0 0; }
+.rx-go { flex: 0 0 auto; min-width: 44px; min-height: 44px; border: 0; background: none; color: var(--faint); font-size: 1.375rem; cursor: pointer; }
+.rx-new { margin-top: 12px; }
+.rx-detail { padding-bottom: 24px; }
+.rx-title { font-family: var(--serif); font-weight: 400; font-size: 2rem; line-height: 1.15; margin: 6px 0 2px; color: var(--text); }
+.rx-detail h3 { margin: 22px 0 8px; font-size: 0.6875rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--faint); }
+.rx-detail .btn-add.full { margin-top: 16px; border-radius: 999px; }
+.rx-days { display: flex; flex-wrap: wrap; gap: 6px; }
+.rx-days button { min-height: 40px; min-width: 60px; padding: 0 10px; border-radius: 999px; border: 1px solid var(--border); background: none; color: var(--text); font-size: 0.8125rem; cursor: pointer; font-variant-numeric: tabular-nums; }
+.rx-days button.on { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.rx-ing { margin: 0; padding-left: 18px; columns: 2; column-gap: 24px; font-size: 0.9375rem; line-height: 1.6; color: var(--body); }
+.rx-ing li { break-inside: avoid; }
+.rx-dir { margin: 0; padding-left: 20px; font-size: 0.9375rem; line-height: 1.55; color: var(--body); }
+.rx-dir li { margin-bottom: 6px; }
+@media (max-width: 420px) { .rx-ing { columns: 1; } }
 </style>
 </head>
 <body>
@@ -1403,6 +1476,7 @@ input, select, textarea { font-size: max(16px, 1rem); }
       <div><span class="eyebrow">Plan · Week</span><h2 class="wkt-title" id="wkTitle"></h2></div>
       <div class="wkt-acts"><button class="btn-secondary" data-act="fridge">Fridge sheet</button></div>
     </div>
+    <div id="dinnerStrip"></div>
     <div id="wkSummary"></div>
     <div class="card energy-card">
       <div class="energy-head"><h2>Where your energy went</h2><div class="seg sm" id="energySeg" role="group" aria-label="Energy scope"></div></div>
@@ -1469,6 +1543,7 @@ input, select, textarea { font-size: max(16px, 1rem); }
 
 <!-- ======== GROCERY ======== -->
 <section id="grocery" class="tab-content">
+  <div id="dinnerGroc"></div>
   <div class="card">
     <h2>Quick add</h2>
     <div class="add-row">
@@ -2204,7 +2279,7 @@ input, select, textarea { font-size: max(16px, 1rem); }
     const keep = rememberFocus();
     renderHeader(); renderTabs(); renderHint(); renderSync();
     renderReview(); renderWaiting(); renderCarry(); renderToday(); renderAnytime(); renderSuggest();
-    renderSchedule(); renderWeek(); renderProjects(); renderDoneProjects(); renderIdeas(); renderGrocery(); renderRewards(); renderLive();
+    renderSchedule(); renderWeek(); renderDinners(); renderProjects(); renderDoneProjects(); renderIdeas(); renderGrocery(); renderDinnerGroc(); renderRewards(); renderLive();
     renderTracker(); renderSmart(); renderFamily(); renderSchoolAdmin(); renderNow(); renderPlan(); renderAssist(); renderResetBanner(); renderReset();
     renderRoutines(); renderSettings(); renderRecapBanner(); renderFoldCounts();
     renderTimeline(); renderRitual(); publishWidgetSoon();
@@ -2963,8 +3038,7 @@ Rules:
         return `<div class="week-day ${i === 0 ? 'is-today' : ''}"><div class="week-day-title"><span class="wkt-dname">${esc(dayLabelOf(d, i))}</span>
           <span class="week-tools">${wxDay(d) ? `<span class="wx-chip">${esc(wxShort(wxDay(d)))}</span>` : ''}${(() => { const o = !sh && omarDay(d); return o ? `<span class="od-auto" title="Omar, from his calendar">${o.emoji} ${esc(o.kind === 'recovery' ? 'Recovery' : o.label)}</span>` : ''; })()}${shiftBtn(d, sh, shortD(d))}<span class="muted">${open || ''}</span></span></div>
           ${evHtml}${rowsHtml}${anyHtml}${!items.length && !evs.length ? '<div class="muted">Nothing planned</div>' : ''}
-          <label class="sy-meal"><span>Dinner</span><input type="text" id="wm-${d}" data-sy="meal" data-d="${d}" value="${esc(dinner)}" placeholder="What's for dinner?"></label>
-          ${mealRow(d, wk)}
+          ${dinner ? `<div class="week-line"><span class="dot" style="background:${catColor('home')}"></span><span>🍽️ Dinner: ${esc(dinner)}</span></div>` : ''}
         </div>`;
       });
       html += `<div class="wkt-cards">${cards.join('')}</div>`;
@@ -6890,7 +6964,7 @@ Rules:
     if (tab === 'day') {
       if (ui.planDismissed && ui.planDismissed !== today()) ui.planDismissed = null;
       if (!plan && !ui.planDismissed) plan = buildPlan();
-      $('ritualDayBrief').innerHTML = dayBriefHtml() + (!plan ? '<div class="card"><button class="btn-add full" data-act="plan-open" style="margin:0">Suggest a plan for the rest of today</button></div>' : '');
+      $('ritualDayBrief').innerHTML = prepTodayHtml() + dayBriefHtml() + (!plan ? '<div class="card"><button class="btn-add full" data-act="plan-open" style="margin:0">Suggest a plan for the rest of today</button></div>' : '');
       renderPlan();
       $('ritualEve').innerHTML = eveningHtml();
       if (ui.hoScroll && $('handoffCard')) { ui.hoScroll = false; saveUi(); $('handoffCard').scrollIntoView({ block: 'start' }); }
@@ -7324,6 +7398,365 @@ Rules:
     applyDisplay();
     setInterval(() => { if (!document.hidden) { applyDisplay(); renderDecide(); } }, 60000);
   }
+
+
+  // ---------- weekly dinners (Nov 30): pick the week's dinners once, and the grocery list, prep-ahead list and recipes follow ----------
+  // Dinners live where they always have: syncWeekOf(mon).meals[date] (the Plan's "What's for dinner"), and still go to the dinner log.
+  // A dinner whose name matches a cookbook recipe (or one of its everyday names, like Zahra w lahme) brings its ingredients and prep.
+  // Any other dinner uses the ingredients saved for it (meta.mealItems), the same as before.
+  // New per-week fields: groc.have (items she already has), prepDone. New meta field: ingStore (where she buys an item).
+  const RECIPES = [{"id":"namoura","en":"Namoura","sub":"Mama Madhoun","ar":"نمورة ماما مدهون","sec":"dessert","ing":["1 cup laban rayeb","1/3 cup sugar","1/2 tsp baking soda","1 cup coarse semolina","Ghee for the tray","Almonds","Syrup: 1 cup sugar, 1/2 cup water, 1/3 stick butter"],"dir":["Mix the laban, sugar and baking soda and let it stand.","Add the coarse semolina.","Grease the tray with ghee and heat it in the oven for 15 minutes. Spread the batter, cut it and add the almonds.","Brown it for a couple of minutes.","Boil the sugar and water for the syrup, add the butter, and pour it over the hot namoura."],"items":[["Laban (plain yogurt)","Dairy & eggs"],["Sugar","Pantry"],["Baking soda","Pantry"],["Semolina","Rice & grains"],["Ghee","Dairy & eggs"],["Almonds","Pantry"],["Butter","Dairy & eggs"]],"prep":[],"alias":[]},{"id":"qudret","en":"Qudret Qader","sub":"","ar":"قدرة قادر","sec":"dessert","ing":["Caramel","Milk","2 eggs","Vanilla","Cake base"],"dir":[],"items":[["Caramel or sugar","Pantry"],["Milk","Dairy & eggs"],["Eggs","Dairy & eggs"],["Vanilla","Spices"],["Sponge cake base","Bakery"]],"prep":[],"alias":[]},{"id":"anise","en":"Anise Biscuit","sub":"","ar":"بسكوت اليانسون","sec":"dessert","ing":["Anise seeds","Powdered sugar","Eggs","Corn oil","Flour","Baking powder"],"dir":["Whisk the eggs and sugar.","Add the oil, flour, baking powder and anise.","Spread on a tray and bake at 180°C for 30 minutes.","Cut and turn."],"items":[["Anise seeds","Spices"],["Powdered sugar","Pantry"],["Eggs","Dairy & eggs"],["Vegetable oil","Pantry"],["Flour","Pantry"],["Baking powder","Pantry"]],"prep":[],"alias":[]},{"id":"awameh","en":"Awameh","sub":"","ar":"عوامة","sec":"dessert","ing":["Flour","Yeast","Cornstarch","Baking powder","Warm water"],"dir":[],"items":[["Flour","Pantry"],["Yeast","Pantry"],["Cornstarch","Pantry"],["Baking powder","Pantry"]],"prep":[],"alias":[]},{"id":"qatayef","en":"Qatayef","sub":"","ar":"قطايف","sec":"dessert","ing":["1½ cups flour","½ tsp baking powder","½ tsp yeast","½ cup semolina","1 tbsp sugar","1 cup water"],"dir":[],"items":[["Flour","Pantry"],["Baking powder","Pantry"],["Yeast","Pantry"],["Semolina","Rice & grains"],["Sugar","Pantry"]],"prep":[],"alias":[]},{"id":"yalanji","en":"Yalanji","sub":"","ar":"يالنجي","sec":"starter","ing":["Tomato","Cinnamon","Allspice","Salt","Black pepper","Rice","Parsley","Onion"],"dir":[],"items":[["Tomatoes","Produce"],["Cinnamon","Spices"],["Allspice","Spices"],["Salt","Spices"],["Black pepper","Spices"],["Rice","Rice & grains"],["Parsley","Produce"],["Onions","Produce"]],"prep":[["sun","Make the rice filling"]],"alias":[]},{"id":"halisba","en":"Hal Isba'","sub":"","ar":"حل أصبع","sec":"starter","ing":["Caramelized onion","Salt","Pepper","Eggs","Torn bread","Vermicelli"],"dir":["Caramelize the onion.","Season with salt and pepper.","Drop the eggs into the water.","Serve over torn bread and vermicelli."],"items":[["Onions","Produce"],["Salt","Spices"],["Black pepper","Spices"],["Eggs","Dairy & eggs"],["Pita bread","Bakery"],["Vermicelli","Rice & grains"]],"prep":[["sun","Caramelize the onion ahead"]],"alias":[]},{"id":"qalayet","en":"Qalayet Bandora","sub":"","ar":"قلاية بندورة","sec":"starter","ing":["Small onions","Peeled tomatoes","Garlic","Pepper"],"dir":[],"items":[["Onions","Produce"],["Tomatoes","Produce"],["Garlic","Produce"],["Black pepper","Spices"]],"prep":[],"alias":[]},{"id":"makdous","en":"Fattet Makdous","sub":"","ar":"فتة مكدوس","sec":"main","ing":["Bread","Fried peeled eggplant","2 peeled tomatoes","Onion","Garlic","1 tbsp tomato paste","Salt","Pepper","Mixed spice","Cardamom","Pomegranate molasses","Tahini","Laban","Vinegar"],"dir":["Fry the bread and the peeled eggplant.","Cook the peeled tomatoes with the onion, garlic and tomato paste.","Layer the bread, tomato, eggplant and laban.","Top with tahini sauce (tahini, laban, vinegar, salt, pepper and garlic) and pomegranate molasses."],"items":[["Pita bread","Bakery"],["Eggplant","Produce"],["Tomatoes","Produce"],["Onions","Produce"],["Garlic","Produce"],["Tomato paste","Pantry"],["Salt","Spices"],["Black pepper","Spices"],["Mixed spice","Spices"],["Cardamom","Spices"],["Pomegranate molasses","Pantry"],["Tahini","Pantry"],["Laban (plain yogurt)","Dairy & eggs"],["Vinegar","Pantry"]],"prep":[["sun","Fry the eggplant ahead and keep it in the fridge"]],"alias":["fatteh makdous","fattet makdous"]},{"id":"eggplant","en":"Eggplant & Meat","sub":"","ar":"باذنجان ولحمة","sec":"main","ing":["Fried eggplant","Peeled tomatoes","Fried onion","Chickpeas","Horn pepper","Meat broth"],"dir":["Simmer everything in the meat broth for 15 minutes."],"items":[["Eggplant","Produce"],["Tomatoes","Produce"],["Onions","Produce"],["Chickpeas (canned)","Pantry"],["Long green peppers","Produce"],["Beef or lamb broth","Pantry"]],"prep":[["sun","Fry the eggplant and onion ahead"],["sun","Make the meat broth ahead"]],"alias":["batinjan w lahme","batinjan"]},{"id":"fishtahini","en":"Fish with Tahini","sub":"","ar":"سمك بطحينية","sec":"main","ing":["Fish","Pepper","Garlic","Salt","Dried coriander","Cumin","Lemon","Flour","Cornstarch","Baking powder","Fried onion rings","Tahini","Vinegar","1 cup water"],"dir":["Marinate the fish with pepper, garlic and salt for 2 hours.","Add the dried coriander, cumin and lemon.","Coat with flour, cornstarch and baking powder.","Fry the onion rings.","Blend the tahini, vinegar, salt and a cup of water and pour it over the fish.","Bake everything for 30 minutes."],"items":[["White fish","Meat & fish"],["Black pepper","Spices"],["Garlic","Produce"],["Salt","Spices"],["Ground coriander","Spices"],["Cumin","Spices"],["Lemons","Produce"],["Flour","Pantry"],["Cornstarch","Pantry"],["Baking powder","Pantry"],["Onions","Produce"],["Tahini","Pantry"],["Vinegar","Pantry"]],"prep":[["night","Move the fish to the fridge to thaw"],["day","Marinate the fish 2 hours before cooking"]],"alias":[]},{"id":"turkey","en":"Turkey","sub":"","ar":"ديك رومي","sec":"main","ing":["Turkey","Salt","Flour","Vinegar","Black pepper","Allspice","Cardamom","Paprika","Ginger","Garlic","Onion","Laban","Oil","Carrots","Lemon"],"dir":[],"items":[["Turkey","Meat & fish"],["Salt","Spices"],["Flour","Pantry"],["Vinegar","Pantry"],["Black pepper","Spices"],["Allspice","Spices"],["Cardamom","Spices"],["Paprika","Spices"],["Ground ginger","Spices"],["Garlic","Produce"],["Onions","Produce"],["Laban (plain yogurt)","Dairy & eggs"],["Vegetable oil","Pantry"],["Carrots","Produce"],["Lemons","Produce"]],"prep":[["sun","Thaw the turkey in the fridge (about a day per 4 lb)"],["night","Rub the turkey with laban and spices"]],"alias":[]},{"id":"sumagiyya","en":"Sumagiyya","sub":"","ar":"سماقية","sec":"main","ing":["Pre-cooked meat","Swiss chard","Sumac","Sautéed onion","Garlic","Pepper","Meat broth","Flour","Tahini","Lemon","Salt"],"dir":[],"items":[["Stew meat (lamb or beef)","Meat & fish"],["Swiss chard","Produce"],["Sumac","Spices"],["Onions","Produce"],["Garlic","Produce"],["Black pepper","Spices"],["Beef or lamb broth","Pantry"],["Flour","Pantry"],["Tahini","Pantry"],["Lemons","Produce"],["Salt","Spices"]],"prep":[["sun","Cook the meat and broth ahead"],["sun","Wash and chop the chard"]],"alias":["sumagiyyeh","summagiyya","sumaghiyeh"]},{"id":"lamb","en":"Lamb Leg","sub":"","ar":"فخذة خروف","sec":"main","ing":["Laban (yogurt)","2 tbsp oil","2 tbsp vinegar","Pepper","Ginger","Cinnamon","Salt","Turmeric","Garlic","Onion","Boiling water"],"dir":["Tuck garlic into the meat.","Cook it with the onion, cinnamon, bay leaf and boiling water."],"items":[["Lamb leg","Meat & fish"],["Laban (plain yogurt)","Dairy & eggs"],["Vegetable oil","Pantry"],["Vinegar","Pantry"],["Black pepper","Spices"],["Ground ginger","Spices"],["Cinnamon","Spices"],["Salt","Spices"],["Turmeric","Spices"],["Garlic","Produce"],["Onions","Produce"],["Bay leaves","Spices"]],"prep":[["night","Move the lamb to the fridge to thaw"],["night","Marinate the lamb in laban and spices"]],"alias":["lamb"]},{"id":"honeycomb","en":"Honeycomb Dough","sub":"","ar":"عجينة خلية النحل","sec":"dessert","ing":["Flour","¾ cup warm milk","Sugar","Yeast","Egg yolk","Mazola oil"],"dir":[],"items":[["Flour","Pantry"],["Milk","Dairy & eggs"],["Sugar","Pantry"],["Yeast","Pantry"],["Eggs","Dairy & eggs"],["Vegetable oil","Pantry"]],"prep":[],"alias":[]},{"id":"laban","en":"Homemade Laban","sub":"","ar":"لبن","sec":"starter","ing":["Milk","Boiled water","Powdered milk","Laban starter (yogurt)"],"dir":["Fill an empty yogurt container with milk.","Add the boiled milk and powdered milk, then the yogurt starter.","Place in a warm oven and leave overnight."],"items":[["Milk","Dairy & eggs"],["Powdered milk","Pantry"],["Plain yogurt (starter)","Dairy & eggs"]],"prep":[["night","Start the laban so it sets overnight"]],"alias":[]},{"id":"friedfish","en":"Fried Fish with Rice","sub":"","ar":"سمك مقلي مع رز","sec":"main","ing":["Fish","Cumin","Garlic","Pepper","Salt","Flour","Onion","Fish oil","Rice","Spices","Turmeric","Black pepper","Dried lime","Mixed spice"],"dir":["Fry the fish with cumin, garlic, pepper, salt and flour for 30 minutes.","Sauté the onion in the fish oil and add the rice.","Season with spices, turmeric, black pepper, ground dried lime and mixed spice."],"items":[["White fish","Meat & fish"],["Cumin","Spices"],["Garlic","Produce"],["Black pepper","Spices"],["Salt","Spices"],["Flour","Pantry"],["Onions","Produce"],["Rice","Rice & grains"],["Turmeric","Spices"],["Dried lime","Spices"],["Mixed spice","Spices"]],"prep":[["night","Move the fish to the fridge to thaw"]],"alias":["sayadieh","sayadiyeh"]},{"id":"malfouf","en":"Malfouf","sub":"","ar":"ملفوف","sec":"starter","ing":["Cabbage","Rice","Cilantro","Dill","Ground meat","Tomato","Onion","Garlic","Cumin","Lemon"],"dir":[],"items":[["Cabbage","Produce"],["Rice","Rice & grains"],["Cilantro","Produce"],["Dill","Produce"],["Ground beef","Meat & fish"],["Tomatoes","Produce"],["Onions","Produce"],["Garlic","Produce"],["Cumin","Spices"],["Lemons","Produce"]],"prep":[["sun","Blanch the cabbage leaves ahead"],["sun","Mix the rice and meat filling"]],"alias":["malfouf mahshi","cabbage rolls"]},{"id":"maqluba","en":"Maqluba","sub":"","ar":"مقلوبة","sec":"main","ing":["Eggplant","Tomato","Fried onion","Meat cooked with whole spices","Egyptian rice","Turmeric","Seven spice","Salt","Cinnamon","Black pepper"],"dir":[],"items":[["Eggplant","Produce"],["Tomatoes","Produce"],["Onions","Produce"],["Stew meat (lamb or beef)","Meat & fish"],["Rice","Rice & grains"],["Turmeric","Spices"],["Seven spice","Spices"],["Salt","Spices"],["Cinnamon","Spices"],["Black pepper","Spices"]],"prep":[["sun","Cook the meat with whole spices (keeps 2 days)"],["sun","Fry the eggplant ahead"]],"alias":["maqloube","maqlouba","maqlooba","makloubeh","maqloubeh"]},{"id":"mahshi","en":"Mahshi","sub":"","ar":"محشي","sec":"main","ing":["Zucchini","Meat","Onion","Half a tub of laban","Egg","1 tbsp cornstarch","Hot water","Salt","Black pepper","Garlic","Rice"],"dir":["Stuff the zucchini with the meat and onion.","Fry the stuffed zucchini until golden on all sides.","For the sauce, mix the laban, egg, cornstarch and hot water and bring it to a boil with salt and black pepper.","Fry the garlic and rice and add them to the sauce."],"items":[["Zucchini","Produce"],["Ground beef","Meat & fish"],["Onions","Produce"],["Laban (plain yogurt)","Dairy & eggs"],["Eggs","Dairy & eggs"],["Cornstarch","Pantry"],["Salt","Spices"],["Black pepper","Spices"],["Garlic","Produce"],["Rice","Rice & grains"]],"prep":[["sun","Core the zucchini and make the filling"]],"alias":["kousa","kousa mahshi","koosa"]},{"id":"arayes","en":"Arayes","sub":"","ar":"عرايس","sec":"main","ing":["Pita bread","Ground beef","Onion","Tomato","Parsley","Olive oil","Salt","Black pepper","Allspice"],"dir":[],"items":[["Pita bread","Bakery"],["Ground beef","Meat & fish"],["Onions","Produce"],["Tomatoes","Produce"],["Parsley","Produce"],["Olive oil","Pantry"],["Salt","Spices"],["Black pepper","Spices"],["Allspice","Spices"]],"prep":[["sun","Mix the meat filling"]],"alias":[]},{"id":"musakhan","en":"Palestinian Chicken Musakhan","sub":"","ar":"مسخّن دجاج فلسطيني","sec":"main","ing":["Chicken","Onion","Sumac","Olive oil","Allspice","Cinnamon","Salt","Black pepper","Taboon bread","Pine nuts","Almonds","Parsley","Pomegranate seeds","Lemon"],"dir":[],"items":[["Chicken","Meat & fish"],["Onions","Produce"],["Sumac","Spices"],["Olive oil","Pantry"],["Allspice","Spices"],["Cinnamon","Spices"],["Salt","Spices"],["Black pepper","Spices"],["Taboon bread","Bakery"],["Pine nuts","Pantry"],["Almonds","Pantry"],["Parsley","Produce"],["Pomegranate seeds","Produce"],["Lemons","Produce"]],"prep":[["night","Marinate the chicken in sumac and olive oil"],["sun","Slow-cook the onions in olive oil and sumac"]],"alias":["msakhan","musakhan"]},{"id":"cauliflower","en":"Cauliflower & Meat","sub":"","ar":"زهرة ولحمة","sec":"main","ing":["Cauliflower","Meat"],"dir":[],"items":[["Cauliflower","Produce"],["Stew meat (lamb or beef)","Meat & fish"]],"prep":[["sun","Cook the meat ahead"],["sun","Cut the cauliflower into florets"]],"alias":["zahra","zahra w lahme","zahra o lahme","zahra wa lahme","zahra w lahmeh","zahra o lahmeh"]},{"id":"kofta","en":"Kofta Bil Khall Wal Tahiniya","sub":"","ar":"كفتة بالخل والطحينية","sec":"main","ing":["Kofta made from ground beef","Potatoes","Tomatoes","Tomato paste","Tahini","Vinegar","Water","Salt","Black pepper"],"dir":["Arrange the kofta with sliced potatoes and tomatoes in a baking dish.","Make the sauce with tomato paste, tahini, vinegar and water.","Pour it over the dish and bake until the kofta is cooked through and the potatoes are tender."],"items":[["Ground beef","Meat & fish"],["Potatoes","Produce"],["Tomatoes","Produce"],["Tomato paste","Pantry"],["Tahini","Pantry"],["Vinegar","Pantry"],["Salt","Spices"],["Black pepper","Spices"]],"prep":[["sun","Shape the kofta and chill it"]],"alias":["kofta","kofta bil tahini","kofta tahini"]},{"id":"maftoul","en":"Maftoul","sub":"","ar":"مفتول","sec":"main","ing":[],"dir":[],"items":[],"prep":[],"alias":[]},{"id":"gazawi","en":"Gazawi Meat Fatteh with Rice","sub":"","ar":"فتة لحمة ورز غزاوية","sec":"main","ing":[],"dir":[],"items":[],"prep":[],"alias":[]}];
+  const DN_AISLES = ['Produce', 'Meat & fish', 'Dairy & eggs', 'Bakery', 'Rice & grains', 'Pantry', 'Spices', 'More'];
+  const DN_BASICS = new Set(['Salt', 'Black pepper', 'Vegetable oil', 'Olive oil', 'Vinegar', 'Flour', 'Sugar', 'Baking powder', 'Baking soda', 'Cornstarch', 'Yeast', 'Powdered sugar']);
+  const DN_STORE = { 'Produce': "Trader Joe's", 'Dairy & eggs': "Trader Joe's", 'Bakery': "Trader Joe's", 'Meat & fish': 'Costco', 'Rice & grains': 'Costco', 'Pantry': 'Costco', 'Spices': 'Other', 'More': "Trader Joe's" };
+  const DN_SKIP = /\b(out|eating out|take ?out|leftovers?|restaurant|order in)\b/i;
+  const DN_SEC = { yours: 'Yours', main: 'Mains', starter: 'Starters', dessert: 'Sweets' };
+  const rxKey = s => norm(s);
+  const RX_BY = {};
+  RECIPES.forEach(r => [r.en, r.id, ...r.alias].forEach(a => { RX_BY[rxKey(a)] = r; }));
+  const recipeOf = name => (name ? RX_BY[rxKey(name)] || null : null);
+  const rxById = id => RECIPES.find(r => r.id === id) || null;
+  const dnBasic = (n, a) => a === 'Spices' || DN_BASICS.has(n);
+  const dnDayShort = d => parseYmd(d).toLocaleDateString('en-US', { weekday: 'short' });
+  const dnDayNum = d => parseYmd(d).getDate();
+  const dnDayLong = d => parseYmd(d).toLocaleDateString('en-US', { weekday: 'long' });
+  const dnRange = mon => { const f = d => parseYmd(d).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }); return `${f(mon)} – ${f(addDays(mon, 6))}`; };
+  function dnMon() {
+    if (ui.dnOffAt !== today()) { ui.dnOff = 0; ui.dnOffAt = today(); }
+    return addDays(syncWeekStart(), 7 * (ui.dnOff || 0));
+  }
+  const dnDays = mon => [0, 1, 2, 3, 4, 5, 6].map(i => addDays(mon, i));
+  let dnOpenDay = null, dnTyping = null;
+  let rx = null;                      // the recipe sheet: { pick: date|null, view: {id|name}|null, q, sec }
+
+  function dnSet(d, name, quiet) {
+    const mon = mondayOf(d), wk = syncWeekOf(mon), prev = (wk.meals || {})[d] || '';
+    const text = String(name || '').trim();
+    saveSync(mon, { meals: Object.assign({}, wk.meals, { [d]: text }) });
+    mealLogSet(d, text);
+    if (!quiet) toast(text ? `${text} on ${dnDayLong(d)}` : `${dnDayLong(d)} cleared`, () => dnSet(d, prev, true));
+  }
+  function dnStoreFor(n, a) {
+    const list = stores(), o = (meta().ingStore || {})[n];
+    if (o && list.includes(o)) return o;
+    const d = DN_STORE[a]; return list.includes(d) ? d : list[0];
+  }
+  function dnCustom(line) {                       // "rice at Costco" keeps its store, like the old one-tap add
+    let s = line, store = null;
+    for (const st of stores()) {
+      const re = new RegExp(`\\s*(?:\\bto\\b|\\bat\\b|\\bfrom\\b|@)\\s*${st.replace(/[.*+?^${}()|[\]\\']/g, '\\$&')}\\s*$`, 'i');
+      if (re.test(s)) { store = st; s = s.replace(re, '').trim(); break; }
+    }
+    return [s.charAt(0).toUpperCase() + s.slice(1), 'More', store];
+  }
+  // The week's grocery list, built from its dinners. One line per item, with the dinners that use it.
+  function dnGroc(mon) {
+    const wk = syncWeekOf(mon), have = (wk.groc || {}).have || {}, map = new Map(), missing = [], dinners = [];
+    dnDays(mon).forEach(d => {
+      const name = (wk.meals || {})[d]; if (!name || DN_SKIP.test(name)) return;
+      const r = recipeOf(name);
+      const items = r ? r.items : mealLines(mealKey(name)).map(dnCustom);
+      dinners.push(name);
+      if (!items.length) { missing.push({ d, name, r }); return; }
+      items.forEach(([n, a, st]) => {
+        const k = norm(n); if (!k) return;
+        const cur = map.get(k) || { key: k, name: n, aisle: a, store: st || dnStoreFor(n, a), basic: dnBasic(n, a), for: [] };
+        const label = r ? r.en : name; if (!cur.for.includes(label)) cur.for.push(label);
+        map.set(k, cur);
+      });
+    });
+    const open = Object.values(S.grocery).filter(g => !g.archived && !g.checked);
+    const shared = (costcoShared || []).filter(c => !c.checked);
+    const all = [...map.values()].map(x => Object.assign(x, {
+      have: !!have[x.key],
+      onList: open.some(g => norm(g.item) === x.key) || shared.some(c => norm(c.item) === x.key)
+    }));
+    return { all, missing, dinners };
+  }
+  function dnPrep(mon) {
+    const wk = syncWeekOf(mon), done = wk.prepDone || {}, out = [];
+    dnDays(mon).forEach((d, di) => {
+      const r = recipeOf((wk.meals || {})[d]); if (!r) return;
+      r.prep.forEach(([when, text], i) => {
+        const key = `${d}|${r.id}|${i}`;
+        const whenLabel = when === 'night' ? `${dnDayShort(addDays(d, -1))} night` : when === 'day' ? `${dnDayShort(d)}, 2 hrs before` : 'Sunday';
+        out.push({ key, text, r, d, whenLabel, order: when === 'sun' ? -1 : di, done: !!done[key] });
+      });
+    });
+    return out.sort((a, b) => a.order - b.order);
+  }
+
+  // ----- Plan > Week: Dinners this week -----
+  function renderDinners() {
+    const el = $('dinnerStrip'); if (!el) return;
+    const mon = dnMon(), wk = syncWeekOf(mon), td = today(), days = dnDays(mon);
+    const planned = days.filter(d => (wk.meals || {})[d]).length;
+    const rows = days.map(d => {
+      const name = (wk.meals || {})[d] || '', r = recipeOf(name), open = dnOpenDay === d;
+      let acts = '';
+      if (open) {
+        acts = `<div class="tl-acts dn-acts"><div class="cap-seg">
+            <button type="button" data-act="dn-pick" data-d="${d}">${name ? 'Change' : 'Pick'}</button>
+            <button type="button" data-act="dn-type" data-d="${d}">Type it</button>
+            ${r ? `<button type="button" data-act="rx-view" data-id="${r.id}">Recipe</button>` : name && !DN_SKIP.test(name) ? `<button type="button" data-act="meal-edit" data-d="${d}">Ingredients</button>` : ''}
+            ${name ? `<button type="button" data-act="dn-clear" data-d="${d}">Clear</button>` : ''}
+          </div>
+          ${dnTyping === d ? `<div class="dn-type"><input type="text" id="dn-in-${d}" data-dnin="${d}" value="${esc(name)}" placeholder="What's for dinner?" aria-label="Dinner on ${esc(dnDayLong(d))}" enterkeyhint="done"><button class="mini primary" data-act="dn-save" data-d="${d}">Save</button></div>` : ''}
+          ${ui.mealEdit === d ? mealRow(d, wk) : ''}
+          ${!r && name && !DN_SKIP.test(name) && ui.mealEdit !== d ? `<p class="dn-hint">${mealLines(mealKey(name)).length ? `${mealLines(mealKey(name)).length} ingredients saved for ${esc(name)}.` : `Save ingredients once and ${esc(name)} fills the grocery list every time.`}</p>` : ''}
+        </div>`;
+      }
+      return `<div class="tl-a-item dn-row ${open ? 'open' : ''} ${d === td ? 'is-today' : ''}">
+        <button type="button" class="tl-a-main" data-act="${name ? 'dn-open' : 'dn-pick'}" data-d="${d}" aria-expanded="${open}">
+          <span class="dn-day">${esc(dnDayShort(d))} <b>${dnDayNum(d)}</b></span>
+          <span class="tl-title ${name ? '' : 'dn-empty'}">${esc(name || 'Pick dinner')}</span>
+          ${d === td ? '<span class="tl-from">Tonight</span>' : ''}${r ? '<span class="tl-tag">Recipe</span>' : ''}
+        </button>${acts}</div>`;
+    }).join('');
+    const prep = dnPrep(mon), prepLeft = prep.filter(p => !p.done).length;
+    const g = dnGroc(mon), need = g.all.filter(x => !x.have && !x.basic && !x.onList).length;
+    el.innerHTML = `<section class="tl-card dn-card" aria-label="Dinners this week">
+      <div class="tl-head dn-head"><span class="tl-h">Dinners</span><span class="tl-count">${planned} of 7 planned</span>
+        <span class="dn-nav"><button type="button" class="mini ghost" data-act="dn-wk" data-v="-1" aria-label="Week before">‹</button><span>${esc(dnRange(mon))}</span><button type="button" class="mini ghost" data-act="dn-wk" data-v="1" aria-label="Week after">›</button></span></div>
+      ${rows}
+      <div class="dn-foot">
+        <button type="button" class="mini primary" data-act="dg-go" ${g.dinners.length ? '' : 'disabled'}>Prep the groceries${need ? ` · ${need}` : ''}</button>
+        ${prep.length ? `<button type="button" class="mini" data-act="pa-toggle" aria-expanded="${!!ui.paOpen}">Prep ahead · ${prepLeft || '✓'}</button>` : ''}
+        <button type="button" class="mini ghost dn-lib" data-act="rx-open">Recipes</button>
+      </div>
+      ${ui.paOpen && prep.length ? `<div class="pa-list">${prep.map(paRow).join('')}</div>` : ''}
+    </section>`;
+  }
+  const paRow = p => `<button type="button" class="pa-row ${p.done ? 'done' : ''}" data-act="pa-tick" data-k="${esc(p.key)}" aria-pressed="${p.done}">
+      <span class="wkt-box ${p.done ? 'on' : ''}" aria-hidden="true"></span>
+      <span class="pa-text"><span class="pa-t">${esc(p.text)}</span><span class="pa-sub">${esc(dnDayShort(p.d))} · ${esc(p.r.en)}</span></span>
+      <span class="pa-when">${esc(p.whenLabel)}</span></button>`;
+
+  // ----- Plan > Today, Sundays: the week's prep-ahead list -----
+  function prepTodayHtml() {
+    const sunday = parseYmd(today()).getDay() === 0 || /[?&]sunday=1\b/.test(location.search);
+    if (!sunday) return '';
+    const mon = syncWeekStart(), prep = dnPrep(mon); if (!prep.length) return '';
+    const left = prep.filter(p => !p.done).length;
+    return `<section class="tl-card pa-card" aria-label="Prep ahead">
+      <div class="tl-head"><span class="tl-h">Prep ahead</span><span class="tl-count">${left ? `${left} of ${prep.length} left` : 'All done'}</span><button type="button" class="mini ghost" data-act="dn-goweek">This week's dinners</button></div>
+      <div class="pa-list">${prep.map(paRow).join('')}</div></section>`;
+  }
+
+  // ----- Grocery: built from the week's dinners -----
+  function renderDinnerGroc() {
+    const el = $('dinnerGroc'); if (!el) return;
+    const mon = dnMon(), wk = syncWeekOf(mon), g = dnGroc(mon);
+    if (!g.dinners.length) {
+      el.innerHTML = `<section class="tl-card dg-card"><div class="tl-head"><span class="tl-h">From your dinners</span><span class="tl-count">${esc(dnRange(mon))}</span></div>
+        <p class="dg-note">Pick this week's dinners and the list fills itself, sorted by store and aisle.</p>
+        <button type="button" class="btn-add full" data-act="dn-goweek">Plan dinners</button></section>`;
+      return;
+    }
+    const open = ui.dgOpen === mon;
+    const want = g.all.filter(x => !x.have && (!x.basic || ui.dgBasics));
+    const toAdd = want.filter(x => !x.onList);
+    const storeList = stores().filter(s => want.some(x => x.store === s));
+    const head = `<div class="tl-head"><span class="tl-h">From your dinners</span><span class="tl-count">${g.dinners.length} dinner${g.dinners.length === 1 ? '' : 's'} · ${esc(dnRange(mon))}</span></div>`;
+    if (!open) {
+      el.innerHTML = `<section class="tl-card dg-card">${head}
+        <p class="dg-note">${esc(g.dinners.slice(0, 4).join(', '))}${g.dinners.length > 4 ? ` and ${g.dinners.length - 4} more` : ''}. ${toAdd.length} item${toAdd.length === 1 ? '' : 's'} to get across ${storeList.length} store${storeList.length === 1 ? '' : 's'}.</p>
+        <button type="button" class="btn-add full" data-act="dg-open">Prep the groceries</button></section>`;
+      return;
+    }
+    const body = storeList.map(s => {
+      const mine = want.filter(x => x.store === s);
+      const aisles = DN_AISLES.filter(a => mine.some(x => x.aisle === a));
+      return `<div class="dg-store"><div class="dg-store-h"><span>${STORE_ICON[s] || '🏪'} ${esc(s)}</span><span class="tl-count">${mine.filter(x => !x.onList).length || '✓'}</span></div>
+        ${aisles.map(a => `<p class="tl-eyebrow">${esc(a === 'More' ? 'Your saved ingredients' : a)}</p>${mine.filter(x => x.aisle === a).map(dgRow).join('')}`).join('')}</div>`;
+    }).join('');
+    const basics = g.all.filter(x => x.basic && !x.have), had = g.all.filter(x => x.have);
+    el.innerHTML = `<section class="tl-card dg-card">${head}
+      ${body || '<p class="dg-note">Everything is on your lists or in the pantry.</p>'}
+      ${basics.length ? `<p class="dg-note">${ui.dgBasics ? 'Showing' : 'Left out'} ${basics.length} pantry basics: ${esc(basics.slice(0, 6).map(x => x.name.toLowerCase()).join(', '))}${basics.length > 6 ? '…' : ''}. <button type="button" class="toggle-line" data-act="dg-basics">${ui.dgBasics ? 'Hide them' : 'Show them'}</button></p>` : ''}
+      ${had.length ? `<p class="dg-note">You have these. Tap one to put it back.</p><div class="dg-chips">${had.map(x => `<button type="button" class="dg-chip" data-act="dg-have" data-k="${esc(x.key)}">${esc(x.name)}</button>`).join('')}</div>` : ''}
+      ${g.missing.map(m => `<p class="dg-note">${esc(m.name)} (${esc(dnDayShort(m.d))}) has no ingredients saved yet. <button type="button" class="toggle-line" data-act="dn-ing" data-d="${m.d}">Add them</button></p>`).join('')}
+      <button type="button" class="btn-add full" data-act="dg-add" ${toAdd.length ? '' : 'disabled'}>${toAdd.length ? `Add ${toAdd.length} to my store lists` : 'All on your store lists'}</button>
+    </section>`;
+  }
+  const dgRow = x => `<div class="dg-row ${x.onList ? 'on' : ''}">
+      <span class="dg-name">${esc(x.name)}<span class="dg-for">${esc(x.for.join(', '))}</span></span>
+      ${x.onList ? '<span class="dg-on">On list</span>' : ''}
+      <button type="button" class="mini ghost dg-mv" data-act="dg-move" data-k="${esc(x.key)}" data-n="${esc(x.name)}" data-a="${esc(x.aisle)}" aria-label="Buy ${esc(x.name)} at another store">⇄</button>
+      <button type="button" class="mini ghost" data-act="dg-have" data-k="${esc(x.key)}">Have it</button></div>`;
+  function dgAdd() {
+    const mon = dnMon(), g = dnGroc(mon);
+    const toAdd = g.all.filter(x => !x.have && (!x.basic || ui.dgBasics) && !x.onList);
+    const ids = [];
+    toAdd.forEach(x => {
+      const id = newId('g'); ids.push(id);
+      stage('grocery', { id, item: x.name, store: x.store, checked: false, archived: false, quantity: null, notes: `For ${x.for.join(', ')}`, createdAt: Date.now() });
+      ui.open['g-' + x.store] = true;
+    });
+    if (!ids.length) return;
+    saveSync(mon, { groc: Object.assign({}, syncWeekOf(mon).groc, { addedAt: Date.now() }) });
+    saveUi(); commit();
+    if (toAdd.some(x => x.store === 'Costco')) setTimeout(loadCostco, 4000);
+    toast(`${ids.length} added to your store lists`, () => {
+      ids.forEach(id => { const it = S.grocery[id]; if (it) stage('grocery', Object.assign({}, it, { archived: true, archivedAt: Date.now() })); });
+      commit(); setTimeout(loadCostco, 4000);
+    });
+  }
+
+  // ----- Recipes: a sheet over the page, to browse, pick for a night, read and print -----
+  function rxYours() {                            // her own dinners, most often first, from past weeks and the dinner log
+    const count = new Map(), add = n => { const t = String(n || '').trim(); if (!t || DN_SKIP.test(t) || /thanksgiving/i.test(t)) return; const k = norm(t); const c = count.get(k) || { name: t, n: 0 }; c.n++; count.set(k, c); };
+    Object.values(syncAll()).forEach(w => Object.values((w && w.meals) || {}).forEach(add));
+    const doc = dinnerDoc || {}, dishes = Array.isArray(doc.dishes) ? doc.dishes : [];
+    (Array.isArray(doc.log) ? doc.log : []).forEach(e => { const dish = dishes.find(x => x.id === e.dishId); if (dish && !dish.takeout) add(dish.name); });
+    return [...count.values()].sort((a, b) => b.n - a.n || a.name.localeCompare(b.name));
+  }
+  function rxOpen(opts) {
+    const yours = rxYours();
+    rx = Object.assign({ pick: null, view: null, q: '', sec: yours.length >= 3 ? 'yours' : 'main' }, opts || {});
+    let el = $('rxSheet');
+    if (!el) { el = document.createElement('div'); el.id = 'rxSheet'; el.className = 'rx-sheet'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); document.body.appendChild(el); }
+    el.hidden = false; document.documentElement.classList.add('rx-lock');
+    renderRx(); el.scrollTop = 0;
+  }
+  function rxClose() { rx = null; const el = $('rxSheet'); if (el) { el.hidden = true; el.innerHTML = ''; } document.documentElement.classList.remove('rx-lock'); }
+  function rxListHtml() {
+    const q = norm(rx.q), yours = rxYours();
+    const fromYours = yours.map(y => ({ name: y.name, r: recipeOf(y.name), n: y.n }));
+    let rows;
+    if (q) {
+      const seen = new Set(); rows = [];
+      [...fromYours, ...RECIPES.map(r => ({ name: r.en, r }))].forEach(x => {
+        const hay = norm([x.name, x.r && x.r.ar, x.r && x.r.sub, x.r && x.r.alias.join(' '), x.r && x.r.items.map(i => i[0]).join(' ')].filter(Boolean).join(' '));
+        const k = x.r ? 'r:' + x.r.id : 'n:' + norm(x.name);
+        if (hay.includes(q) && !seen.has(k)) { seen.add(k); rows.push(x); }
+      });
+    } else rows = rx.sec === 'yours' ? fromYours : RECIPES.filter(r => r.sec === rx.sec).map(r => ({ name: r.en, r }));
+    const list = rows.map(x => {
+      const r = x.r, saved = !r && mealLines(mealKey(x.name)).length;
+      const metaBits = r ? [r.items.length ? `${r.items.length} ingredients` : 'Ingredients not written down yet', r.prep.length ? 'prep ahead' : ''] : [saved ? `${saved} ingredients saved` : 'No ingredients saved', x.n ? `made ${x.n}×` : ''];
+      const title = r && x.name !== r.en ? `${x.name}` : x.name;
+      return `<div class="rx-row"><button type="button" class="rx-main" data-act="rx-tap" data-n="${esc(x.name)}" data-id="${r ? r.id : ''}">
+          <span class="rx-name">${esc(title)}${r && x.name !== r.en ? ` <span class="rx-meta">· ${esc(r.en)}</span>` : ''}</span>
+          <span class="rx-meta">${esc(metaBits.filter(Boolean).join(' · '))}</span></button>
+        ${r && r.ar ? `<span class="rx-ar" lang="ar">${esc(r.ar.split(' ').slice(0, 3).join(' '))}</span>` : ''}
+        ${rx.pick ? `<button type="button" class="rx-go" data-act="rx-view" data-id="${r ? r.id : ''}" data-n="${esc(x.name)}" aria-label="Open ${esc(x.name)}">›</button>` : ''}</div>`;
+    }).join('');
+    const typeRow = rx.pick ? `<div class="dn-type rx-new"><input type="text" id="rxNew" data-rxnew="1" placeholder="Something else…" aria-label="Type a dinner" enterkeyhint="done" value="${esc(rx.q)}"><button type="button" class="mini primary" data-act="rx-newsave">Add</button></div>` : '';
+    return (list || `<p class="dg-note">Nothing matches “${esc(rx.q)}”.</p>`) + typeRow;
+  }
+  function renderRx() {
+    const el = $('rxSheet'); if (!el || !rx) return;
+    const mon = dnMon();
+    if (rx.view) {
+      const r = rx.view.id ? rxById(rx.view.id) : recipeOf(rx.view.name);
+      const name = r ? r.en : rx.view.name, lines = r ? r.ing : mealLines(mealKey(name));
+      const wk = syncWeekOf(mon), on = d => mealKey((wk.meals || {})[d]) === mealKey(name) || (r && recipeOf((wk.meals || {})[d]) === r);
+      el.setAttribute('aria-label', name);
+      el.innerHTML = `<div class="rx-top"><button type="button" class="mini ghost rx-x" data-act="rx-back" aria-label="Back">‹</button><h2>${rx.pick ? `Dinner for ${esc(dnDayLong(rx.pick))}` : 'Recipe'}</h2>${r && r.items.length ? '<button type="button" class="mini" data-act="rx-print">Print</button>' : ''}<button type="button" class="mini ghost rx-x" data-act="rx-close" aria-label="Close">✕</button></div>
+        <div class="rx-detail">
+          <h1 class="rx-title">${esc(name)}</h1>
+          ${r && r.sub ? `<p class="rx-meta">${esc(r.sub)}</p>` : ''}${r && r.ar ? `<p class="rx-ar big" lang="ar" dir="rtl">${esc(r.ar)}</p>` : ''}
+          ${rx.pick ? `<button type="button" class="btn-add full" data-act="rx-pickthis" data-n="${esc(name)}">Plan for ${esc(dnDayLong(rx.pick))}</button>` : `<h3>Plan it · ${esc(dnRange(mon))}</h3><div class="rx-days">${dnDays(mon).map(d => `<button type="button" class="${on(d) ? 'on' : ''}" data-act="rx-plan" data-d="${d}" data-n="${esc(name)}" aria-pressed="${on(d)}">${esc(dnDayShort(d))} ${dnDayNum(d)}</button>`).join('')}</div>`}
+          <h3>Ingredients</h3>
+          ${lines.length ? `<ul class="rx-ing">${lines.map(l => `<li>${esc(l)}</li>`).join('')}</ul>` : `<p class="dg-note">${r ? 'Not written down in the cookbook yet.' : 'None saved yet. Add them from the dinner in Plan › Week.'}</p>`}
+          ${r ? `<h3>Steps</h3>${r.dir.length ? `<ol class="rx-dir">${r.dir.map(s => `<li>${esc(s)}</li>`).join('')}</ol>` : '<p class="dg-note">The cookbook lists the ingredients only for this one.</p>'}` : ''}
+          ${r && r.prep.length ? `<h3>Prep ahead</h3><ul class="rx-dir rx-prep">${r.prep.map(([w, t]) => `<li>${esc(t)}<span class="rx-meta"> · ${w === 'night' ? 'the night before' : w === 'day' ? 'same day' : 'on Sunday'}</span></li>`).join('')}</ul>` : ''}
+        </div>`;
+      return;
+    }
+    el.setAttribute('aria-label', rx.pick ? `Pick dinner for ${dnDayLong(rx.pick)}` : 'Recipes');
+    const anyWeek = dnDays(mon).some(d => { const r = recipeOf((syncWeekOf(mon).meals || {})[d]); return r && r.items.length; });
+    el.innerHTML = `<div class="rx-top"><h2>${rx.pick ? `Dinner for ${esc(dnDayLong(rx.pick))}` : 'Recipes'}</h2>${!rx.pick && anyWeek ? '<button type="button" class="mini" data-act="rx-printweek">Print the week</button>' : ''}<button type="button" class="mini ghost rx-x" data-act="rx-close" aria-label="Close">✕</button></div>
+      <input type="search" class="rx-search" id="rxQ" data-rxq="1" placeholder="Search dinners, ingredients, عربي" value="${esc(rx.q)}" aria-label="Search recipes">
+      <div class="cap-seg rx-seg" role="tablist">${Object.entries(DN_SEC).map(([k, v]) => `<button type="button" role="tab" class="${!rx.q && rx.sec === k ? 'on' : ''}" aria-selected="${!rx.q && rx.sec === k}" data-act="rx-sec" data-v="${k}">${v}</button>`).join('')}</div>
+      <div id="rxList">${rxListHtml()}</div>`;
+  }
+  function rxPrint(list) {
+    const recs = list.filter(x => x.r && x.r.items.length);
+    if (!recs.length) return;
+    const page = ({ r, d }) => `<section class="rc">
+        <header><div><p class="when">${d ? esc(dnDayLong(d)) : ''}</p><h1>${esc(r.en)}</h1>${r.sub ? `<p class="sub">${esc(r.sub)}</p>` : ''}</div><p class="ar" dir="rtl" lang="ar">${esc(r.ar)}</p></header>
+        <h2>Ingredients</h2><ul class="ing">${r.ing.map(l => `<li>${esc(l)}</li>`).join('')}</ul>
+        ${r.dir.length ? `<h2>Steps</h2><ol>${r.dir.map(s => `<li>${esc(s)}</li>`).join('')}</ol>` : ''}
+        ${r.prep.length ? `<h2>Prep ahead</h2><ul>${r.prep.map(([, t]) => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}</section>`;
+    const html = `<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${recs.length > 1 ? 'This week’s recipes' : esc(recs[0].r.en)}</title><style>
+      * { box-sizing: border-box; } body { font-family: Georgia, "Times New Roman", serif; color: #2a1f2b; margin: 0; padding: 28px; }
+      .rc { max-width: 640px; margin: 0 auto 40px; page-break-after: always; } .rc:last-of-type { page-break-after: auto; }
+      header { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; border-bottom: 1.5px solid #2a1f2b; padding-bottom: 10px; }
+      h1 { font-size: 34px; margin: 0; font-weight: 400; } .sub, .when { margin: 0; color: #6b5b5f; font: 13px/1.4 -apple-system, system-ui, sans-serif; letter-spacing: .06em; text-transform: uppercase; }
+      .ar { font-size: 22px; margin: 0; color: #6b5b5f; }
+      h2 { font: 700 12px/1 -apple-system, system-ui, sans-serif; letter-spacing: .12em; text-transform: uppercase; color: #6b5b5f; margin: 22px 0 8px; }
+      ul, ol { margin: 0; padding-left: 20px; font-size: 16px; line-height: 1.6; } .ing { columns: 2; column-gap: 28px; }
+      .bar { text-align: center; margin: 10px 0 30px; } .bar button { font: 600 15px system-ui, sans-serif; padding: 10px 24px; border-radius: 999px; border: 0; background: #2a1f2b; color: #fff; }
+      @media print { .bar { display: none; } body { padding: 0; } }
+    </style></head><body><div class="bar"><button onclick="window.print()">Print</button></div>${recs.map(page).join('')}</body></html>`;
+    const w = window.open('', '_blank');
+    if (!w) { toast('Allow pop-ups for this site to print recipes.'); return; }
+    w.document.open(); w.document.write(html); w.document.close();
+  }
+
+  function dnWire() {
+    document.addEventListener('click', e => {
+      const el = e.target.closest('[data-act]'); if (!el) return;
+      const act = el.dataset.act; if (!/^(dn|rx|dg|pa)-/.test(act)) return;
+      const d = el.dataset.d;
+      switch (act) {
+        case 'dn-open': dnOpenDay = dnOpenDay === d ? null : d; dnTyping = null; if (ui.mealEdit && ui.mealEdit !== d) ui.mealEdit = null; renderDinners(); break;
+        case 'dn-pick': dnOpenDay = d; rxOpen({ pick: d }); renderDinners(); break;
+        case 'dn-type': dnOpenDay = d; dnTyping = dnTyping === d ? null : d; renderDinners(); { const i = $('dn-in-' + d); if (i) { i.focus(); i.select(); } } break;
+        case 'dn-save': { const i = $('dn-in-' + d); dnTyping = null; dnOpenDay = null; if (i) dnSet(d, i.value); render(); break; }
+        case 'dn-clear': dnSet(d, ''); dnOpenDay = null; render(); break;
+        case 'dn-wk': ui.dnOff = Math.max(-4, Math.min(4, (ui.dnOff || 0) + (+el.dataset.v))); ui.dnOffAt = today(); dnOpenDay = null; saveUi(); render(); break;
+        case 'dn-goweek': rxClose(); openRitual('week'); setTimeout(() => { const s = $('dinnerStrip'); if (s) s.scrollIntoView({ block: 'start' }); }, 0); break;
+        case 'dn-ing': ui.mealEdit = d; dnOpenDay = d; saveUi(); rxClose(); openRitual('week'); setTimeout(() => { const t = $('mi-' + d); if (t) { t.scrollIntoView({ block: 'center' }); t.focus(); } }, 0); break;
+        case 'pa-toggle': ui.paOpen = !ui.paOpen; saveUi(); renderDinners(); break;
+        case 'pa-tick': { const k = el.dataset.k, mon = mondayOf(k.slice(0, 10)), wk = syncWeekOf(mon), done = Object.assign({}, wk.prepDone);
+          if (done[k]) delete done[k]; else done[k] = Date.now();
+          saveSync(mon, { prepDone: done }); break; }
+        case 'dg-go': ui.dgOpen = dnMon(); ui.tab = 'grocery'; saveUi(); render(); window.scrollTo({ top: 0 }); break;
+        case 'dg-open': ui.dgOpen = dnMon(); saveUi(); renderDinnerGroc(); break;
+        case 'dg-basics': ui.dgBasics = !ui.dgBasics; saveUi(); renderDinnerGroc(); break;
+        case 'dg-have': { const mon = dnMon(), wk = syncWeekOf(mon), groc = Object.assign({}, wk.groc), have = Object.assign({}, groc.have), k = el.dataset.k;
+          if (have[k]) delete have[k]; else have[k] = 1;
+          saveSync(mon, { groc: Object.assign(groc, { have }) }); break; }
+        case 'dg-move': { const n = el.dataset.n, list = stores(), cur = dnStoreFor(n, el.dataset.a), next = list[(list.indexOf(cur) + 1) % list.length];
+          setMeta({ ingStore: Object.assign({}, meta().ingStore, { [n]: next }) }); toast(`${n}: ${next} from now on`, () => setMeta({ ingStore: Object.assign({}, meta().ingStore, { [n]: cur }) })); break; }
+        case 'dg-add': dgAdd(); break;
+        case 'rx-open': rxOpen(); break;
+        case 'rx-close': rxClose(); break;
+        case 'rx-back': if (rx) { rx.view = null; renderRx(); } break;
+        case 'rx-sec': rx.sec = el.dataset.v; rx.q = ''; renderRx(); break;
+        case 'rx-tap': { const id = el.dataset.id, n = el.dataset.n;
+          if (rx.pick) { const day = rx.pick; rxClose(); dnSet(day, n); dnOpenDay = null; render(); }
+          else { rx.view = { id, name: n }; renderRx(); $('rxSheet').scrollTop = 0; }
+          break; }
+        case 'rx-view': if (!rx) rxOpen(); rx.view = { id: el.dataset.id, name: el.dataset.n || (rxById(el.dataset.id) || {}).en }; renderRx(); $('rxSheet').scrollTop = 0; break;
+        case 'rx-pickthis': { const day = rx.pick; rxClose(); dnSet(day, el.dataset.n); dnOpenDay = null; render(); break; }
+        case 'rx-plan': { const cur = (syncWeekOf(mondayOf(d)).meals || {})[d] || '';
+          dnSet(d, mealKey(cur) === mealKey(el.dataset.n) ? '' : el.dataset.n); renderRx(); break; }
+        case 'rx-newsave': { const i = $('rxNew'); if (i && i.value.trim() && rx.pick) { const day = rx.pick; rxClose(); dnSet(day, i.value); dnOpenDay = null; render(); } break; }
+        case 'rx-print': { const r = rx.view && (rx.view.id ? rxById(rx.view.id) : recipeOf(rx.view.name)); if (r) rxPrint([{ r, d: null }]); break; }
+        case 'rx-printweek': { const mon = dnMon(), wk = syncWeekOf(mon); rxPrint(dnDays(mon).map(day => ({ r: recipeOf((wk.meals || {})[day]), d: day }))); break; }
+      }
+    });
+    document.addEventListener('input', e => {
+      const el = e.target;
+      if (el.dataset && el.dataset.rxq && rx) {
+        rx.q = el.value;
+        const box = $('rxList'); if (box) box.innerHTML = rxListHtml();
+        document.querySelectorAll('#rxSheet .rx-seg button').forEach(b => { const on = !rx.q && b.dataset.v === rx.sec; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); });
+      }
+    });
+    document.addEventListener('keydown', e => {
+      const el = e.target;
+      if (e.key === 'Escape' && rx) { if (rx.view) { rx.view = null; renderRx(); } else rxClose(); return; }
+      if (e.key !== 'Enter' || !el.dataset) return;
+      if (el.dataset.dnin) { e.preventDefault(); const d = el.dataset.dnin; dnTyping = null; dnOpenDay = null; dnSet(d, el.value); render(); }
+      else if (el.dataset.rxnew && rx && rx.pick && el.value.trim()) { e.preventDefault(); const day = rx.pick; rxClose(); dnSet(day, el.value); dnOpenDay = null; render(); }
+    });
+  }
+  dnWire();
 
   init();
 })();
