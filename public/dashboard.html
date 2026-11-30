@@ -1195,6 +1195,10 @@ input, select, textarea { font-size: max(16px, 1rem); }
 .sy-idea:hover { border-color: var(--accent); }
 .sy-idea.ck { border-style: dashed; }
 .sy-idea-more { min-height: 32px; min-width: 32px; padding: 0 8px; border: 0; background: none; color: var(--muted); font: inherit; font-size: 0.9rem; cursor: pointer; }
+
+/* Plan Week: empty dinner nights show a small + Dinner until tapped */
+.dn-add { display: inline-flex; align-items: center; min-height: 40px; margin-top: 8px; padding: 0 14px; border: 1px dashed var(--border); border-radius: 999px; background: none; color: var(--muted); font: inherit; font-size: 0.8125rem; font-weight: 500; cursor: pointer; }
+.dn-add:hover, .dn-add:focus-visible { border-color: var(--accent); color: var(--text); }
 .sy-mealrow textarea { width: 100%; min-height: 96px; padding: 10px; border: 1px solid var(--border); border-radius: 10px; background: var(--card); color: var(--text); font: inherit; font-size: 1rem; }
 .rw-read { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; min-height: 52px; margin: 0 0 16px; border: 0; border-radius: 16px; background: #FFE9A8; color: #2A1F2B; font: inherit; font-size: 1.0625rem; font-weight: 700; cursor: pointer; }
 
@@ -2970,8 +2974,8 @@ Rules:
         return `<div class="week-day ${i === 0 ? 'is-today' : ''}"><div class="week-day-title"><span class="wkt-dname">${esc(dayLabelOf(d, i))}</span>
           <span class="week-tools">${wxDay(d) ? `<span class="wx-chip">${esc(wxShort(wxDay(d)))}</span>` : ''}${(() => { const o = !sh && omarDay(d); return o ? `<span class="od-auto" title="Omar, from his calendar">${o.emoji} ${esc(o.kind === 'recovery' ? 'Recovery' : o.label)}</span>` : ''; })()}${shiftBtn(d, sh, shortD(d))}<span class="muted">${open || ''}</span></span></div>
           ${evHtml}${rowsHtml}${anyHtml}${!items.length && !evs.length ? '<div class="muted">Nothing planned</div>' : ''}
-          <label class="sy-meal"><span>Dinner</span><input type="text" id="wm-${d}" data-sy="meal" data-d="${d}" value="${esc(dinner)}" placeholder="What's for dinner?"></label>
-          ${mealRow(d, wk)}${dinner ? '' : ideasRow(d, i, ideaPool)}
+          ${!dinner && !dnOpen.has(d) ? `<button type="button" class="dn-add" data-act="dn-open" data-d="${d}" aria-label="Add dinner for ${esc(dayLabelOf(d, i))}">+ Dinner</button>` : `<label class="sy-meal"><span>Dinner</span><input type="text" id="wm-${d}" data-sy="meal" data-d="${d}" value="${esc(dinner)}" placeholder="What's for dinner?"></label>
+          ${mealRow(d, wk)}${dinner ? '' : ideasRow(d, i, ideaPool)}`}
         </div>`;
       });
       html += `<div class="wkt-cards">${cards.join('')}</div>`;
@@ -6255,6 +6259,7 @@ Rules:
   const IDEA_SKIP = /^(out|eat(ing)? out|take ?out|order(ed)? in|leftovers?)$|leftover|thanksgiving/i;
   const IDEA_BOOK = ['Sumagiyya', 'Fattet Makdous', 'Fish with Tahini', 'Musakhan', 'Arayes', 'Mahshi', 'Malfouf', 'Kofta with tahini'];
   let ideaShift = 0;
+  const dnOpen = new Set();   // empty nights she tapped "+ Dinner" on, this visit only
   function dinnerIdeaPool(days) {
     const td = today(), weekAgo = addDays(td, -7), seen = {};
     const note = (name, date, takeout) => {
@@ -7349,7 +7354,9 @@ Rules:
           saveSync(mon, { mealAdded: Object.assign({}, wk.mealAdded, { [d]: k }) }); render();
           toast(n ? `${n} added to your grocery lists.` : 'Already on your grocery lists.'); break; }
         case 'dn-more': ideaShift++; render(); break;
-        case 'dn-idea': { const d = el.dataset.d, name = el.dataset.n, mon = mondayOf(d), wk = syncWeekOf(mon), k = mealKey(name);
+        case 'dn-open': dnOpen.add(el.dataset.d); render(); break;
+        case 'dn-idea': { if (document.activeElement && document.activeElement.blur) document.activeElement.blur();   // so the re-render shows the new dinner, not a half-typed box
+          const d = el.dataset.d, name = el.dataset.n, mon = mondayOf(d), wk = syncWeekOf(mon), k = mealKey(name);
           const before = new Set(Object.keys(S.grocery)), prevAdded = wk.mealAdded;
           let n = 0; mealLines(k).forEach(l => { n += addGrocery(l) || 0; });
           saveSync(mon, Object.assign({ meals: Object.assign({}, wk.meals, { [d]: name }) }, n || mealLines(k).length ? { mealAdded: Object.assign({}, wk.mealAdded, { [d]: k }) } : {}));
