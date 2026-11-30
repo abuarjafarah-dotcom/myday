@@ -1195,6 +1195,18 @@ input, select, textarea { font-size: max(16px, 1rem); }
 .sy-idea:hover { border-color: var(--accent); }
 .sy-idea.ck { border-style: dashed; }
 .sy-idea-more { min-height: 32px; min-width: 32px; padding: 0 8px; border: 0; background: none; color: var(--muted); font: inherit; font-size: 0.9rem; cursor: pointer; }
+
+/* Plan declutter: + Dinner, Sunday prompt, recap link */
+.dn-add { display: inline-flex; align-items: center; min-height: 40px; margin-top: 8px; padding: 0 14px; border: 1px dashed var(--border); border-radius: 999px; background: none; color: var(--muted); font: inherit; font-size: 0.8125rem; font-weight: 500; cursor: pointer; }
+.dn-add:hover, .dn-add:focus-visible { border-color: var(--accent); color: var(--text); }
+.sun-prompt { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 14px; margin-bottom: 12px; border: 1px solid var(--border); border-radius: 14px; background: var(--card); }
+.sun-prompt > div:first-child { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.sun-prompt b { font-size: 0.9375rem; color: var(--text); }
+.sun-prompt span { font-size: 0.8125rem; color: var(--muted); }
+.sun-acts { display: flex; gap: 6px; flex-wrap: wrap; }
+.plan-foot { display: flex; justify-content: center; align-items: center; gap: 8px; margin: 18px 0 4px; color: var(--faint); }
+.plan-foot .link-btn { color: var(--muted); }
+.rc-back { margin-bottom: 6px; color: var(--muted); }
 .sy-mealrow textarea { width: 100%; min-height: 96px; padding: 10px; border: 1px solid var(--border); border-radius: 10px; background: var(--card); color: var(--text); font: inherit; font-size: 1rem; }
 .rw-read { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; min-height: 52px; margin: 0 0 16px; border: 0; border-radius: 16px; background: #FFE9A8; color: #2A1F2B; font: inherit; font-size: 1.0625rem; font-weight: 700; cursor: pointer; }
 
@@ -1388,11 +1400,8 @@ input, select, textarea { font-size: max(16px, 1rem); }
 
 <!-- ======== SCHEDULE ======== -->
 <section id="schedule" class="tab-content">
-  <div class="sub-tabs">
-    <button class="sub-tab-btn" data-act="sub" data-sub="plan">Plan</button>
-    <button class="sub-tab-btn" data-act="sub" data-sub="recap">Recap</button>
-  </div>
   <div id="sub-plan">
+    <div id="sunPrompt"></div>
     <section class="omar-card" id="omarCard" aria-label="Omar this week" hidden></section>
     <div class="rit-modes" role="tablist" aria-label="Plan">
       <button class="rit-mode" role="tab" data-act="ritual" data-mode="day"><b>Today</b></button>
@@ -1446,8 +1455,9 @@ input, select, textarea { font-size: max(16px, 1rem); }
     </div>
     <div id="ritualTax" class="rit-panel"><iframe src="/tax.html" title="Tax tracker" style="display:block;width:100%;height:78vh;min-height:560px;border:0;border-radius:12px;background:var(--bg)"></iframe></div>
     <div id="ritualRoad" class="rit-panel"><iframe src="/road.html" title="Mom Mastery Road" loading="lazy" style="display:block;width:100%;height:78vh;min-height:560px;border:0;border-radius:12px;background:var(--bg)"></iframe></div>
+    <p class="plan-foot"><button type="button" class="link-btn" data-act="sub" data-sub="recap">Monthly recap</button><span aria-hidden="true">·</span><button type="button" class="link-btn" data-act="sun-checkin">Weekly check-in</button></p>
   </div>
-  <div id="sub-recap" class="hidden"><div id="recapView"></div></div>
+  <div id="sub-recap" class="hidden"><button type="button" class="link-btn rc-back" data-act="sub" data-sub="plan">‹ Back to Plan</button><div id="recapView"></div></div>
 </section>
 
 <!-- ======== PROJECTS ======== -->
@@ -2970,8 +2980,8 @@ Rules:
         return `<div class="week-day ${i === 0 ? 'is-today' : ''}"><div class="week-day-title"><span class="wkt-dname">${esc(dayLabelOf(d, i))}</span>
           <span class="week-tools">${wxDay(d) ? `<span class="wx-chip">${esc(wxShort(wxDay(d)))}</span>` : ''}${(() => { const o = !sh && omarDay(d); return o ? `<span class="od-auto" title="Omar, from his calendar">${o.emoji} ${esc(o.kind === 'recovery' ? 'Recovery' : o.label)}</span>` : ''; })()}${shiftBtn(d, sh, shortD(d))}<span class="muted">${open || ''}</span></span></div>
           ${evHtml}${rowsHtml}${anyHtml}${!items.length && !evs.length ? '<div class="muted">Nothing planned</div>' : ''}
-          <label class="sy-meal"><span>Dinner</span><input type="text" id="wm-${d}" data-sy="meal" data-d="${d}" value="${esc(dinner)}" placeholder="What's for dinner?"></label>
-          ${mealRow(d, wk)}${dinner ? '' : ideasRow(d, i, ideaPool)}
+          ${!dinner && !dnOpen.has(d) ? `<button type="button" class="dn-add" data-act="dn-open" data-d="${d}" aria-label="Add dinner for ${esc(dayLabelOf(d, i))}">+ Dinner</button>` : `<label class="sy-meal"><span>Dinner</span><input type="text" id="wm-${d}" data-sy="meal" data-d="${d}" value="${esc(dinner)}" placeholder="What's for dinner?"></label>
+          ${mealRow(d, wk)}${dinner ? '' : ideasRow(d, i, ideaPool)}`}
         </div>`;
       });
       html += `<div class="wkt-cards">${cards.join('')}</div>`;
@@ -4183,7 +4193,7 @@ Rules:
       const act = el.dataset.act, id = el.dataset.id;
       switch (act) {
         case 'tab': ui.tab = el.dataset.tab; saveUi(); render(); window.scrollTo({ top: 0 }); break;
-        case 'sub': ui.sub = el.dataset.sub; saveUi(); render(); break;
+        case 'sub': ui.sub = el.dataset.sub; saveUi(); render(); window.scrollTo({ top: 0 }); break;
         case 'energy': ui.energy = el.dataset.scope; saveUi(); render(); break;
         case 'unit-toggle': setMeta({ units: useC() ? 'f' : 'c' }); break;
         case 'set-pri': setTask(id, { priority: el.dataset.pri === 'none' ? null : el.dataset.pri }); break;
@@ -6255,6 +6265,7 @@ Rules:
   const IDEA_SKIP = /^(out|eat(ing)? out|take ?out|order(ed)? in|leftovers?)$|leftover|thanksgiving/i;
   const IDEA_BOOK = ['Sumagiyya', 'Fattet Makdous', 'Fish with Tahini', 'Musakhan', 'Arayes', 'Mahshi', 'Malfouf', 'Kofta with tahini'];
   let ideaShift = 0;
+  const dnOpen = new Set();   // empty nights she tapped "+ Dinner" on, this visit only
   function dinnerIdeaPool(days) {
     const td = today(), weekAgo = addDays(td, -7), seen = {};
     const note = (name, date, takeout) => {
@@ -6916,6 +6927,13 @@ Rules:
       ${tm.length ? tm.map(i => `<div class="now-row"><span class="when">${esc(clockLabel(i.start))}</span><span class="what">${esc(tidyTitle(i.title))}</span></div>`).join('') : '<div class="empty">Nothing timed yet.</div>'}</div>`);
     return parts.join('');
   }
+  // Sundays: one slim prompt at the top of Plan for the weekly check-in and the monthly recap. Hidden for the day on "Not now".
+  const isSunday = () => new Date().getDay() === 0;
+  function renderSunPrompt() {
+    const el = $('sunPrompt'); if (!el) return;
+    el.innerHTML = isSunday() && ui.sunHide !== today() ? `<div class="sun-prompt"><div><b>Sunday reset</b><span>Check in on the week ahead and look back at your month.</span></div>
+      <div class="sun-acts"><button type="button" class="mini primary" data-act="sun-checkin">Check in</button><button type="button" class="mini" data-act="sub" data-sub="recap">Recap</button><button type="button" class="mini ghost" data-act="sun-hide" aria-label="Hide until next Sunday">Not now</button></div></div>` : '';
+  }
   function renderRitual() {
     const wrap = $('sub-plan'); if (!wrap) return;
     const mode = ritualMode(), tab = mode === 'evening' || mode === 'meals' ? 'day' : mode === 'month' ? 'tax' : mode;   // wrap-up lives inside Today; a saved 'month' is now Tax; dinners moved to the Recap
@@ -6924,7 +6942,8 @@ Rules:
     if (!(ui.tab === 'schedule' && ui.sub === 'plan')) { $('ritualEve').innerHTML = ''; return; }   // keeps ids unique while hidden
     // Wrap-up opens itself in the evening, and the check-in opens when you pick Week; otherwise the user's own toggle sticks.
     const ev = $('evePanel'); if (ev.dataset.m !== mode) { ev.dataset.m = mode; ev.open = mode === 'evening'; }
-    const ck = $('checkinPanel'); if (ck.dataset.m !== mode) { ck.dataset.m = mode; ck.open = mode === 'week'; }
+    const ck = $('checkinPanel'); if (ck.dataset.m !== mode) { ck.dataset.m = mode; ck.open = mode === 'week' && (isSunday() || ui.ckOpen === today()); }
+    renderSunPrompt();
     if (tab === 'day') {
       if (ui.planDismissed && ui.planDismissed !== today()) ui.planDismissed = null;
       if (!plan && !ui.planDismissed) plan = buildPlan();
@@ -7029,7 +7048,7 @@ Rules:
     [/^(handoff|hand ?off|sign ?out)$/, 'Handoff to Omar', 'Plan → Evening', () => { ui.handoffOpen = true; ui.hoScroll = true; openRitual('evening'); }],
     [/^(week|week view|this week|calendar)$/, 'Week view', 'Plan → Week', () => { ui.tab = 'schedule'; ui.sub = 'plan'; ui.ritual = 'week'; ui.ritualAt = Date.now(); saveUi(); closeCmd(); render(); }],
     [/^(board|kanban|today board)$/, 'Week', 'Plan → Week', () => { ui.tab = 'schedule'; ui.sub = 'plan'; ui.ritual = 'week'; ui.ritualAt = Date.now(); saveUi(); closeCmd(); render(); }],
-    [/^(recap|monthly recap)$/, 'Monthly recap', 'Plan → Recap', () => { ui.tab = 'schedule'; ui.sub = 'recap'; saveUi(); closeCmd(); render(); }],
+    [/^(recap|monthly recap)$/, 'Monthly recap', 'Plan → Monthly recap', () => { ui.tab = 'schedule'; ui.sub = 'recap'; saveUi(); closeCmd(); render(); }],
     [/^(fridge( sheet)?|print( the)? week)$/, 'Fridge sheet', 'Printable week for the boys', () => { closeCmd(); fridgeSheet(); }],
     [/^(grocer(y|ies)|shopping( list)?|groceries list)$/, 'Grocery', 'Lists by store', () => { ui.tab = 'grocery'; saveUi(); closeCmd(); render(); }],
     [/^(projects?|ideas)$/, 'Projects', 'Projects and ideas', () => { ui.tab = 'projects'; saveUi(); closeCmd(); render(); }],
@@ -7349,7 +7368,12 @@ Rules:
           saveSync(mon, { mealAdded: Object.assign({}, wk.mealAdded, { [d]: k }) }); render();
           toast(n ? `${n} added to your grocery lists.` : 'Already on your grocery lists.'); break; }
         case 'dn-more': ideaShift++; render(); break;
-        case 'dn-idea': { const d = el.dataset.d, name = el.dataset.n, mon = mondayOf(d), wk = syncWeekOf(mon), k = mealKey(name);
+        case 'sun-hide': ui.sunHide = today(); saveUi(); renderSunPrompt(); break;
+        case 'sun-checkin': { ui.tab = 'schedule'; ui.sub = 'plan'; ui.ritual = 'week'; ui.ritualAt = Date.now(); ui.ckOpen = today(); saveUi(); render();
+          const ck = $('checkinPanel'); if (ck) { ck.open = true; ck.dataset.m = 'week'; ck.scrollIntoView({ block: 'start', behavior: 'smooth' }); } break; }
+        case 'dn-open': dnOpen.add(el.dataset.d); render(); break;
+        case 'dn-idea': { if (document.activeElement && document.activeElement.blur) document.activeElement.blur();   // so the re-render shows the new dinner, not a half-typed box
+          const d = el.dataset.d, name = el.dataset.n, mon = mondayOf(d), wk = syncWeekOf(mon), k = mealKey(name);
           const before = new Set(Object.keys(S.grocery)), prevAdded = wk.mealAdded;
           let n = 0; mealLines(k).forEach(l => { n += addGrocery(l) || 0; });
           saveSync(mon, Object.assign({ meals: Object.assign({}, wk.meals, { [d]: name }) }, n || mealLines(k).length ? { mealAdded: Object.assign({}, wk.mealAdded, { [d]: k }) } : {}));
