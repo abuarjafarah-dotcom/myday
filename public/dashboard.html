@@ -1333,6 +1333,76 @@ input, select, textarea { font-size: max(16px, 1rem); }
 .sp-arch .sp-rows { margin: 4px 0 12px; }
 .done-proj .dp-open { background: none; border: 0; padding: 0; text-align: left; color: inherit; font: inherit; cursor: pointer; min-height: 44px; flex: 1 1 auto; min-width: 0; }
 .hh-sub { font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin: 4px 0 6px; display: flex; justify-content: space-between; gap: 12px; }
+
+/* ---- Kids' art gallery space ---- */
+.art-card { gap: 10px; }
+.art-card-top { display: flex; align-items: center; gap: 12px; }
+.art-card-top .sp-doodle { margin: 0 0 0 -4px; }
+.art-card .sp-brief { -webkit-line-clamp: 1; }
+.art-snap-pill { cursor: pointer; }
+.art-tabs { margin-bottom: 12px; }
+.art-tabs .art-n { color: var(--faint); font-weight: 500; margin-left: 2px; font-variant-numeric: tabular-nums; }
+.art-actions { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 14px; flex-wrap: wrap; }
+.art-snap { display: inline-flex; align-items: center; cursor: pointer; }
+.art-actions .mini[aria-pressed="true"] { color: var(--accent); }
+.art-waiting { display: flex; align-items: center; justify-content: space-between; gap: 8px; background: var(--card); border: 1px solid var(--hair); border-radius: 14px; padding: 2px 4px 2px 14px; margin-bottom: 18px; font-size: 0.875rem; color: var(--muted); }
+.art-note { font-size: 0.8125rem; color: var(--muted); background: var(--soft); border-radius: 12px; padding: 8px 12px; margin-bottom: 12px; }
+.art-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+@media (min-width: 700px) { .art-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; } }
+.art-tile { position: relative; aspect-ratio: 4 / 5; padding: 0; border: 0; border-radius: 12px; overflow: hidden; background: var(--soft); cursor: pointer; }
+.art-tile img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.art-tile:active { transform: scale(.98); }
+.art-star { position: absolute; top: 5px; right: 6px; color: #F2B233; font-size: 0.9375rem; text-shadow: 0 1px 2px rgba(0,0,0,.35); line-height: 1; }
+.art-paper { position: absolute; left: 6px; bottom: 6px; font-size: 0.6875rem; font-weight: 700; background: rgba(255,250,242,.92); color: #6B5B5F; border-radius: 999px; padding: 2px 7px; }
+.art-empty { display: grid; justify-items: center; gap: 8px; text-align: center; color: var(--muted); padding: 28px 12px; font-size: 0.9375rem; }
+body.art-lock { overflow: hidden; }
+.art-sheet { position: fixed; inset: 0; z-index: 60; background: rgba(20,14,22,.55); display: flex; align-items: flex-end; justify-content: center; }
+.art-sheet[hidden] { display: none; }
+.art-ed { background: var(--bg); width: min(640px, 100%); max-height: 100%; overflow-y: auto; border-radius: 22px 22px 0 0; padding: 10px 16px calc(18px + env(safe-area-inset-bottom, 0px)); display: grid; gap: 12px; }
+.art-ed-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 48px; }
+.art-ed-top b { font-size: 1rem; }
+.art-ed-busy { padding: 60px 0; text-align: center; color: var(--muted); }
+.art-stage { display: flex; justify-content: center; background: var(--soft); border-radius: 16px; padding: 10px; }
+.art-frame { position: relative; display: inline-block; line-height: 0; touch-action: none; user-select: none; -webkit-user-select: none; }
+.art-frame img { max-width: 100%; max-height: 52vh; display: block; border-radius: 4px; }
+.art-crop { position: absolute; border: 2px solid #fff; box-shadow: 0 0 0 9999px rgba(20,14,22,.45); border-radius: 2px; touch-action: none; cursor: move; }
+.art-crop i { position: absolute; width: 28px; height: 28px; }
+.art-crop i::after { content: ''; position: absolute; width: 14px; height: 14px; border: 3px solid #fff; }
+.art-crop i[data-h="nw"] { left: -14px; top: -14px; cursor: nwse-resize; } .art-crop i[data-h="nw"]::after { left: 11px; top: 11px; border-right: 0; border-bottom: 0; }
+.art-crop i[data-h="ne"] { right: -14px; top: -14px; cursor: nesw-resize; } .art-crop i[data-h="ne"]::after { right: 11px; top: 11px; border-left: 0; border-bottom: 0; }
+.art-crop i[data-h="sw"] { left: -14px; bottom: -14px; cursor: nesw-resize; } .art-crop i[data-h="sw"]::after { left: 11px; bottom: 11px; border-right: 0; border-top: 0; }
+.art-crop i[data-h="se"] { right: -14px; bottom: -14px; cursor: nwse-resize; } .art-crop i[data-h="se"]::after { right: 11px; bottom: 11px; border-left: 0; border-top: 0; }
+.art-ed-tools { display: flex; gap: 4px; justify-content: center; flex-wrap: wrap; }
+.art-ed-tools .mini[aria-pressed="true"] { color: var(--accent); }
+.art-ed-form { display: grid; gap: 10px; }
+.art-ed-form input[type="text"], .art-ed-form input[type="date"] { min-height: 44px; border: 1px solid var(--border); border-radius: 12px; padding: 8px 12px; background: var(--card); color: var(--text); font-size: 1rem; }
+.art-ed-form input[type="text"] { width: 100%; font-family: var(--serif); font-size: 1.125rem; }
+.art-ed-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.art-ed-row input[type="date"] { flex: 1 1 140px; }
+.art-big { max-width: 100%; max-height: 58vh; display: block; border-radius: 6px; }
+.art-saved { font-size: 0.875rem; color: var(--text); background: var(--soft); border-radius: 12px; padding: 10px 12px; }
+.art-gone { font-size: 0.875rem; color: var(--muted); padding: 0 6px; }
+.art-nav { display: inline-flex; gap: 2px; }
+.art-nav .mini { font-size: 1.25rem; }
+.art-del { margin-left: auto; }
+
+/* ---- Rewards: watercolor sticker page (preview) ---- */
+.rw-app .stk-page { background: #F7EBD3; border-radius: 26px; padding: 14px 14px 18px; box-shadow: inset 0 0 0 2px #EADBBC; background-image: radial-gradient(circle at 20% 10%, rgba(242,193,78,.08), transparent 40%), radial-gradient(circle at 90% 80%, rgba(94,150,144,.08), transparent 45%); }
+.rw-app .stk-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.rw-app .stk-head .sec { margin: 0; }
+.rw-app .stk-count { font-weight: 900; color: var(--muted); font-variant-numeric: tabular-nums; }
+.rw-app .stk-sub { margin: 4px 0 12px; color: var(--muted); font-weight: 700; font-size: 14px; }
+.rw-app .stk-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px 8px; }
+.rw-app .stk-grid.small { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 2px; }
+.rw-app .stk-grid.small figcaption { display: none; }
+.rw-app .stk { margin: 0; display: grid; justify-items: center; gap: 2px; }
+.rw-app .stk svg { width: 100%; max-width: 120px; aspect-ratio: 1; overflow: visible; }
+.rw-app .stk:not(.on) svg { filter: grayscale(1); opacity: .28; }
+.rw-app .stk.on svg { transform: rotate(var(--tilt, -3deg)); }
+.rw-app .stk:nth-child(2n).on svg { --tilt: 4deg; }
+.rw-app .stk:nth-child(3n).on svg { --tilt: -1deg; }
+.rw-app .stk figcaption { font-size: 13px; font-weight: 800; color: var(--muted); }
+.rw-app .stk:not(.on) figcaption { opacity: .55; }
 </style>
 </head>
 <body>
@@ -1595,7 +1665,7 @@ input, select, textarea { font-size: max(16px, 1rem); }
   const CAT_KEYS = Object.keys(CATS);
   const DEFAULT_STORES = ['Costco', "Trader Joe's", 'Target', 'Walmart', 'Amazon', 'Aldi', 'Other'];
   const STORE_ICON = { 'Costco': '🏬', "Trader Joe's": '🛍️', 'Target': '🎯', 'Walmart': '🛒', 'Amazon': '📦', 'Aldi': '🥕', 'Other': '📝' };
-  const KINDS = ['tasks', 'projects', 'grocery', 'notes', 'dumps', 'meta', 'rewards'];
+  const KINDS = ['tasks', 'projects', 'grocery', 'notes', 'dumps', 'meta', 'rewards', 'art'];
   const LS = { cache: 'fmd4-cache', pending: 'fmd4-pending', ui: 'fmd4-ui', draft: 'fmd4-draft', migrated: 'fmd4-migrated-v3' };
 
   // ---------- small helpers ----------
@@ -1640,7 +1710,7 @@ input, select, textarea { font-size: max(16px, 1rem); }
 
   // ---------- state ----------
   // S is the one canonical in-memory copy. Every tab renders from it.
-  const emptyState = () => ({ tasks: {}, projects: {}, grocery: {}, notes: {}, dumps: {}, meta: {}, rewards: {} });
+  const emptyState = () => ({ tasks: {}, projects: {}, grocery: {}, notes: {}, dumps: {}, meta: {}, rewards: {}, art: {} });
   const SEED = {"tasks":{"t-muvbmqcdmcxza":{"category":"errands","completedAt":null,"createdAt":1791209067997,"date":"2026-10-05","duration":null,"id":"t-muvbmqcdmcxza","notes":"","priority":null,"projectId":null,"source":"brain-dump","status":"todo","time":null,"title":"Trader Joe's run","updatedAt":1791209067997},"t-muvbmqcd7lv3a":{"category":"home","completedAt":null,"createdAt":1791209067997,"date":"2026-10-06","duration":null,"id":"t-muvbmqcd7lv3a","notes":"","originalDate":"2026-10-05","priority":null,"projectId":null,"source":"brain-dump","status":"todo","time":null,"title":"Fold laundry","updatedAt":1791229108605},"t-muvbmqcd4r1m7":{"category":"kids","completedAt":null,"createdAt":1791209067997,"date":"2026-10-05","duration":null,"id":"t-muvbmqcd4r1m7","notes":"","priority":null,"projectId":null,"source":"brain-dump","status":"todo","time":"12:00 PM","title":"Yousef nap","updatedAt":1791209067997},"p-islamic-s1":{"category":"kids","completedAt":null,"createdAt":1790962703729,"date":null,"duration":null,"id":"p-islamic-s1","notes":"","priority":null,"projectId":"p-islamic","source":"seed","status":"todo","time":null,"title":"Expand Arabic difficulty","updatedAt":1790962703729},"p-dashboard-s4":{"category":"self","completedAt":null,"createdAt":1790962704232,"date":null,"duration":null,"id":"p-dashboard-s4","notes":"","priority":null,"projectId":"p-dashboard","source":"seed","status":"todo","time":null,"title":"Mobile optimization","updatedAt":1790962704232},"p-teta-s3":{"category":"kids","completedAt":null,"createdAt":1790962703931,"date":null,"duration":null,"id":"p-teta-s3","notes":"","priority":null,"projectId":"p-teta","source":"seed","status":"todo","time":null,"title":"Switch voice-over","updatedAt":1790962703931},"t-murdtapa397fe":{"category":"kids","completedAt":1791168060307,"createdAt":1790970868846,"date":"2026-10-02","duration":null,"id":"t-murdtapa397fe","notes":"","priority":null,"projectId":null,"source":"brain-dump","status":"done","time":null,"title":"🚌 School pick up","updatedAt":1791168060307},"t-muvbmqcdvki0z":{"category":"kids","completedAt":null,"createdAt":1791209067997,"date":"2026-10-05","duration":null,"id":"t-muvbmqcdvki0z","notes":"","priority":null,"projectId":null,"source":"brain-dump","status":"todo","time":"2:30 PM","title":"Pick up kids from school","updatedAt":1791209067997},"p-cookbook-s5":{"category":"home","completedAt":null,"createdAt":1790962703633,"date":null,"duration":null,"id":"p-cookbook-s5","notes":"","priority":null,"projectId":"p-cookbook","source":"seed","status":"todo","time":null,"title":"Print & bind","updatedAt":1790962703633},"p-apple-s2":{"category":"activity","completedAt":1791208944652,"createdAt":1790962704030,"date":null,"duration":null,"id":"p-apple-s2","notes":"","priority":null,"projectId":"p-apple","source":"seed","status":"done","time":null,"title":"Book/reserve","updatedAt":1791208944652},"t-muvbmqcdqwq8z":{"category":"home","completedAt":null,"createdAt":1791209067997,"date":"2026-10-06","duration":null,"id":"t-muvbmqcdqwq8z","notes":"","originalDate":"2026-10-05","priority":null,"projectId":null,"source":"brain-dump","status":"todo","time":null,"title":"Start laundry load","updatedAt":1791229112145},"p-cookbook-s1":{"category":"home","completedAt":null,"createdAt":1790962703629,"date":null,"duration":null,"id":"p-cookbook-s1","notes":"","priority":null,"projectId":"p-cookbook","source":"seed","status":"todo","time":null,"title":"Collect recipes from Oma","updatedAt":1790962703629},"p-cookbook-s4":{"category":"home","completedAt":null,"createdAt":1790962703632,"date":null,"duration":null,"id":"p-cookbook-s4","notes":"","priority":null,"projectId":"p-cookbook","source":"seed","status":"todo","time":null,"title":"Design layout","updatedAt":1790962703632},"p-islamic-s3":{"category":"kids","completedAt":null,"createdAt":1790962703731,"date":null,"duration":null,"id":"p-islamic-s3","notes":"","priority":null,"projectId":"p-islamic","source":"seed","status":"todo","time":null,"title":"Add new Quranic levels","updatedAt":1790962703731},"m3-2026-10-02-t8":{"category":"kids","completedAt":1790970563167,"createdAt":1790917200000,"date":"2026-10-02","duration":null,"id":"m3-2026-10-02-t8","notes":"","priority":null,"projectId":null,"source":"migrated-v3","status":"done","time":"1:45 PM","title":"🧷 Change Yousef nap","updatedAt":1790970563167},"m3-2026-10-02-t12":{"category":"home","completedAt":1791033140609,"createdAt":1790917200000,"date":"2026-10-02","duration":null,"id":"m3-2026-10-02-t12","notes":"","priority":null,"projectId":null,"source":"migrated-v3","status":"done","time":"3:45 PM","title":"🍲 Maqloube (dinner prep)","updatedAt":1791033140609},"t-muvbmqcd23s87":{"category":"home","completedAt":1791229105389,"createdAt":1791209067997,"date":"2026-10-05","duration":null,"id":"t-muvbmqcd23s87","notes":"","priority":null,"projectId":null,"source":"brain-dump","status":"done","time":null,"title":"Make dinner","updatedAt":1791229105389},"p-dashboard-s3":{"category":"self","completedAt":null,"createdAt":1790962704231,"date":null,"duration":null,"id":"p-dashboard-s3","notes":"","priority":null,"projectId":"p-dashboard","source":"seed","status":"todo","time":null,"title":"Smart suggestions","updatedAt":1790962704231},"p-apple-s3":{"category":"activity","completedAt":1791208942751,"createdAt":1790962704031,"date":null,"duration":null,"id":"p-apple-s3","notes":"","priority":null,"projectId":"p-apple","source":"seed","status":"done","time":null,"title":"Pack snacks & supplies","updatedAt":1791208942751},"p-apple-s1":{"category":"activity","completedAt":1791208941919,"createdAt":1790962704029,"date":null,"duration":null,"id":"p-apple-s1","notes":"","priority":null,"projectId":"p-apple","source":"seed","status":"done","time":null,"title":"Plan date & location","updatedAt":1791208941919},"m3-2026-10-02-t2":{"category":"errands","completedAt":1790970570119,"createdAt":1790917200000,"date":"2026-10-02","duration":null,"id":"m3-2026-10-02-t2","notes":"","priority":null,"projectId":null,"source":"migrated-v3","status":"done","time":"9:00 AM","title":"🍓 Buy strawberries","updatedAt":1790970570119},"m3-2026-10-02-t5":{"category":"work","completedAt":null,"createdAt":1790917200000,"date":"2026-10-06","duration":null,"id":"m3-2026-10-02-t5","notes":"","originalDate":"2026-10-02","priority":null,"projectId":null,"source":"migrated-v3","status":"todo","time":"1:00 PM","title":"💼 WorkWave work forms","updatedAt":1791208929131},"p-world-s1":{"category":"kids","completedAt":null,"createdAt":1790962703829,"date":null,"duration":null,"id":"p-world-s1","notes":"","priority":null,"projectId":"p-world","source":"seed","status":"todo","time":null,"title":"Build storyline","updatedAt":1790962703829},"p-quilt-s2":{"category":"self","completedAt":null,"createdAt":1790962704130,"date":null,"duration":null,"id":"p-quilt-s2","notes":"","priority":null,"projectId":"p-quilt","source":"seed","status":"todo","time":null,"title":"Sort by size/season","updatedAt":1790962704130},"p-teta-s4":{"category":"kids","completedAt":null,"createdAt":1790962703932,"date":null,"duration":null,"id":"p-teta-s4","notes":"","priority":null,"projectId":"p-teta","source":"seed","status":"todo","time":null,"title":"Test with kids","updatedAt":1790962703932},"t-muvnk1rhe7vxx":{"category":"activity","completedAt":null,"createdAt":1791229098221,"date":null,"duration":null,"id":"t-muvnk1rhe7vxx","notes":"","priority":null,"projectId":null,"source":"brain-dump","status":"todo","time":null,"title":"Backyard stroll or outing","updatedAt":1791229098221},"p-teta-s2":{"category":"kids","completedAt":null,"createdAt":1790962703930,"date":null,"duration":null,"id":"p-teta-s2","notes":"","priority":null,"projectId":"p-teta","source":"seed","status":"todo","time":null,"title":"Tie to family recipes","updatedAt":1790962703930},"m3-2026-10-02-t13":{"category":"kids","completedAt":1791033139477,"createdAt":1790917200000,"date":"2026-10-02","duration":null,"id":"m3-2026-10-02-t13","notes":"","priority":null,"projectId":null,"source":"migrated-v3","status":"done","time":"5:30 PM","title":"🍽️ Dinner","updatedAt":1791033139477},"p-cookbook-s3":{"category":"home","completedAt":null,"createdAt":1790962703631,"date":null,"duration":null,"id":"p-cookbook-s3","notes":"","priority":null,"projectId":"p-cookbook","source":"seed","status":"todo","time":null,"title":"Write stories","updatedAt":1790962703631},"t-muvbmqcdwhupo":{"category":"self","completedAt":null,"createdAt":1791209067997,"date":null,"duration":null,"id":"t-muvbmqcdwhupo","notes":"","priority":null,"projectId":null,"source":"brain-dump","status":"todo","time":null,"title":"AI Transformation course","updatedAt":1791209067997},"t-muvbmqcd6l91l":{"category":"activity","completedAt":null,"createdAt":1791209067997,"date":"2026-10-05","duration":null,"id":"t-muvbmqcd6l91l","notes":"","priority":null,"projectId":null,"source":"brain-dump","status":"todo","time":null,"title":"Pumpkin carving","updatedAt":1791209067997},"m3-2026-10-02-t10":{"category":"kids","completedAt":1790970567367,"createdAt":1790917200000,"date":"2026-10-02","duration":null,"id":"m3-2026-10-02-t10","notes":"","priority":null,"projectId":null,"source":"migrated-v3","status":"done","time":"2:30 PM","title":"🚗 Leave for pickup","updatedAt":1790970567368},"t-muvbmqcd4yu8l":{"category":"home","completedAt":1791229104076,"createdAt":1791209067997,"date":"2026-10-05","duration":null,"id":"t-muvbmqcd4yu8l","notes":"","priority":null,"projectId":null,"source":"brain-dump","status":"done","time":null,"title":"Get snacks","updatedAt":1791229104076},"m3-2026-10-02-t4":{"category":"work","completedAt":1790970558655,"createdAt":1790917200000,"date":"2026-10-02","duration":null,"id":"m3-2026-10-02-t4","notes":"","priority":null,"projectId":null,"source":"migrated-v3","status":"done","time":"10:00 AM","title":"📝 Fill daycare forms","updatedAt":1790970558655},"m3-2026-10-02-t1":{"category":"kids","completedAt":1790970568936,"createdAt":1790917200000,"date":"2026-10-02","duration":null,"id":"m3-2026-10-02-t1","notes":"","priority":null,"projectId":null,"source":"migrated-v3","status":"done","time":"7:30 AM","title":"🥣 Breakfast","updatedAt":1790970568936},"m3-2026-10-02-t3":{"category":"errands","completedAt":1790970556522,"createdAt":1790917200000,"date":"2026-10-02","duration":null,"id":"m3-2026-10-02-t3","notes":"","priority":null,"projectId":null,"source":"migrated-v3","status":"done","time":"9:15 AM","title":"💊 Walgreens pick up","updatedAt":1790970556522},"m3-2026-10-02-t15":{"category":"kids","completedAt":null,"createdAt":1790917200000,"date":"2026-10-05","duration":null,"id":"m3-2026-10-02-t15","notes":"","originalDate":"2026-10-02","priority":null,"projectId":null,"source":"migrated-v3","status":"todo","time":"6:30 PM","title":"📿 Arabic Quran game","updatedAt":1791168066172},"p-quilt-s3":{"category":"self","completedAt":null,"createdAt":1790962704131,"date":null,"duration":null,"id":"p-quilt-s3","notes":"","priority":null,"projectId":"p-quilt","source":"seed","status":"todo","time":null,"title":"Design quilt layout","updatedAt":1790962704131},"p-quilt-s4":{"category":"self","completedAt":null,"createdAt":1790962704132,"date":null,"duration":null,"id":"p-quilt-s4","notes":"","priority":null,"projectId":"p-quilt","source":"seed","status":"todo","time":null,"title":"Sew pieces together","updatedAt":1790962704132},"p-quilt-s1":{"category":"self","completedAt":null,"createdAt":1790962704129,"date":null,"duration":null,"id":"p-quilt-s1","notes":"","priority":null,"projectId":"p-quilt","source":"seed","status":"todo","time":null,"title":"Collect baby clothes from Yousef","updatedAt":1790962704129},"t-muvbmqcd761rr":{"category":"home","completedAt":null,"createdAt":1791209067997,"date":"2026-10-05","duration":null,"id":"t-muvbmqcd761rr","notes":"","priority":null,"projectId":null,"source":"brain-dump","status":"todo","time":null,"title":"Make kofta","updatedAt":1791209067997},"p-islamic-s4":{"category":"kids","completedAt":null,"createdAt":1790962703732,"date":null,"duration":null,"id":"p-islamic-s4","notes":"","priority":null,"projectId":"p-islamic","source":"seed","status":"todo","time":null,"title":"Launch on Lovable","updatedAt":1790962703732},"p-teta-s1":{"category":"kids","completedAt":null,"createdAt":1790962703929,"date":null,"duration":null,"id":"p-teta-s1","notes":"","priority":null,"projectId":"p-teta","source":"seed","status":"todo","time":null,"title":"Build recipe prompts 3+","updatedAt":1790962703929},"p-cookbook-s2":{"category":"home","completedAt":null,"createdAt":1790962703630,"date":null,"duration":null,"id":"p-cookbook-s2","notes":"","priority":null,"projectId":"p-cookbook","source":"seed","status":"todo","time":null,"title":"Test & photograph","updatedAt":1790962703630},"p-world-s3":{"category":"kids","completedAt":null,"createdAt":1790962703831,"date":null,"duration":null,"id":"p-world-s3","notes":"","priority":null,"projectId":"p-world","source":"seed","status":"todo","time":null,"title":"Switch voice-over to female","updatedAt":1790962703831},"m3-2026-10-02-t16":{"category":"kids","completedAt":1791168061104,"createdAt":1790917200000,"date":"2026-10-02","duration":null,"id":"m3-2026-10-02-t16","notes":"","priority":null,"projectId":null,"source":"migrated-v3","status":"done","time":"7:00 PM","title":"🛁 Bath & sleep","updatedAt":1791168061104},"p-world-s2":{"category":"kids","completedAt":null,"createdAt":1790962703830,"date":null,"duration":null,"id":"p-world-s2","notes":"","priority":null,"projectId":"p-world","source":"seed","status":"todo","time":null,"title":"Develop characters","updatedAt":1790962703830},"m3-2026-10-02-t11":{"category":"home","completedAt":1791168046289,"createdAt":1790917200000,"date":"2026-10-02","duration":null,"id":"m3-2026-10-02-t11","notes":"","priority":null,"projectId":null,"source":"migrated-v3","status":"done","time":"3:15 PM","title":"🏠 Reset house","updatedAt":1791168046289},"m3-2026-10-02-t14":{"category":"kids","completedAt":1791168050123,"createdAt":1790917200000,"date":"2026-10-02","duration":null,"id":"m3-2026-10-02-t14","notes":"","priority":null,"projectId":null,"source":"migrated-v3","status":"done","time":"6:15 PM","title":"🔢 Numberblocks","updatedAt":1791168050123},"p-dashboard-s2":{"category":"self","completedAt":null,"createdAt":1790962704230,"date":null,"duration":null,"id":"p-dashboard-s2","notes":"","priority":null,"projectId":"p-dashboard","source":"seed","status":"todo","time":null,"title":"Gmail integration","updatedAt":1790962704230},"t-murdtapauz29o":{"category":"kids","completedAt":1791168062890,"createdAt":1790970868847,"date":"2026-10-02","duration":null,"id":"t-murdtapauz29o","notes":"","priority":null,"projectId":null,"source":"brain-dump","status":"done","time":null,"title":"🎃 Kids buy pumpkins","updatedAt":1791168062890},"m3-2026-10-02-t6":{"category":"work","completedAt":null,"createdAt":1790917200000,"date":"2026-10-05","duration":null,"id":"m3-2026-10-02-t6","notes":"","originalDate":"2026-10-02","priority":null,"projectId":null,"source":"migrated-v3","status":"todo","time":"1:30 PM","title":"📊 Dashboard project","updatedAt":1791168043037},"m3-2026-10-02-t9":{"category":"work","completedAt":1790970565817,"createdAt":1790917200000,"date":"2026-10-02","duration":null,"id":"m3-2026-10-02-t9","notes":"","priority":null,"projectId":null,"source":"migrated-v3","status":"done","time":"2:00 PM","title":"🎮 Kids game project","updatedAt":1790970565817},"m3-2026-10-02-t7":{"category":"kids","completedAt":1790970560216,"createdAt":1790917200000,"date":"2026-10-02","duration":null,"id":"m3-2026-10-02-t7","notes":"","priority":null,"projectId":null,"source":"migrated-v3","status":"done","time":"12:00 PM","title":"🍽️ Yousef milk & lunch","updatedAt":1790970560216},"t-murdtapb2k2g0":{"category":"kids","completedAt":1791033141295,"createdAt":1790970868847,"date":"2026-10-02","duration":null,"id":"t-murdtapb2k2g0","notes":"","priority":null,"projectId":null,"source":"brain-dump","status":"done","time":"5:30 PM","title":"🎪 Harvest fest at school","updatedAt":1791033141295},"p-dashboard-s1":{"category":"self","completedAt":null,"createdAt":1790962704229,"date":null,"duration":null,"id":"p-dashboard-s1","notes":"","priority":null,"projectId":"p-dashboard","source":"seed","status":"todo","time":null,"title":"Auto-populate from calendar","updatedAt":1790962704229},"p-islamic-s2":{"category":"kids","completedAt":null,"createdAt":1790962703730,"date":null,"duration":null,"id":"p-islamic-s2","notes":"","priority":null,"projectId":"p-islamic","source":"seed","status":"todo","time":null,"title":"Standardize female voice-over","updatedAt":1790962703730}},"projects":{"p-quilt":{"category":"self","createdAt":1790962703535,"id":"p-quilt","name":"👶 Baby Clothes Quilt","notes":"","status":"active","updatedAt":1790962703535},"p-islamic":{"category":"kids","createdAt":1790962703531,"id":"p-islamic","name":"🎮 Islamic Explorer (Lovable)","notes":"","status":"active","updatedAt":1790962703531},"p-cookbook":{"category":"home","createdAt":1790962703530,"id":"p-cookbook","name":"🍳 Mother-in-Law Cookbook","notes":"","status":"active","updatedAt":1790962703530},"p-apple":{"category":"activity","createdAt":1790962703534,"id":"p-apple","name":"🍎 Apple Picking Outing","notes":"","status":"active","updatedAt":1790962703534},"p-dashboard":{"category":"self","createdAt":1790962703536,"id":"p-dashboard","name":"📊 Dashboard Brain Dump","notes":"","status":"active","updatedAt":1790962703536},"p-teta":{"category":"kids","createdAt":1790962703533,"id":"p-teta","name":"🍲 Cooking Game with Teta","notes":"","status":"active","updatedAt":1790962703533},"p-world":{"category":"kids","createdAt":1790962703532,"id":"p-world","name":"🌍 World Mastery Game","notes":"","status":"active","updatedAt":1790962703532},"p-summer":{"category":"self","createdAt":1790962703537,"id":"p-summer","name":"☀️ Summer 2026 Picture Book","notes":"","status":"active","updatedAt":1790962703537}},"grocery":{"g-murdtapbs6jqs":{"archived":false,"checked":false,"createdAt":1790970868847,"id":"g-murdtapbs6jqs","item":"Once upon a farm pouches (Yousef)","notes":"","quantity":null,"store":"Costco","updatedAt":1790970868847},"g-murdtapbacho6":{"archived":false,"checked":true,"checkedAt":1791204900890,"createdAt":1790970868847,"id":"g-murdtapbacho6","item":"Strawberries","notes":"","quantity":null,"store":"Costco","updatedAt":1791204900890},"g-muvnk1rhuloqm":{"archived":false,"checked":false,"createdAt":1791229098221,"id":"g-muvnk1rhuloqm","item":"pumpkin","notes":"","quantity":null,"store":"Trader Joe's","updatedAt":1791229098221},"g-murdtapbla8rh":{"archived":false,"checked":true,"checkedAt":1791204902586,"createdAt":1790970868847,"id":"g-murdtapbla8rh","item":"Talal milk","notes":"","quantity":null,"store":"Costco","updatedAt":1791204902586},"g-murdtapbarypd":{"archived":false,"checked":true,"checkedAt":1791204901698,"createdAt":1790970868847,"id":"g-murdtapbarypd","item":"Ground beef","notes":"","quantity":null,"store":"Costco","updatedAt":1791204901698},"g-murdtapb4ovmx":{"archived":false,"checked":true,"checkedAt":1791204904229,"createdAt":1790970868847,"id":"g-murdtapb4ovmx","item":"Stone field yogurt pouches","notes":"","quantity":null,"store":"Costco","updatedAt":1791204904229},"g-murdtapb6wjsm":{"archived":false,"checked":true,"checkedAt":1791204900269,"createdAt":1790970868847,"id":"g-murdtapb6wjsm","item":"Yogurt pouches","notes":"","quantity":null,"store":"Costco","updatedAt":1791204900269}},"notes":{"n-muvbkibaj0er8":{"createdAt":1791208964278,"id":"n-muvbkibaj0er8","projectId":null,"text":"Make dawood Basha","updatedAt":1791208964278},"n-murdtapb7smmy":{"createdAt":1790970868847,"id":"n-murdtapb7smmy","projectId":null,"text":"Maqloube dinner already on list for today","updatedAt":1790970868847}},"dumps":{"d-murdpd2mvnb77":{"createdAt":1790970685295,"id":"d-murdpd2mvnb77","processed":true,"processedAt":1790970868847,"text":"School pick up, kids buy pumpkins, eat Maqloube , harvest fest today at school 5:30-7, reset at home, bath? \n\nCostco we need Talal milk, yogurt pouches, Yousef once upon a farm pouches and stone field yogurt pouches, ground beef, strawberries","updatedAt":1790970868847},"d-muvnjv0fv4meb":{"createdAt":1791229089471,"id":"d-muvnjv0fv4meb","processed":true,"processedAt":1791229098221,"text":"Trader Joe’s, pumpkin, backyard or stroll","updatedAt":1791229098221},"d-muvbm8z8koruj":{"createdAt":1791209045492,"id":"d-muvbm8z8koruj","processed":true,"processedAt":1791209067997,"text":"fold laundry, laundry load, pumkin carving, make kofta, trader joe's run, snacks, dinner, pick up kids from school 2:30, yousef nap 12, AI transformatio course","updatedAt":1791209067997}},"meta":{"main":{"dress":{"baby":"Warm layers + light jacket","big":"Long sleeves + windbreaker"},"id":"main","keyTimes":["Yousef nap: max 90 min","Leave for pickup: 2:30 PM","School pickup: 3:00 PM","Arabic Quran game: 6:30 PM","Bath & bedtime: 7:00 PM"],"stores":["Costco","Trader Joe's","Target","Walmart","Amazon","Aldi","Other"],"updatedAt":1790962703529}}};
   const firstRun = !lsGet(LS.cache, null);
   let S = Object.assign(emptyState(), lsGet(LS.cache, null) || clone(SEED));
@@ -2108,12 +2178,72 @@ input, select, textarea { font-size: max(16px, 1rem); }
       <div class="switch" role="tablist" aria-label="Choose child">${Object.keys(d.kids).map(k => `<button role="tab" aria-selected="${k === ui.rwKid}" class="${k === ui.rwKid ? 'on' : ''}" style="--c:${RW_COLOR[k]}" data-rw="kid" data-v="${k}">${esc(d.kids[k].name)}</button>`).join('')}</div>`;
   }
 
+  // ---------- Rewards: watercolor sticker page (preview) ----------
+  // Badges as hand-painted seasonal stickers on one page. Original art: simple shapes run through a
+  // watercolor filter (soft wobbly edges, paper grain, darker pooled rims) and a white die-cut border.
+  // Preview rule: one sticker for every 20 stars the child has now.
+  const RW_STK_EVERY = 20;
+  const wcBlob = (d, c, sw = 2.2, line) => `<path d="${d}" fill="${line ? 'none' : c}" fill-opacity=".82" stroke="${c}" stroke-opacity="${line ? '.8' : '.55'}" stroke-width="${sw}" stroke-linecap="round"/>`;
+  const wcLite = d => `<path d="${d}" fill="#fff" fill-opacity=".28"/>`;
+  const RW_STICKERS = {
+    winter: { name: 'Winter', items: [
+      ['Mitten', wcBlob('M34 30q0-14 16-14t16 14v30q8-6 13 0t-8 16l-10 8H34z', '#C9554A') + wcLite('M40 28q2-8 10-8t9 6q-9-2-19 2z') + wcBlob('M30 76h40v12H30z', '#EEDFC8')],
+      ['Cocoa', wcBlob('M26 42h44v26q0 18-22 18T26 68z', '#7FA6C9') + wcBlob('M70 50q14 0 12 12t-14 8', '#7FA6C9', 6, true) + wcBlob('M30 44q18 6 36 0', '#8A5A3B') + wcBlob('M40 30q-4-8 2-14M52 32q-4-8 2-14', '#B7A79A', 3, true)],
+      ['Snowman', wcBlob('M50 92a22 20 0 1 1 0-40 22 20 0 1 1 0 40z', '#E6EEF5') + wcBlob('M50 54a15 15 0 1 1 0-30 15 15 0 1 1 0 30z', '#E6EEF5') + wcBlob('M36 50h28v7H36z', '#C9554A') + wcBlob('M50 39l12 3-12 2z', '#E59A3C') + '<circle cx="45" cy="34" r="2" fill="#3a2f2a"/><circle cx="55" cy="34" r="2" fill="#3a2f2a"/>'],
+      ['Pine', wcBlob('M50 10 74 46H62l16 24H22l16-24H26z', '#4F8A5B') + wcLite('M50 18 62 40H52z') + wcBlob('M45 70h10v16H45z', '#8A5A3B')],
+      ['Star', wcBlob('M50 12l10 24 26 2-20 17 7 25-23-14-23 14 7-25-20-17 26-2z', '#E8B84A') + wcLite('M50 22l6 16-12 2z')],
+      ['Lantern', wcBlob('M38 30h24l6 10v34l-6 10H38l-6-10V40z', '#5E9690') + wcBlob('M40 44h20v26H40z', '#F2C14E') + wcBlob('M44 22h12l4 8H40z', '#B8893A') + wcBlob('M50 12v10', '#8A5A3B', 3, true)],
+    ] },
+    fall: { name: 'Fall', items: [
+      ['Leaf', wcBlob('M50 10l8 18 16-6-4 18 16 4-14 12 6 14-18-4-6 16-6-16-18 4 6-14-14-12 16-4-4-18 16 6z', '#D46A3A') + wcBlob('M50 36v54', '#9E4A26', 3, true)],
+      ['Acorn', wcBlob('M30 46h40q0 36-20 42-20-6-20-42z', '#B8853F') + wcBlob('M26 46q2-18 24-18t24 18z', '#7A5230') + wcBlob('M50 28v-10', '#7A5230', 4, true)],
+      ['Pumpkin', wcBlob('M50 34q-34-6-34 24t34 30q34 0 34-30t-34-24z', '#E58A3A') + wcBlob('M50 36q-12 22 0 50', '#B8622A', 2, true) + wcBlob('M48 34q0-14 8-18', '#5E7A3A', 4, true)],
+      ['Mushroom', wcBlob('M16 54q4-34 34-34t34 34z', '#C9554A') + wcBlob('M40 54h20v28q0 6-10 6t-10-6z', '#EEDFC8') + '<circle cx="36" cy="40" r="5" fill="#fff" fill-opacity=".8"/><circle cx="60" cy="34" r="4" fill="#fff" fill-opacity=".8"/>'],
+      ['Apple', wcBlob('M50 30q-32-10-32 22 0 30 22 34 6 2 10 0 4 2 10 0 22-4 22-34 0-32-32-22z', '#C9473F') + wcLite('M30 48q2-12 12-12-8 4-12 12z') + wcBlob('M50 30q4-12 14-14-2 10-14 14z', '#5E8A3A')],
+      ['Pear', wcBlob('M50 26q-10 0-10 16 0 8-10 18-8 10-2 20t22 8 22-8-2-20q-10-10-10-18 0-16-10-16z', '#B9BF72') + wcLite('M44 44q-2 10-8 16 6-2 8-16z') + wcBlob('M50 26q0-8 4-12', '#7A5230', 3, true) + wcBlob('M54 20q8-6 14-2-6 6-14 2z', '#5E8A3A')],
+    ] },
+  };
+  const RW_WC_DEFS = `<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+    <filter id="rwWater" x="-15%" y="-15%" width="130%" height="130%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="3" seed="4" result="wob"/>
+      <feDisplacementMap in="SourceGraphic" in2="wob" scale="4" xChannelSelector="R" yChannelSelector="G" result="edge"/>
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="9" result="grain"/>
+      <feColorMatrix in="grain" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -.55 1.2" result="grainA"/>
+      <feComposite in="edge" in2="grainA" operator="in" result="tex"/>
+      <feGaussianBlur in="tex" stdDeviation=".45"/>
+    </filter>
+    <filter id="rwSticker" x="-25%" y="-25%" width="150%" height="150%">
+      <feMorphology in="SourceAlpha" operator="dilate" radius="5" result="fat"/>
+      <feGaussianBlur in="fat" stdDeviation="1" result="fatS"/>
+      <feFlood flood-color="#fffdf8"/><feComposite in2="fatS" operator="in" result="rim"/>
+      <feGaussianBlur in="fat" stdDeviation="2.5" result="blur"/><feOffset in="blur" dy="2.5" result="off"/>
+      <feFlood flood-color="#5a3f2c" flood-opacity=".22"/><feComposite in2="off" operator="in" result="shadow"/>
+      <feMerge><feMergeNode in="shadow"/><feMergeNode in="rim"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter></defs></svg>`;
+  const rwSeason = () => { const m = new Date().getMonth(); return m >= 8 && m <= 10 ? 'fall' : 'winter'; };
+  const rwStk = (art, label, on) => `<figure class="stk ${on ? 'on' : ''}"><svg viewBox="-8 -8 116 116" role="img" aria-label="${esc(label)}${on ? '' : ', not earned yet'}"><g filter="url(#rwSticker)"><g filter="url(#rwWater)">${art}</g></g></svg><figcaption>${esc(label)}</figcaption></figure>`;
+  function rwStickersView(kid) {
+    const cur = rwSeason(), other = cur === 'winter' ? 'fall' : 'winter';
+    const set = RW_STICKERS[cur], earned = mode === 'cloud' ? Math.floor((kid.points || 0) / RW_STK_EVERY) : 3;   // signed out: show a few earned
+    const have = Math.min(earned, set.items.length);
+    const next = have < set.items.length ? RW_STK_EVERY - ((kid.points || 0) % RW_STK_EVERY) : 0;
+    return `${RW_WC_DEFS}<div class="stk-page">
+      <div class="stk-head"><h2 class="sec"><span>${esc(set.name)} stickers</span></h2><span class="stk-count">${have} of ${set.items.length}</span></div>
+      <p class="stk-sub">${next ? `${next} more ⭐ for the next sticker` : 'The whole set! New ones come with the next season.'}</p>
+      <div class="stk-grid">${set.items.map(([n, a], i) => rwStk(a, n, i < have)).join('')}</div>
+      <h2 class="sec" style="margin-top:22px"><span>${esc(RW_STICKERS[other].name)} set · ${cur === 'winter' ? 'last' : 'next'} season</span></h2>
+      <div class="stk-grid small">${RW_STICKERS[other].items.map(([n, a]) => rwStk(a, n, true)).join('')}</div>
+      <p class="stk-sub">Preview: one sticker for every ${RW_STK_EVERY} stars.</p>
+    </div>`;
+  }
+
   function rwKidView(d) {
     const k = ui.rwKid, kid = d.kids[k], tab = ui.rwTab || 'today';
     const waiting = d.approvals.filter(a => a.kid === k).length;
-    const seg = `<div class="rw-row" style="margin-bottom:16px"><div class="seg" style="flex:1"><button class="chipb ${tab === 'today' ? 'on' : ''}" data-rw="tab" data-v="today">Today</button><button class="chipb ${tab === 'rewards' ? 'on' : ''}" data-rw="tab" data-v="rewards">Rewards</button></div><span class="rw-earn" aria-label="Points">⭐ ${kid.points}</span></div>`;
+    const seg = `<div class="rw-row" style="margin-bottom:16px"><div class="seg" style="flex:1"><button class="chipb ${tab === 'today' ? 'on' : ''}" data-rw="tab" data-v="today">Today</button><button class="chipb ${tab === 'rewards' ? 'on' : ''}" data-rw="tab" data-v="rewards">Rewards</button><button class="chipb ${tab === 'stickers' ? 'on' : ''}" data-rw="tab" data-v="stickers">Stickers</button></div><span class="rw-earn" aria-label="Points">⭐ ${kid.points}</span></div>`;
     let body;
-    if (tab === 'rewards') {
+    if (tab === 'stickers') body = rwStickersView(kid);
+    else if (tab === 'rewards') {
       const cards = kid.rewards.map(r => {
         const asked = d.approvals.some(a => a.kid === k && a.type === 'claim' && a.ref === r.id);
         const can = kid.points >= r.cost;
@@ -3104,6 +3234,10 @@ Rules:
 
   function renderProjects() {
     const view = $('spacesView'); if (!view) return;
+    if (ui.space === ART_SPACE) {
+      const home = $('projectsHome'); if (home) home.classList.add('hidden');
+      view.innerHTML = artDetailHtml(); spRenderArchived(); return;
+    }
     let p = ui.space && S.projects[ui.space];
     if (ui.space && !p) { ui.space = null; p = null; saveUi(); }
     const home = $('projectsHome'); if (home) home.classList.toggle('hidden', !!p);
@@ -3204,6 +3338,7 @@ Rules:
     }).join('');
     return `<div class="sp-head"><h2>Projects</h2><span class="sp-sum">${projects.length} space${projects.length === 1 ? '' : 's'} · ${openSteps} open step${openSteps === 1 ? '' : 's'}</span></div>
       ${cards ? `<div class="sp-grid pinned">${cards}</div>` : ''}
+      ${artCardHtml()}
       ${rest.length ? `<div class="sp-rows-h"><h3>${pinned.length ? 'More spaces' : 'Spaces'}</h3><span class="sp-sum">Tap the pin to keep one on top</span></div>
       <div class="sp-rows">${rest.map(p => spRowHtml(p, spPinBtn(p, false))).join('')}</div>` : ''}
       <div class="sp-grid"><div class="sp-new"><input type="text" id="spNew" data-enter="sp-new" placeholder="New space, e.g. Eid gifts" aria-label="New space name"><button class="btn-add" data-act="sp-new">Add space</button></div></div>`;
@@ -3675,6 +3810,362 @@ Rules:
       setTimeout(() => { if (looksLikeUrl(el.value.trim()) && (GIFT_KIDS.includes(ui.giftKid) || ui.giftAddKid)) giftAdd(el.dataset.id); }, 0);
     });
   }
+  // ---------- Kids' art: a gallery space in Projects ----------
+  // Snap or pick a photo of a piece; it gets an automatic crop and a brighten, then a title, a date and a child.
+  // Photos go to private Supabase Storage through /api/art; the details are docs of kind "art" in the store.
+  // A tab per boy, grouped by school year (August to July). "Let go" marks the paper as gone (the declutter
+  // habit); a star collects book picks for a printed book later. It is a built-in space, not a project doc.
+  const ART_SPACE = 'kids-art';
+  const ART_KIDS = [['hamad', 'Hamad'], ['talal', 'Talal'], ['yousef', 'Yousef']];
+  const ART_NAME = Object.fromEntries(ART_KIDS);
+  SP_DOODLES.easel = '<path d="M20 53 30 13M44 53 34 13M32 13v40"/><rect x="15" y="20" width="34" height="23" rx="2"/><path d="M20 38c4-6 7-9 10-6s5 3 8-2 6-3 7 1"/><circle cx="24" cy="27" r="2.5"/>';
+  // Sample pieces, shown only when signed out with no art yet, so the layout can be seen.
+  const ART_SAMPLE_SVG = [
+    '<rect width="300" height="380" fill="#FBF8F1"/><circle cx="235" cy="70" r="34" fill="none" stroke="#F2B233" stroke-width="10"/><path d="M60 300V190l75-60 75 60v110z" fill="none" stroke="#D9573B" stroke-width="9" stroke-linejoin="round"/><path d="M118 300v-55h36v55" fill="none" stroke="#3E7CB1" stroke-width="8"/><path d="M20 320c60-14 200-14 260 0" stroke="#5FA65A" stroke-width="12" fill="none" stroke-linecap="round"/>',
+    '<rect width="300" height="380" fill="#FFFDF7"/><path d="M40 270a110 110 0 0 1 220 0" fill="none" stroke="#E5533D" stroke-width="16"/><path d="M62 270a88 88 0 0 1 176 0" fill="none" stroke="#F4A93B" stroke-width="16"/><path d="M84 270a66 66 0 0 1 132 0" fill="none" stroke="#F3D34A" stroke-width="16"/><path d="M106 270a44 44 0 0 1 88 0" fill="none" stroke="#5DAE63" stroke-width="16"/><path d="M128 270a22 22 0 0 1 44 0" fill="none" stroke="#4A86C5" stroke-width="16"/>',
+    '<rect width="300" height="380" fill="#F9F6EE"/><ellipse cx="150" cy="230" rx="78" ry="88" fill="none" stroke="#8A5A3B" stroke-width="9"/><path d="M95 160l-10-50 40 30M205 160l10-50-40 30" fill="none" stroke="#8A5A3B" stroke-width="9" stroke-linejoin="round"/><circle cx="125" cy="215" r="8" fill="#333"/><circle cx="175" cy="215" r="8" fill="#333"/><path d="M135 255q15 12 30 0" stroke="#333" stroke-width="6" fill="none" stroke-linecap="round"/>',
+    '<rect width="300" height="380" fill="#FCFAF4"/><path d="M40 120q40-60 80 0t80 0 80 0" fill="none" stroke="#3E7CB1" stroke-width="10" stroke-linecap="round"/><path d="M90 300q30-120 60-120t60 120" fill="#F4A93B" fill-opacity=".55" stroke="#D9573B" stroke-width="8"/><circle cx="150" cy="150" r="20" fill="#F3D34A"/>',
+  ];
+  const ART_SAMPLE = [
+    { id: 'a-sample1', kid: 'hamad', title: 'Our house', date: '2026-11-14', fav: true, paper: 'kept', s: 0 },
+    { id: 'a-sample2', kid: 'hamad', title: 'Rainbow', date: '2026-10-02', paper: 'letgo', s: 1 },
+    { id: 'a-sample3', kid: 'hamad', title: 'Kitty', date: '2026-09-18', paper: 'letgo', s: 2 },
+    { id: 'a-sample4', kid: 'hamad', title: 'Sun and waves', date: '2026-05-20', fav: true, paper: 'letgo', s: 3 },
+    { id: 'a-sample5', kid: 'talal', title: 'Rainbow too', date: '2026-11-20', paper: 'kept', s: 1 },
+  ];
+  const artSampleSrc = i => 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 380">${ART_SAMPLE_SVG[i] || ART_SAMPLE_SVG[0]}</svg>`);
+  const artUsingSample = () => mode !== 'cloud' && !Object.keys(S.art || {}).length;
+  const artAll = () => artUsingSample() ? ART_SAMPLE : Object.values(S.art || {});
+  const artOf = kid => artAll().filter(a => a.kid === kid).sort((a, b) => (b.date || '') < (a.date || '') ? -1 : (b.date || '') > (a.date || '') ? 1 : (b.createdAt || 0) - (a.createdAt || 0));
+  const artFind = id => artAll().find(a => a.id === id);
+  const artSrc = (a, size) => a.s !== undefined && a.id.startsWith('a-sample') ? artSampleSrc(a.s) : a.local ? a.local : `/api/art?id=${encodeURIComponent(a.id)}&s=${size}`;
+  const artYear = d => { const [y, m] = String(d || today()).split('-').map(Number); const s = m >= 8 ? y : y - 1; return `${s}–${String((s + 1) % 100).padStart(2, '0')}`; };
+  const artTitle = a => a.title || `Art from ${spMD(a.date || today())}`;
+  const artKid = () => (ART_NAME[ui.artKid] ? ui.artKid : 'hamad');
+  const artWaiting = () => artAll().filter(a => a.paper === 'kept');
+
+  function artCardHtml() {
+    const all = artAll();
+    const counts = ART_KIDS.map(([k, n]) => `${n} ${all.filter(a => a.kid === k).length}`).join(' · ');
+    const waiting = artWaiting().length;
+    return `<div class="sp-grid"><div class="sp-card art-card">
+        <button class="sp-open" data-act="sp-open" data-id="${ART_SPACE}" aria-label="Open Kids' art"></button>
+        <div class="art-card-top">${spSvg('easel', 44)}<div><div class="sp-name">Kids' art</div><div class="sp-brief">${esc(all.length ? counts : 'Snap a piece and let the paper go')}${waiting ? ` · ${waiting} paper${waiting === 1 ? '' : 's'} to let go` : ''}</div></div></div>
+        <label class="sp-pill art-snap-pill"><span class="ring"></span><span>Snap a piece</span><input type="file" accept="image/*" multiple class="art-file" data-kid="" hidden></label>
+      </div></div>`;
+  }
+
+  function artDetailHtml() {
+    const kid = artKid(), pieces = artOf(kid), all = artAll();
+    const picks = ui.artPicks ? pieces.filter(a => a.fav) : pieces;
+    const waiting = pieces.filter(a => a.paper === 'kept').length;
+    const letGone = all.filter(a => a.paper === 'letgo').length;
+    const tabs = ART_KIDS.map(([k, n]) => { const c = all.filter(a => a.kid === k).length; return `<button class="seg-btn" data-act="art-kid" data-k="${k}" aria-pressed="${k === kid}">${n}${c ? ` <span class="art-n">${c}</span>` : ''}</button>`; }).join('');
+    const years = [];
+    picks.forEach(a => { const y = artYear(a.date); let g = years.find(x => x.y === y); if (!g) years.push(g = { y, items: [] }); g.items.push(a); });
+    const tile = a => `<button class="art-tile" data-act="art-view" data-id="${esc(a.id)}" aria-label="${esc(artTitle(a))}${a.fav ? ', book pick' : ''}${a.paper === 'kept' ? ', paper still at home' : ''}">
+        <img src="${esc(artSrc(a, 't'))}" alt="" loading="lazy" decoding="async">
+        ${a.fav ? '<span class="art-star" aria-hidden="true">★</span>' : ''}${a.paper === 'kept' ? '<span class="art-paper" aria-hidden="true">Paper</span>' : ''}
+      </button>`;
+    const grid = years.length ? years.map(g => `<div class="sp-sec"><div class="sp-sec-h"><h3>${g.y} school year</h3><span class="sp-count">${g.items.length}</span></div>
+        <div class="art-grid">${g.items.map(tile).join('')}</div></div>`).join('')
+      : `<div class="art-empty">${spSvg('easel', 56)}<p>${ui.artPicks ? `No book picks for ${ART_NAME[kid]} yet. Tap the star on a piece you love.` : `No art for ${ART_NAME[kid]} yet. Snap the first piece, then let the paper go.`}</p></div>`;
+    const sample = artUsingSample() ? '<div class="art-note">Sample pieces. Sign in to save real photos.</div>' : '';
+    return `<div class="sp-top"><button class="sp-back" data-act="sp-back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>Projects</button></div>
+      <div class="sp-hero">${spSvg('easel', 64)}<h2>Kids' art</h2>
+        <div class="sp-sum">${all.length} piece${all.length === 1 ? '' : 's'} saved · ${letGone} paper${letGone === 1 ? '' : 's'} let go</div></div>
+      ${sample}
+      <div class="seg art-tabs" role="group" aria-label="Child">${tabs}</div>
+      <div class="art-actions">
+        <label class="btn-add art-snap">Snap or add art<input type="file" accept="image/*" multiple class="art-file" data-kid="${kid}" hidden></label>
+        <button class="mini ghost" data-act="art-picks" aria-pressed="${!!ui.artPicks}">★ Book picks${pieces.filter(a => a.fav).length ? ` (${pieces.filter(a => a.fav).length})` : ''}</button>
+      </div>
+      ${waiting ? `<div class="art-waiting"><span>${waiting} paper${waiting === 1 ? '' : 's'} still at home</span><button class="mini ghost" data-act="art-letgo-all">Let go of ${waiting === 1 ? 'it' : 'all ' + waiting}</button></div>` : ''}
+      ${grid}`;
+  }
+
+  // ----- image work: orientation, auto crop, brighten -----
+  async function artLoad(file) {
+    if (window.createImageBitmap) { try { return await createImageBitmap(file, { imageOrientation: 'from-image' }); } catch (e) {} }
+    const url = URL.createObjectURL(file);
+    try {
+      return await new Promise((res, rej) => { const im = new Image(); im.onload = () => res(im); im.onerror = rej; im.src = url; });
+    } finally { setTimeout(() => URL.revokeObjectURL(url), 30000); }
+  }
+  // Draw into a canvas, longest side at most max, turned by quarter turns.
+  function artCanvas(src, max, turns) {
+    const sw = src.width, sh = src.height, k = Math.min(1, max / Math.max(sw, sh));
+    const w = Math.round(sw * k), h = Math.round(sh * k), side = turns % 2;
+    const c = document.createElement('canvas'); c.width = side ? h : w; c.height = side ? w : h;
+    const x = c.getContext('2d');
+    x.translate(c.width / 2, c.height / 2); x.rotate(turns * Math.PI / 2); x.drawImage(src, -w / 2, -h / 2, w, h);
+    return c;
+  }
+  // Find the sheet of paper: the bright, low-colour area that is not the table around it.
+  // Otsu split on brightness, rows and columns where most pixels are the bright class, the longest run.
+  function artAutoCrop(c) {
+    const s = artCanvas(c, 160, 0), W = s.width, H = s.height;
+    const px = s.getContext('2d').getImageData(0, 0, W, H).data;
+    const L = new Float32Array(W * H), hist = new Array(256).fill(0);
+    for (let i = 0; i < W * H; i++) { const r = px[i * 4], g = px[i * 4 + 1], b = px[i * 4 + 2]; const l = 0.299 * r + 0.587 * g + 0.114 * b; L[i] = l; hist[l | 0]++; }
+    let sum = 0; for (let i = 0; i < 256; i++) sum += i * hist[i];
+    let wB = 0, sB = 0, best = 0, thr = 128;
+    for (let t = 0; t < 256; t++) { wB += hist[t]; if (!wB) continue; const wF = W * H - wB; if (!wF) break; sB += t * hist[t]; const mB = sB / wB, mF = (sum - sB) / wF; const v = wB * wF * (mB - mF) ** 2; if (v > best) { best = v; thr = t; } }
+    const full = { x: 0, y: 0, w: 1, h: 1 };
+    // If the border is mostly bright too, the paper fills the photo.
+    let edge = 0, edgeN = 0;
+    for (let x = 0; x < W; x++) { edge += (L[x] > thr) + (L[(H - 1) * W + x] > thr); edgeN += 2; }
+    for (let y = 0; y < H; y++) { edge += (L[y * W] > thr) + (L[y * W + W - 1] > thr); edgeN += 2; }
+    if (edge / edgeN > 0.55) return full;
+    // Longest run of rows (or columns) that are mostly paper, letting small gaps through (drawings break up the white).
+    const run = (n, frac) => { const gap = Math.max(2, Math.round(n * 0.04)); let bs = 0, bl = 0, s0 = -1, last = -1; for (let i = 0; i <= n; i++) { const hit = i < n && frac(i) > 0.4; if (hit) { if (s0 < 0 || i - last > gap) s0 = i; last = i; if (last - s0 + 1 > bl) { bl = last - s0 + 1; bs = s0; } } } return [bs, bl]; };
+    const rowFrac = (x0, x1) => y => { let n = 0; for (let x = x0; x < x1; x++) n += L[y * W + x] > thr; return n / Math.max(1, x1 - x0); };
+    const colFrac = (y0, y1) => x => { let n = 0; for (let y = y0; y < y1; y++) n += L[y * W + x] > thr; return n / Math.max(1, y1 - y0); };
+    let [rx, rw] = run(W, colFrac(0, H)), [ry, rh] = run(H, rowFrac(rx, rx + rw));
+    for (let pass = 0; pass < 2; pass++) { [rx, rw] = run(W, colFrac(ry, ry + rh)); [ry, rh] = run(H, rowFrac(rx, rx + rw)); }
+    const box = { x: rx / W, y: ry / H, w: rw / W, h: rh / H };
+    const area = box.w * box.h;
+    if (area < 0.2 || area > 0.96) return full;
+    const p = -0.006;                                         // trim a hair inside the paper edge so no table shows
+    return { x: Math.max(0, box.x - p), y: Math.max(0, box.y - p), w: Math.min(1 - Math.max(0, box.x - p), box.w + 2 * p), h: Math.min(1 - Math.max(0, box.y - p), box.h + 2 * p) };
+  }
+  // Brighten: the paper's colour becomes white (fixes yellow kitchen light), the darkest marks stay dark.
+  function artLevels(c, crop) {
+    const s = artCanvas(c, 300, 0), W = s.width, H = s.height, d = s.getContext('2d').getImageData(0, 0, W, H).data;
+    const x0 = Math.floor(crop.x * W), y0 = Math.floor(crop.y * H), x1 = Math.ceil((crop.x + crop.w) * W), y1 = Math.ceil((crop.y + crop.h) * H);
+    const hr = new Array(256).fill(0), hg = new Array(256).fill(0), hb = new Array(256).fill(0), hl = new Array(256).fill(0);
+    let n = 0;
+    for (let y = y0; y < y1; y++) for (let x = x0; x < x1; x++) { const i = (y * W + x) * 4; hr[d[i]]++; hg[d[i + 1]]++; hb[d[i + 2]]++; hl[(0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2]) | 0]++; n++; }
+    const pct = (h, q) => { let a = 0; for (let i = 0; i < 256; i++) { a += h[i]; if (a >= q * n) return i; } return 255; };
+    const white = [pct(hr, 0.9), pct(hg, 0.9), pct(hb, 0.9)].map(v => Math.max(140, v));
+    const black = Math.min(70, pct(hl, 0.01));
+    return { white, black };
+  }
+  function artApply(c, lv) {
+    const x = c.getContext('2d'), img = x.getImageData(0, 0, c.width, c.height), d = img.data;
+    const lut = lv.white.map(w => { const t = new Uint8ClampedArray(256); for (let v = 0; v < 256; v++) { const k = (v - lv.black) / Math.max(1, w - lv.black); t[v] = Math.round(255 * Math.pow(Math.max(0, Math.min(1, k)), 0.92)); } return t; });
+    for (let i = 0; i < d.length; i += 4) {
+      let r = lut[0][d[i]], g = lut[1][d[i + 1]], b = lut[2][d[i + 2]];
+      const m = (r + g + b) / 3;                               // a little more colour, crayons look washed out in photos
+      d[i] = r + (r - m) * 0.12; d[i + 1] = g + (g - m) * 0.12; d[i + 2] = b + (b - m) * 0.12;
+    }
+    x.putImageData(img, 0, 0);
+    return c;
+  }
+  function artRender(ed, max) {
+    const base = ed.work, cr = ed.crop;
+    const sx = Math.round(cr.x * base.width), sy = Math.round(cr.y * base.height), sw = Math.max(1, Math.round(cr.w * base.width)), sh = Math.max(1, Math.round(cr.h * base.height));
+    const k = Math.min(1, max / Math.max(sw, sh));
+    const c = document.createElement('canvas'); c.width = Math.round(sw * k); c.height = Math.round(sh * k);
+    c.getContext('2d').drawImage(base, sx, sy, sw, sh, 0, 0, c.width, c.height);
+    return ed.enhance ? artApply(c, artLevels(base, cr)) : c;
+  }
+  const artBlob = (c, q) => new Promise(res => c.toBlob(b => res(b), 'image/jpeg', q));
+  async function artPrepare(file, turns) {
+    const src = await artLoad(file);
+    const work = artCanvas(src, 2000, turns || 0);
+    const d = file.lastModified ? new Date(file.lastModified) : new Date();
+    return { file, src, turns: turns || 0, work, crop: artAutoCrop(work), enhance: true, date: ymd(d) > today() ? today() : ymd(d) };
+  }
+
+  // ----- saving -----
+  async function artSave(ed, meta) {
+    const full = artRender(ed, 1600), thumb = artRender(ed, 480);
+    const id = newId('a');
+    const doc = { id, kid: meta.kid, title: meta.title || '', date: meta.date || today(), fav: false, paper: 'kept', w: full.width, h: full.height, createdAt: Date.now() };
+    if (mode === 'cloud') {
+      const fd = new FormData();
+      fd.append('id', id); fd.append('full', await artBlob(full, 0.85), id + '.jpg'); fd.append('thumb', await artBlob(thumb, 0.8), id + '-t.jpg');
+      const r = await fetch('/api/art', { method: 'POST', credentials: 'same-origin', body: fd });
+      if (!r.ok) throw new Error(r.status === 401 ? 'Signed out. Sign in to save photos.' : 'Couldn’t save the photo. Try again.');
+    } else {
+      doc.local = thumb.toDataURL('image/jpeg', 0.7);             // signed out: kept on this device only
+    }
+    put('art', doc);
+    return doc;
+  }
+  function artPatch(id, patch) { const a = S.art && S.art[id]; if (a) put('art', Object.assign({}, a, patch)); }
+  function artLetGo(ids) {
+    const live = ids.map(id => S.art && S.art[id]).filter(a => a && a.paper === 'kept'); if (!live.length) return;
+    const at = Date.now();
+    live.forEach(a => stage('art', Object.assign({}, a, { paper: 'letgo', letGoAt: at }))); commit();
+    const n = artAll().filter(a => a.paper === 'letgo').length;
+    toast(live.length === 1 ? `Paper let go · ${n} so far` : `${live.length} papers let go · ${n} so far`, () => { live.forEach(a => stage('art', Object.assign({}, S.art[a.id] || a, { paper: 'kept', letGoAt: null }))); commit(); artViewRefresh(); });
+    artViewRefresh();
+  }
+  async function artRemove(id) {
+    const a = S.art && S.art[id]; if (!a) return;
+    if (mode === 'cloud') {
+      const r = await fetch('/api/art?id=' + encodeURIComponent(id), { method: 'DELETE', credentials: 'same-origin' }).catch(() => null);
+      if (!r || !r.ok) { toast('Couldn’t remove the photo. Try again.'); return; }
+    }
+    unstage('art', id); commit(); artClose(); toast('Photo removed');
+  }
+
+  // ----- the sheet: editor for a new piece, viewer for a saved one -----
+  let artEd = null;          // { queue: [File], i, cur: prepared, kid, busy }
+  let artViewId = null, artConfirm = false;
+  function artSheet() {
+    let el = $('artSheet');
+    if (!el) { el = document.createElement('div'); el.id = 'artSheet'; el.className = 'art-sheet'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.hidden = true; document.body.appendChild(el); }
+    return el;
+  }
+  function artClose() { artEd = null; artViewId = null; artConfirm = false; const el = $('artSheet'); if (el) { el.hidden = true; el.innerHTML = ''; } document.body.classList.remove('art-lock'); render(); }
+  function artOpenSheet(html) { const el = artSheet(); el.innerHTML = html; el.hidden = false; document.body.classList.add('art-lock'); }
+
+  async function artStart(files, kid) {
+    const list = [...files].filter(f => /^image\//.test(f.type) || /\.(heic|heif|jpe?g|png|webp)$/i.test(f.name || ''));
+    if (!list.length) return;
+    kid = ART_NAME[kid] ? kid : artKid();
+    if (list.length > 1) return artBatch(list, kid);
+    artEd = { kid, title: '', busy: true };
+    artOpenSheet('<div class="art-ed"><div class="art-ed-busy">Getting the photo ready…</div></div>');
+    try { artEd.cur = await artPrepare(list[0]); artEd.date = artEd.cur.date; artEd.busy = false; artEdRender(); }
+    catch (e) { artClose(); toast('That photo couldn’t be opened. Try a JPEG or PNG.'); }
+  }
+  async function artBatch(list, kid) {
+    let ok = 0;
+    for (let i = 0; i < list.length; i++) {
+      toast(`Saving ${i + 1} of ${list.length} for ${ART_NAME[kid]}…`);
+      try { const ed = await artPrepare(list[i]); await artSave(ed, { kid, title: '', date: ed.date }); ok++; }
+      catch (e) { toast(e && e.message ? e.message : 'One photo didn’t save'); if (/Signed out/.test(e && e.message)) return; }
+    }
+    ui.artKid = kid; saveUi(); render();
+    toast(`${ok} piece${ok === 1 ? '' : 's'} saved for ${ART_NAME[kid]}. Tap one to add a title.`);
+  }
+  function artEdRender() {
+    const ed = artEd; if (!ed || !ed.cur) return;
+    const prev = artRender(Object.assign({}, ed.cur, { crop: { x: 0, y: 0, w: 1, h: 1 } }), 1100);
+    if (ed.cur.enhance) { const lv = artLevels(ed.cur.work, ed.cur.crop); artApply(prev, lv); }
+    const url = prev.toDataURL('image/jpeg', 0.85), cr = ed.cur.crop;
+    const kids = ART_KIDS.map(([k, n]) => `<button class="seg-btn" data-act="art-ed-kid" data-k="${k}" aria-pressed="${k === ed.kid}">${n}</button>`).join('');
+    artOpenSheet(`<div class="art-ed">
+      <div class="art-ed-top"><button class="mini ghost" data-act="art-close">Cancel</button><b>New piece</b><button class="btn-add" data-act="art-ed-save">Save</button></div>
+      <div class="art-stage"><div class="art-frame" id="artFrame"><img src="${url}" alt="Photo of the artwork" draggable="false">
+        <div class="art-crop" id="artCrop" style="left:${cr.x * 100}%;top:${cr.y * 100}%;width:${cr.w * 100}%;height:${cr.h * 100}%">
+          <i data-h="nw"></i><i data-h="ne"></i><i data-h="sw"></i><i data-h="se"></i></div></div></div>
+      <div class="art-ed-tools">
+        <button class="mini ghost" data-act="art-ed-enh" aria-pressed="${ed.cur.enhance}">${ed.cur.enhance ? 'Brightened' : 'Original'}</button>
+        <button class="mini ghost" data-act="art-ed-rot">Rotate</button>
+        <button class="mini ghost" data-act="art-ed-full">Whole photo</button>
+      </div>
+      <div class="art-ed-form">
+        <input type="text" id="artTitle" value="${esc(ed.title)}" placeholder="Title, e.g. Our house" aria-label="Title" maxlength="80">
+        <div class="art-ed-row"><div class="seg" role="group" aria-label="Whose art">${kids}</div><input type="date" id="artDate" value="${esc(ed.date)}" max="${today()}" aria-label="Date"></div>
+      </div></div>`);
+    artWireCrop();
+  }
+  function artWireCrop() {
+    const frame = $('artFrame'), box = $('artCrop'); if (!frame || !box) return;
+    let drag = null;
+    const set = c => { artEd.cur.crop = c; box.style.left = c.x * 100 + '%'; box.style.top = c.y * 100 + '%'; box.style.width = c.w * 100 + '%'; box.style.height = c.h * 100 + '%'; };
+    box.addEventListener('pointerdown', e => {
+      e.preventDefault();
+      const r = frame.getBoundingClientRect();
+      drag = { h: e.target.dataset.h || 'move', r, x: e.clientX, y: e.clientY, c: Object.assign({}, artEd.cur.crop) };
+      box.setPointerCapture(e.pointerId);
+    });
+    box.addEventListener('pointermove', e => {
+      if (!drag) return;
+      const dx = (e.clientX - drag.x) / drag.r.width, dy = (e.clientY - drag.y) / drag.r.height, c = Object.assign({}, drag.c), MIN = 0.1;
+      const cl = (v, a, b) => Math.max(a, Math.min(b, v));
+      if (drag.h === 'move') { c.x = cl(c.x + dx, 0, 1 - c.w); c.y = cl(c.y + dy, 0, 1 - c.h); }
+      else {
+        if (drag.h.includes('w')) { const nx = cl(c.x + dx, 0, c.x + c.w - MIN); c.w += c.x - nx; c.x = nx; }
+        if (drag.h.includes('e')) c.w = cl(c.w + dx, MIN, 1 - c.x);
+        if (drag.h.includes('n')) { const ny = cl(c.y + dy, 0, c.y + c.h - MIN); c.h += c.y - ny; c.y = ny; }
+        if (drag.h.includes('s')) c.h = cl(c.h + dy, MIN, 1 - c.y);
+      }
+      set(c);
+    });
+    const end = () => { drag = null; };
+    box.addEventListener('pointerup', end); box.addEventListener('pointercancel', end);
+  }
+  async function artEdSave() {
+    const ed = artEd; if (!ed || !ed.cur || ed.busy) return;
+    ed.title = ($('artTitle') || {}).value ? $('artTitle').value.trim() : '';
+    ed.date = ($('artDate') || {}).value || ed.date;
+    ed.busy = true;
+    const btn = document.querySelector('[data-act="art-ed-save"]'); if (btn) { btn.disabled = true; btn.textContent = 'Saving…'; }
+    try {
+      const doc = await artSave(ed.cur, { kid: ed.kid, title: ed.title, date: ed.date });
+      ui.artKid = ed.kid; saveUi();
+      artEd = null; artView(doc.id, true);
+    } catch (e) {
+      ed.busy = false; if (btn) { btn.disabled = false; btn.textContent = 'Save'; }
+      toast(e && e.message ? e.message : 'Couldn’t save the photo');
+    }
+  }
+  function artView(id, justSaved) {
+    const a = artFind(id); if (!a) return artClose();
+    artViewId = id; artConfirm = false;
+    const list = artOf(a.kid), i = list.findIndex(x => x.id === id);
+    const prevId = i > 0 ? list[i - 1].id : '', nextId = i < list.length - 1 ? list[i + 1].id : '';
+    const sample = a.id.startsWith('a-sample');
+    const kids = ART_KIDS.map(([k, n]) => `<button class="seg-btn" data-act="art-v-kid" data-k="${k}" aria-pressed="${k === a.kid}" ${sample ? 'disabled' : ''}>${n}</button>`).join('');
+    const paper = a.paper === 'kept'
+      ? `<button class="btn-add art-letgo" data-act="art-letgo" data-id="${esc(a.id)}" ${sample ? 'disabled' : ''}>Let go of the paper</button>`
+      : a.paper === 'letgo' ? `<span class="art-gone">Paper let go</span>` : '';
+    artOpenSheet(`<div class="art-ed art-viewer">
+      <div class="art-ed-top"><button class="mini ghost" data-act="art-close">Done</button>
+        <span class="art-nav"><button class="mini ghost" data-act="art-v-go" data-id="${esc(prevId)}" ${prevId ? '' : 'disabled'} aria-label="Newer piece">‹</button><button class="mini ghost" data-act="art-v-go" data-id="${esc(nextId)}" ${nextId ? '' : 'disabled'} aria-label="Older piece">›</button></span></div>
+      ${justSaved ? `<div class="art-saved">Saved to ${esc(ART_NAME[a.kid])}'s art. Is the paper ready to go?</div>` : ''}
+      <div class="art-stage"><img class="art-big" src="${esc(artSrc(a, 'f'))}" alt="${esc(artTitle(a))}"></div>
+      <div class="art-ed-form">
+        <input type="text" id="artVTitle" data-id="${esc(a.id)}" value="${esc(a.title || '')}" placeholder="${esc(artTitle(a))}" aria-label="Title" maxlength="80" ${sample ? 'disabled' : ''}>
+        <div class="art-ed-row"><div class="seg" role="group" aria-label="Whose art">${kids}</div><input type="date" id="artVDate" data-id="${esc(a.id)}" value="${esc(a.date || '')}" max="${today()}" aria-label="Date" ${sample ? 'disabled' : ''}></div>
+        <div class="art-ed-row">
+          ${paper}
+          <button class="mini ghost" data-act="art-fav" data-id="${esc(a.id)}" aria-pressed="${!!a.fav}" ${sample ? 'disabled' : ''}>${a.fav ? '★ Book pick' : '☆ Book pick'}</button>
+          <button class="mini ghost art-del" data-act="art-del" data-id="${esc(a.id)}" ${sample ? 'disabled' : ''}>Remove photo</button>
+        </div>
+        <div class="sp-sum">${esc(artYear(a.date))} school year${a.paper === 'letgo' && a.letGoAt ? ` · paper let go ${esc(spMD(ymd(new Date(a.letGoAt))))}` : ''}</div>
+      </div></div>`);
+  }
+  function artViewRefresh() { if (artViewId) artView(artViewId); }
+
+  function wireArt() {
+    document.addEventListener('change', e => {
+      const t = e.target;
+      if (t.classList && t.classList.contains('art-file')) { const files = t.files; const kid = t.dataset.kid || artKid(); artStart(files, kid); t.value = ''; return; }
+      if (t.id === 'artVTitle') { artPatch(t.dataset.id, { title: t.value.trim() }); return; }
+      if (t.id === 'artVDate' && t.value) { artPatch(t.dataset.id, { date: t.value }); artViewRefresh(); return; }
+    });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && !($('artSheet') || {}).hidden && $('artSheet')) artClose();
+      if (e.key === 'Enter' && e.target.id === 'artVTitle') { e.preventDefault(); e.target.blur(); }
+      if (e.key === 'Enter' && e.target.id === 'artTitle') { e.preventDefault(); artEdSave(); }
+    });
+    document.addEventListener('click', e => {
+      const el = e.target.closest('[data-act]'); if (!el || el.dataset.act.slice(0, 4) !== 'art-' || el.disabled) return;
+      const id = el.dataset.id;
+      switch (el.dataset.act) {
+        case 'art-kid': ui.artKid = el.dataset.k; saveUi(); render(); break;
+        case 'art-picks': ui.artPicks = !ui.artPicks; saveUi(); render(); break;
+        case 'art-letgo-all': artLetGo(artOf(artKid()).filter(a => a.paper === 'kept').map(a => a.id)); break;
+        case 'art-view': artView(id); break;
+        case 'art-close': artClose(); break;
+        case 'art-ed-save': artEdSave(); break;
+        case 'art-ed-kid': if (artEd) { artEd.kid = el.dataset.k; document.querySelectorAll('[data-act="art-ed-kid"]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.k === artEd.kid))); } break;
+        case 'art-ed-enh': if (artEd && artEd.cur) { artEd.title = ($('artTitle') || {}).value || ''; artEd.date = ($('artDate') || {}).value || artEd.date; artEd.cur.enhance = !artEd.cur.enhance; artEdRender(); } break;
+        case 'art-ed-full': if (artEd && artEd.cur) { artEd.cur.crop = { x: 0, y: 0, w: 1, h: 1 }; artEdRender(); } break;
+        case 'art-ed-rot': if (artEd && artEd.cur) {
+          const c = artEd.cur; artEd.title = ($('artTitle') || {}).value || ''; artEd.date = ($('artDate') || {}).value || artEd.date;
+          c.turns = (c.turns + 1) % 4; c.work = artCanvas(c.src, 2000, c.turns);
+          const k = c.crop; c.crop = { x: 1 - k.y - k.h, y: k.x, w: k.h, h: k.w };   // the crop box turns with the photo
+          artEdRender();
+        } break;
+        case 'art-v-go': if (id) artView(id); break;
+        case 'art-v-kid': artPatch(artViewId, { kid: el.dataset.k }); artViewRefresh(); break;
+        case 'art-fav': { const a = S.art && S.art[id]; if (!a) break; artPatch(id, { fav: !a.fav }); artViewRefresh(); if (!a.fav) toast('Added to book picks'); break; }
+        case 'art-letgo': artLetGo([id]); break;
+        case 'art-del': if (!artConfirm) { artConfirm = true; el.textContent = 'Sure? Remove'; setTimeout(() => { artConfirm = false; if (el.isConnected) el.textContent = 'Remove photo'; }, 3000); } else artRemove(id); break;
+      }
+    });
+    // Tapping the dark area around the sheet closes it.
+    document.addEventListener('click', e => { if (e.target && e.target.id === 'artSheet') artClose(); });
+  }
+
   // Yousef's first-birthday ideas Farah listed on Nov 26, 2026, added once so the list doesn't start empty.
   function seedGiftsOnce() {
     if (meta().giftsSeed) return;
@@ -4617,6 +5108,7 @@ Rules:
     wireProjectsDone();
     wireSpaces();
     wireGifts();
+    wireArt();
     wireFeatures();
     wireAssist();
     wireHousehold();

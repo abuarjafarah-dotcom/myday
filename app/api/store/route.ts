@@ -5,7 +5,7 @@ import { viewFor } from "@/lib/users";
 
 export const dynamic = "force-dynamic";
 
-const KINDS = new Set(["tasks", "projects", "grocery", "notes", "dumps", "meta", "trips", "rewards", "road", "overnight", "meals", "giftprices"]);
+const KINDS = new Set(["tasks", "projects", "grocery", "notes", "dumps", "meta", "trips", "rewards", "road", "overnight", "meals", "giftprices", "art"]);
 // Written only by the server (the gift price check); the page can read them but not change them.
 const READ_ONLY = new Set(["giftprices"]);
 const TABLE = "dashboard_docs";
