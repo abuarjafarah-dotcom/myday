@@ -1159,6 +1159,11 @@ input, select, textarea { font-size: max(16px, 1rem); }
 .rw-app .top .who h1{font-size:26px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .rw-app .top .pill{flex:none}
 .rw-app .rw-row{display:flex;align-items:center;gap:10px}
+.rw-app .rw-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;background:#FFFFFF;box-shadow:0 3px 0 #EFE6CC;padding:6px;border-radius:24px;margin-bottom:16px}
+.rw-app .rw-tabs button{display:grid;justify-items:center;gap:2px;min-height:64px;border:0;border-radius:18px;background:transparent;font-weight:800;font-size:15px;color:var(--ink);cursor:pointer;padding:6px 4px}
+.rw-app .rw-tabs .ic{font-size:24px;line-height:1}
+.rw-app .rw-tabs button.on{background:#7CC8F5;color:#fff;box-shadow:0 3px 0 #4FA6DA}
+.rw-app .top .rw-earn{flex:none;padding:6px 12px;font-size:15px}
 .rw-app .rw-earn{background:#FFE58A;border-radius:999px;padding:8px 14px;font-weight:900;font-size:16px;color:#1D1247;box-shadow:0 3px 0 #E9C64E;white-space:nowrap}
 .rw-app .switch{border-radius:999px;border:0;background:#FFFFFF;box-shadow:0 3px 0 #EFE6CC}
 .rw-app .switch button.on{background:#FF8A65;box-shadow:0 3px 0 #D9643F}
@@ -1345,7 +1350,10 @@ input, select, textarea { font-size: max(16px, 1rem); }
 /* ---- Outings: the boys pick where to go ---- */
 .out-head { display: grid; gap: 10px; padding: 4px 0 14px; }
 .out-head h2 { font-family: var(--serif); font-size: 1.75rem; line-height: 1.1; color: var(--text); }
-.out-tabs { justify-self: start; }
+.out-tabs { justify-self: stretch; width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 5px; }
+.out-tabs .seg-btn { min-height: 52px; font-size: 1.0625rem; font-weight: 700; }
+.out-tabs .seg-btn[aria-pressed="true"] { background: var(--kc, var(--accent)); color: #fff; box-shadow: 0 3px 0 rgba(0,0,0,.12); }
+.out-art svg { overflow: visible; }
 .out-turn { font-size: 0.9375rem; color: var(--muted); }
 .out-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 @media (min-width: 640px) { .out-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
@@ -1429,22 +1437,23 @@ body.art-lock { overflow: hidden; }
 .art-del { margin-left: auto; }
 
 /* ---- Rewards: watercolor sticker page (preview) ---- */
-.rw-app .stk-page { background: #F7EBD3; border-radius: 26px; padding: 14px 14px 18px; box-shadow: inset 0 0 0 2px #EADBBC; background-image: radial-gradient(circle at 20% 10%, rgba(242,193,78,.08), transparent 40%), radial-gradient(circle at 90% 80%, rgba(94,150,144,.08), transparent 45%); }
+.rw-app .stk-page { background: #FFF8EA; border-radius: 26px; padding: 14px 14px 18px; box-shadow: inset 0 0 0 2px #F1E4C8; background-image: radial-gradient(circle, rgba(226,206,168,.35) 1.2px, transparent 1.5px); background-size: 22px 22px; }
 .rw-app .stk-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
 .rw-app .stk-head .sec { margin: 0; }
-.rw-app .stk-count { font-weight: 900; color: var(--muted); font-variant-numeric: tabular-nums; }
-.rw-app .stk-sub { margin: 4px 0 12px; color: var(--muted); font-weight: 700; font-size: 14px; }
-.rw-app .stk-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px 8px; }
+.rw-app .stk-count { font-weight: 900; color: var(--ink); font-variant-numeric: tabular-nums; background: #FFE58A; border-radius: 999px; padding: 2px 10px; }
+.rw-app .stk-sub { margin: 4px 0 12px; color: var(--ink); opacity: .75; font-weight: 700; font-size: 14px; }
+.rw-app .stk-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px 8px; }
 .rw-app .stk-grid.small { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 2px; }
 .rw-app .stk-grid.small figcaption { display: none; }
-.rw-app .stk { margin: 0; display: grid; justify-items: center; gap: 2px; }
-.rw-app .stk svg { width: 100%; max-width: 120px; aspect-ratio: 1; overflow: visible; }
-.rw-app .stk:not(.on) svg { filter: grayscale(1); opacity: .28; }
+.rw-app .stk { position: relative; margin: 0; display: grid; justify-items: center; gap: 2px; }
+.rw-app .stk svg { position: relative; width: 100%; max-width: 120px; aspect-ratio: 1; overflow: visible; }
+.rw-app .stk:not(.on)::before { content: ""; position: absolute; top: 8%; left: 50%; transform: translateX(-50%); width: min(78%, 94px); aspect-ratio: 1; border-radius: 50%; border: 2.5px dashed #E0CDA8; background: rgba(255,255,255,.55); }
+.rw-app .stk:not(.on) svg { filter: grayscale(1) brightness(1.25); opacity: .35; transform: scale(.8); }
 .rw-app .stk.on svg { transform: rotate(var(--tilt, -3deg)); }
 .rw-app .stk:nth-child(2n).on svg { --tilt: 4deg; }
 .rw-app .stk:nth-child(3n).on svg { --tilt: -1deg; }
-.rw-app .stk figcaption { font-size: 13px; font-weight: 800; color: var(--muted); }
-.rw-app .stk:not(.on) figcaption { opacity: .55; }
+.rw-app .stk figcaption { font-size: 14px; font-weight: 800; color: var(--ink); }
+.rw-app .stk:not(.on) figcaption { color: var(--muted); font-weight: 700; }
 </style>
 </head>
 <body>
@@ -2261,7 +2270,7 @@ body.art-lock { overflow: hidden; }
       return `<header class="top"><div class="who"><div class="av par">P</div><div><small>Parent view</small><h1>Hamad &amp; Talal</h1></div></div><button class="pill" data-rw="parent">Kids' view</button></header>`;
     }
     const kid = d.kids[ui.rwKid];
-    return `<header class="top"><div class="who"><div class="av" style="background:${RW_COLOR[ui.rwKid] || '#6B63FF'}">${esc(kid.name[0])}</div><h1>${esc(kid.name)}</h1></div><button class="pill" data-rw="parent">Parent</button></header>
+    return `<header class="top"><div class="who"><div class="av" style="background:${RW_COLOR[ui.rwKid] || '#6B63FF'}">${esc(kid.name[0])}</div><h1>${esc(kid.name)}</h1></div><span class="rw-earn" aria-label="${kid.points} stars">⭐ ${kid.points}</span><button class="pill" data-rw="parent">Parent</button></header>
       <div class="switch" role="tablist" aria-label="Choose child">${Object.keys(d.kids).map(k => `<button role="tab" aria-selected="${k === ui.rwKid}" class="${k === ui.rwKid ? 'on' : ''}" style="--c:${RW_COLOR[k]}" data-rw="kid" data-v="${k}">${esc(d.kids[k].name)}</button>`).join('')}</div>`;
   }
 
@@ -2270,24 +2279,24 @@ body.art-lock { overflow: hidden; }
   // watercolor filter (soft wobbly edges, paper grain, darker pooled rims) and a white die-cut border.
   // Preview rule: one sticker for every 20 stars the child has now.
   const RW_STK_EVERY = 20;
-  const wcBlob = (d, c, sw = 2.2, line) => `<path d="${d}" fill="${line ? 'none' : c}" fill-opacity=".82" stroke="${c}" stroke-opacity="${line ? '.8' : '.55'}" stroke-width="${sw}" stroke-linecap="round"/>`;
-  const wcLite = d => `<path d="${d}" fill="#fff" fill-opacity=".28"/>`;
+  const wcBlob = (d, c, sw = 2.2, line) => `<path d="${d}" fill="${line ? 'none' : c}" fill-opacity="1" stroke="${c}" stroke-opacity="${line ? '.95' : '.7'}" stroke-width="${sw}" stroke-linecap="round"/>`;
+  const wcLite = d => `<path d="${d}" fill="#fff" fill-opacity=".45"/>`;
   const RW_STICKERS = {
     winter: { name: 'Winter', items: [
-      ['Mitten', wcBlob('M34 30q0-14 16-14t16 14v30q8-6 13 0t-8 16l-10 8H34z', '#C9554A') + wcLite('M40 28q2-8 10-8t9 6q-9-2-19 2z') + wcBlob('M30 76h40v12H30z', '#EEDFC8')],
-      ['Cocoa', wcBlob('M26 42h44v26q0 18-22 18T26 68z', '#7FA6C9') + wcBlob('M70 50q14 0 12 12t-14 8', '#7FA6C9', 6, true) + wcBlob('M30 44q18 6 36 0', '#8A5A3B') + wcBlob('M40 30q-4-8 2-14M52 32q-4-8 2-14', '#B7A79A', 3, true)],
-      ['Snowman', wcBlob('M50 92a22 20 0 1 1 0-40 22 20 0 1 1 0 40z', '#E6EEF5') + wcBlob('M50 54a15 15 0 1 1 0-30 15 15 0 1 1 0 30z', '#E6EEF5') + wcBlob('M36 50h28v7H36z', '#C9554A') + wcBlob('M50 39l12 3-12 2z', '#E59A3C') + '<circle cx="45" cy="34" r="2" fill="#3a2f2a"/><circle cx="55" cy="34" r="2" fill="#3a2f2a"/>'],
-      ['Pine', wcBlob('M50 10 74 46H62l16 24H22l16-24H26z', '#4F8A5B') + wcLite('M50 18 62 40H52z') + wcBlob('M45 70h10v16H45z', '#8A5A3B')],
-      ['Star', wcBlob('M50 12l10 24 26 2-20 17 7 25-23-14-23 14 7-25-20-17 26-2z', '#E8B84A') + wcLite('M50 22l6 16-12 2z')],
-      ['Lantern', wcBlob('M38 30h24l6 10v34l-6 10H38l-6-10V40z', '#5E9690') + wcBlob('M40 44h20v26H40z', '#F2C14E') + wcBlob('M44 22h12l4 8H40z', '#B8893A') + wcBlob('M50 12v10', '#8A5A3B', 3, true)],
+      ['Mitten', wcBlob('M34 30q0-14 16-14t16 14v30q8-6 13 0t-8 16l-10 8H34z', '#F2584A') + wcLite('M40 28q2-8 10-8t9 6q-9-2-19 2z') + wcBlob('M30 76h40v12H30z', '#FFF0D8')],
+      ['Cocoa', wcBlob('M26 42h44v26q0 18-22 18T26 68z', '#4DA8F0') + wcBlob('M70 50q14 0 12 12t-14 8', '#4DA8F0', 6, true) + wcBlob('M30 44q18 6 36 0', '#A8653A') + wcBlob('M40 30q-4-8 2-14M52 32q-4-8 2-14', '#C2AE9E', 3, true)],
+      ['Snowman', wcBlob('M50 92a22 20 0 1 1 0-40 22 20 0 1 1 0 40z', '#F3F8FF') + wcBlob('M50 54a15 15 0 1 1 0-30 15 15 0 1 1 0 30z', '#F3F8FF') + wcBlob('M36 50h28v7H36z', '#F2584A') + wcBlob('M50 39l12 3-12 2z', '#FF972A') + '<circle cx="45" cy="34" r="2" fill="#3a2f2a"/><circle cx="55" cy="34" r="2" fill="#3a2f2a"/>'],
+      ['Pine', wcBlob('M50 10 74 46H62l16 24H22l16-24H26z', '#34B05A') + wcLite('M50 18 62 40H52z') + wcBlob('M45 70h10v16H45z', '#A8653A')],
+      ['Star', wcBlob('M50 12l10 24 26 2-20 17 7 25-23-14-23 14 7-25-20-17 26-2z', '#FFC531') + wcLite('M50 22l6 16-12 2z')],
+      ['Lantern', wcBlob('M38 30h24l6 10v34l-6 10H38l-6-10V40z', '#22B3A4') + wcBlob('M40 44h20v26H40z', '#FFD94A') + wcBlob('M44 22h12l4 8H40z', '#E9A63A') + wcBlob('M50 12v10', '#A8653A', 3, true)],
     ] },
     fall: { name: 'Fall', items: [
-      ['Leaf', wcBlob('M50 10l8 18 16-6-4 18 16 4-14 12 6 14-18-4-6 16-6-16-18 4 6-14-14-12 16-4-4-18 16 6z', '#D46A3A') + wcBlob('M50 36v54', '#9E4A26', 3, true)],
-      ['Acorn', wcBlob('M30 46h40q0 36-20 42-20-6-20-42z', '#B8853F') + wcBlob('M26 46q2-18 24-18t24 18z', '#7A5230') + wcBlob('M50 28v-10', '#7A5230', 4, true)],
-      ['Pumpkin', wcBlob('M50 34q-34-6-34 24t34 30q34 0 34-30t-34-24z', '#E58A3A') + wcBlob('M50 36q-12 22 0 50', '#B8622A', 2, true) + wcBlob('M48 34q0-14 8-18', '#5E7A3A', 4, true)],
-      ['Mushroom', wcBlob('M16 54q4-34 34-34t34 34z', '#C9554A') + wcBlob('M40 54h20v28q0 6-10 6t-10-6z', '#EEDFC8') + '<circle cx="36" cy="40" r="5" fill="#fff" fill-opacity=".8"/><circle cx="60" cy="34" r="4" fill="#fff" fill-opacity=".8"/>'],
-      ['Apple', wcBlob('M50 30q-32-10-32 22 0 30 22 34 6 2 10 0 4 2 10 0 22-4 22-34 0-32-32-22z', '#C9473F') + wcLite('M30 48q2-12 12-12-8 4-12 12z') + wcBlob('M50 30q4-12 14-14-2 10-14 14z', '#5E8A3A')],
-      ['Pear', wcBlob('M50 26q-10 0-10 16 0 8-10 18-8 10-2 20t22 8 22-8-2-20q-10-10-10-18 0-16-10-16z', '#B9BF72') + wcLite('M44 44q-2 10-8 16 6-2 8-16z') + wcBlob('M50 26q0-8 4-12', '#7A5230', 3, true) + wcBlob('M54 20q8-6 14-2-6 6-14 2z', '#5E8A3A')],
+      ['Leaf', wcBlob('M50 10l8 18 16-6-4 18 16 4-14 12 6 14-18-4-6 16-6-16-18 4 6-14-14-12 16-4-4-18 16 6z', '#FF7433') + wcBlob('M50 36v54', '#CC5420', 3, true)],
+      ['Acorn', wcBlob('M30 46h40q0 36-20 42-20-6-20-42z', '#E7A23E') + wcBlob('M26 46q2-18 24-18t24 18z', '#9E6433') + wcBlob('M50 28v-10', '#9E6433', 4, true)],
+      ['Pumpkin', wcBlob('M50 34q-34-6-34 24t34 30q34 0 34-30t-34-24z', '#FF8F2E') + wcBlob('M50 36q-12 22 0 50', '#E06A1C', 2, true) + wcBlob('M48 34q0-14 8-18', '#4C9E36', 4, true)],
+      ['Mushroom', wcBlob('M16 54q4-34 34-34t34 34z', '#F2584A') + wcBlob('M40 54h20v28q0 6-10 6t-10-6z', '#FFF0D8') + '<circle cx="36" cy="40" r="5" fill="#fff" fill-opacity=".8"/><circle cx="60" cy="34" r="4" fill="#fff" fill-opacity=".8"/>'],
+      ['Apple', wcBlob('M50 30q-32-10-32 22 0 30 22 34 6 2 10 0 4 2 10 0 22-4 22-34 0-32-32-22z', '#EE4A3E') + wcLite('M30 48q2-12 12-12-8 4-12 12z') + wcBlob('M50 30q4-12 14-14-2 10-14 14z', '#46B03A')],
+      ['Pear', wcBlob('M50 26q-10 0-10 16 0 8-10 18-8 10-2 20t22 8 22-8-2-20q-10-10-10-18 0-16-10-16z', '#BFD64A') + wcLite('M44 44q-2 10-8 16 6-2 8-16z') + wcBlob('M50 26q0-8 4-12', '#9E6433', 3, true) + wcBlob('M54 20q8-6 14-2-6 6-14 2z', '#46B03A')],
     ] },
   };
   const RW_WC_DEFS = `<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
@@ -2295,17 +2304,20 @@ body.art-lock { overflow: hidden; }
       <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="3" seed="4" result="wob"/>
       <feDisplacementMap in="SourceGraphic" in2="wob" scale="4" xChannelSelector="R" yChannelSelector="G" result="edge"/>
       <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="9" result="grain"/>
-      <feColorMatrix in="grain" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -.55 1.2" result="grainA"/>
+      <feColorMatrix in="grain" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -.22 1.12" result="grainA"/>
       <feComposite in="edge" in2="grainA" operator="in" result="tex"/>
-      <feGaussianBlur in="tex" stdDeviation=".45"/>
+      <feGaussianBlur in="tex" stdDeviation=".3"/>
     </filter>
     <filter id="rwSticker" x="-25%" y="-25%" width="150%" height="150%">
-      <feMorphology in="SourceAlpha" operator="dilate" radius="5" result="fat"/>
-      <feGaussianBlur in="fat" stdDeviation="1" result="fatS"/>
-      <feFlood flood-color="#fffdf8"/><feComposite in2="fatS" operator="in" result="rim"/>
-      <feGaussianBlur in="fat" stdDeviation="2.5" result="blur"/><feOffset in="blur" dy="2.5" result="off"/>
-      <feFlood flood-color="#5a3f2c" flood-opacity=".22"/><feComposite in2="off" operator="in" result="shadow"/>
-      <feMerge><feMergeNode in="shadow"/><feMergeNode in="rim"/><feMergeNode in="SourceGraphic"/></feMerge>
+      <feMorphology in="SourceAlpha" operator="dilate" radius="6" result="fat"/>
+      <feGaussianBlur in="fat" stdDeviation=".8" result="fatS"/>
+      <feMorphology in="SourceAlpha" operator="dilate" radius="7" result="edgeA"/>
+      <feGaussianBlur in="edgeA" stdDeviation=".6" result="edgeS"/>
+      <feFlood flood-color="#E2D3BA"/><feComposite in2="edgeS" operator="in" result="edge"/>
+      <feFlood flood-color="#ffffff"/><feComposite in2="fatS" operator="in" result="rim"/>
+      <feGaussianBlur in="edgeA" stdDeviation="3" result="blur"/><feOffset in="blur" dy="4" result="off"/>
+      <feFlood flood-color="#5a3f2c" flood-opacity=".32"/><feComposite in2="off" operator="in" result="shadow"/>
+      <feMerge><feMergeNode in="shadow"/><feMergeNode in="edge"/><feMergeNode in="rim"/><feMergeNode in="SourceGraphic"/></feMerge>
     </filter></defs></svg>`;
   const rwSeason = () => { const m = new Date().getMonth(); return m >= 8 && m <= 10 ? 'fall' : 'winter'; };
   const rwStk = (art, label, on) => `<figure class="stk ${on ? 'on' : ''}"><svg viewBox="-8 -8 116 116" role="img" aria-label="${esc(label)}${on ? '' : ', not earned yet'}"><g filter="url(#rwSticker)"><g filter="url(#rwWater)">${art}</g></g></svg><figcaption>${esc(label)}</figcaption></figure>`;
@@ -2327,7 +2339,7 @@ body.art-lock { overflow: hidden; }
   function rwKidView(d) {
     const k = ui.rwKid, kid = d.kids[k], tab = ui.rwTab || 'today';
     const waiting = d.approvals.filter(a => a.kid === k).length;
-    const seg = `<div class="rw-row" style="margin-bottom:16px"><div class="seg" style="flex:1"><button class="chipb ${tab === 'today' ? 'on' : ''}" data-rw="tab" data-v="today">Today</button><button class="chipb ${tab === 'rewards' ? 'on' : ''}" data-rw="tab" data-v="rewards">Rewards</button><button class="chipb ${tab === 'stickers' ? 'on' : ''}" data-rw="tab" data-v="stickers">Stickers</button></div><span class="rw-earn" aria-label="Points">⭐ ${kid.points}</span></div>`;
+    const seg = `<div class="rw-tabs" role="tablist" aria-label="Pages">${[['today', '☀️', 'Today'], ['rewards', '🎁', 'Rewards'], ['stickers', '✨', 'Stickers']].map(([v, ic, n]) => `<button role="tab" aria-selected="${tab === v}" class="${tab === v ? 'on' : ''}" data-rw="tab" data-v="${v}"><span class="ic" aria-hidden="true">${ic}</span>${n}</button>`).join('')}</div>`;
     let body;
     if (tab === 'stickers') body = rwStickersView(kid);
     else if (tab === 'rewards') {
@@ -4267,18 +4279,18 @@ Rules:
   SP_DOODLES.outing = '<path d="M32 54s-15-15.5-15-27a15 15 0 0 1 30 0c0 11.5-15 27-15 27z"/><circle cx="32" cy="27" r="5.5"/><path d="M12 56h40" stroke-dasharray="1 4.5"/>';
   // Watercolor art for each kind of place, drawn the same way as the Rewards stickers (100 x 100 box).
   const OUT_ART = {
-    park: wcBlob('M10 84q40-12 80 0v8H10z', '#8DB866') + wcBlob('M45 86V56h9v30z', '#8A5A3B') + wcBlob('M50 62a24 21 0 1 1 0-42 24 21 0 1 1 0 42z', '#4F8A5B') + wcLite('M36 34q6-10 16-10-10 4-16 10z') + wcBlob('M80 22a8 8 0 1 1 0-.1z', '#E8B84A'),
-    library: wcBlob('M18 84h64v6H18z', '#B8893A') + wcBlob('M22 40h12v44H22z', '#C9554A') + wcBlob('M36 32h12v52H36z', '#5E9690') + wcBlob('M50 44h11v40H50z', '#E8B84A') + wcBlob('M64 46l10-3 9 39-10 3z', '#7FA6C9') + wcLite('M24 46h8v4h-8zM38 38h8v4h-8z'),
-    boundless: wcBlob('M50 18c22 0 36 14 36 30 0 12-10 14-16 12s-10 2-8 8-4 14-16 14c-20 0-34-14-34-32s16-32 38-32z', '#EEDFC8') + '<circle cx="32" cy="42" r="6" fill="#C9554A" fill-opacity=".85"/><circle cx="46" cy="30" r="6" fill="#E8B84A" fill-opacity=".85"/><circle cx="64" cy="32" r="6" fill="#5E9690" fill-opacity=".85"/><circle cx="34" cy="62" r="6" fill="#7FA6C9" fill-opacity=".85"/>' + wcBlob('M66 88l18-30', '#8A5A3B', 5, true) + wcBlob('M84 58l4-8 2 10z', '#4F8A5B'),
-    spark: wcBlob('M50 12l8 26 26 8-26 8-8 26-8-26-26-8 26-8z', '#E8B84A') + wcLite('M50 24l4 16-8 2z') + wcBlob('M80 16l3 8 8 3-8 3-3 8-3-8-8-3 8-3z', '#C9554A') + wcBlob('M22 70l2 6 6 2-6 2-2 6-2-6-6-2 6-2z', '#7FA6C9'),
-    play: wcBlob('M16 86V50l10-10 10 10 14-14 14 14 10-10 10 10v36z', '#C9554A') + wcBlob('M24 86V60h52v26z', '#E8B84A') + wcBlob('M42 86V70a8 8 0 0 1 16 0v16z', '#7FA6C9') + wcLite('M26 52l6-6 4 4z'),
-    swim: wcBlob('M50 58a20 20 0 1 1 0-40 20 20 0 1 1 0 40zm0-11a9 9 0 1 0 0-18 9 9 0 1 0 0 18z', '#C9554A') + wcBlob('M34 26l8 6M58 50l8 6M66 26l-8 6M42 50l-8 6', '#fff', 4, true) + wcBlob('M8 72q10-8 21 0t21 0 21 0 21 0v18H8z', '#7FA6C9') + wcLite('M14 76q8-4 14 0'),
-    sled: wcBlob('M8 90q30-44 84-40v40H8z', '#FFFFFF') + wcBlob('M74 18 88 42h-7l10 14H57l10-14h-7z', '#4F8A5B') + wcBlob('M30 64l36-10', '#C9554A', 7, true) + wcBlob('M28 72l40-11q6-2 8 3', '#8A5A3B', 3, true) + wcBlob('M22 26l3 6 6 3-6 3-3 6-3-6-6-3 6-3z', '#7FA6C9') + wcBlob('M50 14l2 5 5 2-5 2-2 5-2-5-5-2 5-2z', '#7FA6C9'),
-    treat: wcBlob('M36 50h28L50 92z', '#D8A35A') + wcBlob('M50 52a16 16 0 1 1 0-32 16 16 0 1 1 0 32z', '#F0A3B5') + wcBlob('M38 46a12 12 0 1 1 24 0z', '#F6E7C8') + wcLite('M42 28q4-6 10-5-6 2-10 5z') + '<circle cx="50" cy="16" r="4" fill="#C9473F" fill-opacity=".9"/>',
-    ball: wcBlob('M50 82a30 30 0 1 1 0-60 30 30 0 1 1 0 60z', '#F3EEE4') + wcBlob('M50 40l11 8-4 13H43l-4-13z', '#3a2f2a') + wcBlob('M50 22v18M61 48l17-6M57 61l10 14M43 61l-10 14M39 48l-17-6', '#3a2f2a', 2.5, true),
-    pin: wcBlob('M50 90S24 62 24 42a26 26 0 0 1 52 0c0 20-26 48-26 48z', '#5E9690') + wcBlob('M50 52a10 10 0 1 1 0-20 10 10 0 1 1 0 20z', '#F6E7C8'),
+    park: wcBlob('M10 84q40-12 80 0v8H10z', '#7CCB4E') + wcBlob('M45 86V56h9v30z', '#A8653A') + wcBlob('M50 62a24 21 0 1 1 0-42 24 21 0 1 1 0 42z', '#34B05A') + wcLite('M36 34q6-10 16-10-10 4-16 10z') + wcBlob('M80 22a8 8 0 1 1 0-.1z', '#FFC531'),
+    library: wcBlob('M18 84h64v6H18z', '#E9A63A') + wcBlob('M22 40h12v44H22z', '#F2584A') + wcBlob('M36 32h12v52H36z', '#22B3A4') + wcBlob('M50 44h11v40H50z', '#FFC531') + wcBlob('M64 46l10-3 9 39-10 3z', '#4DA8F0') + wcLite('M24 46h8v4h-8zM38 38h8v4h-8z'),
+    boundless: wcBlob('M50 18c22 0 36 14 36 30 0 12-10 14-16 12s-10 2-8 8-4 14-16 14c-20 0-34-14-34-32s16-32 38-32z', '#FFF0D8') + '<circle cx="32" cy="42" r="6" fill="#F2584A" fill-opacity="1"/><circle cx="46" cy="30" r="6" fill="#FFC531" fill-opacity="1"/><circle cx="64" cy="32" r="6" fill="#22B3A4" fill-opacity="1"/><circle cx="34" cy="62" r="6" fill="#4DA8F0" fill-opacity="1"/>' + wcBlob('M66 88l18-30', '#A8653A', 5, true) + wcBlob('M84 58l4-8 2 10z', '#34B05A'),
+    spark: wcBlob('M50 12l8 26 26 8-26 8-8 26-8-26-26-8 26-8z', '#FFC531') + wcLite('M50 24l4 16-8 2z') + wcBlob('M80 16l3 8 8 3-8 3-3 8-3-8-8-3 8-3z', '#F2584A') + wcBlob('M22 70l2 6 6 2-6 2-2 6-2-6-6-2 6-2z', '#4DA8F0'),
+    play: wcBlob('M16 86V50l10-10 10 10 14-14 14 14 10-10 10 10v36z', '#F2584A') + wcBlob('M24 86V60h52v26z', '#FFC531') + wcBlob('M42 86V70a8 8 0 0 1 16 0v16z', '#4DA8F0') + wcLite('M26 52l6-6 4 4z'),
+    swim: wcBlob('M50 58a20 20 0 1 1 0-40 20 20 0 1 1 0 40zm0-11a9 9 0 1 0 0-18 9 9 0 1 0 0 18z', '#F2584A') + wcBlob('M34 26l8 6M58 50l8 6M66 26l-8 6M42 50l-8 6', '#fff', 4, true) + wcBlob('M8 72q10-8 21 0t21 0 21 0 21 0v18H8z', '#4DA8F0') + wcLite('M14 76q8-4 14 0'),
+    sled: wcBlob('M8 90q30-44 84-40v40H8z', '#FFFFFF') + wcBlob('M74 18 88 42h-7l10 14H57l10-14h-7z', '#34B05A') + wcBlob('M30 64l36-10', '#F2584A', 7, true) + wcBlob('M28 72l40-11q6-2 8 3', '#A8653A', 3, true) + wcBlob('M22 26l3 6 6 3-6 3-3 6-3-6-6-3 6-3z', '#4DA8F0') + wcBlob('M50 14l2 5 5 2-5 2-2 5-2-5-5-2 5-2z', '#4DA8F0'),
+    treat: wcBlob('M36 50h28L50 92z', '#F0AE55') + wcBlob('M50 52a16 16 0 1 1 0-32 16 16 0 1 1 0 32z', '#FF93B0') + wcBlob('M38 46a12 12 0 1 1 24 0z', '#FFF1D6') + wcLite('M42 28q4-6 10-5-6 2-10 5z') + '<circle cx="50" cy="16" r="4" fill="#EE4A3E" fill-opacity="1"/>',
+    ball: wcBlob('M50 82a30 30 0 1 1 0-60 30 30 0 1 1 0 60z', '#FFFFFF') + wcBlob('M50 40l11 8-4 13H43l-4-13z', '#3a2f2a') + wcBlob('M50 22v18M61 48l17-6M57 61l10 14M43 61l-10 14M39 48l-17-6', '#3a2f2a', 2.5, true),
+    pin: wcBlob('M50 90S24 62 24 42a26 26 0 0 1 52 0c0 20-26 48-26 48z', '#22B3A4') + wcBlob('M50 52a10 10 0 1 1 0-20 10 10 0 1 1 0 20z', '#FFF1D6'),
   };
-  const OUT_TINT = { park: '#E6EFDB', library: '#F4E3D6', boundless: '#F6EBD8', spark: '#F7EDCF', play: '#F6DFD8', swim: '#DDEAF2', sled: '#CFDDEA', treat: '#F7E1E6', ball: '#ECE6DA', pin: '#DCEBE8' };
+  const OUT_TINT = { park: '#E3F3D6', library: '#FFE6D6', boundless: '#FFEFD2', spark: '#FFF1C4', play: '#FFE0D9', swim: '#D7ECFB', sled: '#CFE3F6', treat: '#FFE1EA', ball: '#E9F1E3', pin: '#D5F0EC' };
   const OUT_DEFAULTS = [
     { id: 'o-park', name: 'Park', icon: 'park' },
     { id: 'o-library', name: 'Library', icon: 'library' },
@@ -4306,7 +4318,7 @@ Rules:
     const last = outPicks().slice().reverse().find(p => OUT_NAME[p.kid]);
     return last && last.kid === 'hamad' ? 'talal' : 'hamad';
   }
-  const outArt = (icon, size) => `<svg viewBox="-6 -6 112 112" width="${size}" height="${size}" aria-hidden="true" focusable="false"><g filter="url(#rwWater)">${OUT_ART[icon] || OUT_ART.pin}</g></svg>`;
+  const outArt = (icon, size) => `<svg viewBox="-10 -10 120 120" width="${size}" height="${size}" aria-hidden="true" focusable="false"><g filter="url(#rwSticker)"><g filter="url(#rwWater)">${OUT_ART[icon] || OUT_ART.pin}</g></g></svg>`;
   const outAgo = d => { const n = Math.round((new Date(today() + 'T12:00') - new Date(d + 'T12:00')) / 864e5); return n <= 0 ? 'today' : n === 1 ? 'yesterday' : n < 7 ? new Date(d + 'T12:00').toLocaleDateString('en-US', { weekday: 'short' }) : spMD(d); };
 
   function outCardHtml() {
@@ -4323,7 +4335,7 @@ Rules:
     const kid = outTurn(), t = outToday(), chosen = t && outPlace(t.place);
     const places = outPlaces();
     const lastOf = id => outPicks().slice().reverse().find(p => p.place === id && p.d !== today());
-    const tabs = OUT_KIDS.map(([k, n]) => `<button class="seg-btn" data-act="out-kid" data-k="${k}" aria-pressed="${k === kid}">${n}</button>`).join('');
+    const tabs = OUT_KIDS.map(([k, n]) => `<button class="seg-btn" data-act="out-kid" data-k="${k}" aria-pressed="${k === kid}" style="--kc:${RW_COLOR[k] || ''}">${n}</button>`).join('');
     const card = p => {
       const last = lastOf(p.id), on = chosen && chosen.id === p.id;
       return `<button class="out-pick${on ? ' on' : ''}" data-act="out-pick" data-id="${esc(p.id)}" style="--tint:${OUT_TINT[p.icon] || OUT_TINT.pin}" aria-pressed="${!!on}" aria-label="${esc(p.name)}">
