@@ -4273,12 +4273,12 @@ Rules:
     spark: wcBlob('M50 12l8 26 26 8-26 8-8 26-8-26-26-8 26-8z', '#E8B84A') + wcLite('M50 24l4 16-8 2z') + wcBlob('M80 16l3 8 8 3-8 3-3 8-3-8-8-3 8-3z', '#C9554A') + wcBlob('M22 70l2 6 6 2-6 2-2 6-2-6-6-2 6-2z', '#7FA6C9'),
     play: wcBlob('M16 86V50l10-10 10 10 14-14 14 14 10-10 10 10v36z', '#C9554A') + wcBlob('M24 86V60h52v26z', '#E8B84A') + wcBlob('M42 86V70a8 8 0 0 1 16 0v16z', '#7FA6C9') + wcLite('M26 52l6-6 4 4z'),
     swim: wcBlob('M50 58a20 20 0 1 1 0-40 20 20 0 1 1 0 40zm0-11a9 9 0 1 0 0-18 9 9 0 1 0 0 18z', '#C9554A') + wcBlob('M34 26l8 6M58 50l8 6M66 26l-8 6M42 50l-8 6', '#fff', 4, true) + wcBlob('M8 72q10-8 21 0t21 0 21 0 21 0v18H8z', '#7FA6C9') + wcLite('M14 76q8-4 14 0'),
-    sled: wcBlob('M8 88q30-44 84-40v42H8z', '#E6EEF5') + wcBlob('M30 64l36-10', '#C9554A', 7, true) + wcBlob('M28 72l40-11q6-2 8 3', '#8A5A3B', 3, true) + wcBlob('M22 26l3 6 6 3-6 3-3 6-3-6-6-3 6-3z', '#7FA6C9') + wcBlob('M76 18l2 5 5 2-5 2-2 5-2-5-5-2 5-2z', '#7FA6C9'),
+    sled: wcBlob('M8 90q30-44 84-40v40H8z', '#FFFFFF') + wcBlob('M74 18 88 42h-7l10 14H57l10-14h-7z', '#4F8A5B') + wcBlob('M30 64l36-10', '#C9554A', 7, true) + wcBlob('M28 72l40-11q6-2 8 3', '#8A5A3B', 3, true) + wcBlob('M22 26l3 6 6 3-6 3-3 6-3-6-6-3 6-3z', '#7FA6C9') + wcBlob('M50 14l2 5 5 2-5 2-2 5-2-5-5-2 5-2z', '#7FA6C9'),
     treat: wcBlob('M36 50h28L50 92z', '#D8A35A') + wcBlob('M50 52a16 16 0 1 1 0-32 16 16 0 1 1 0 32z', '#F0A3B5') + wcBlob('M38 46a12 12 0 1 1 24 0z', '#F6E7C8') + wcLite('M42 28q4-6 10-5-6 2-10 5z') + '<circle cx="50" cy="16" r="4" fill="#C9473F" fill-opacity=".9"/>',
     ball: wcBlob('M50 82a30 30 0 1 1 0-60 30 30 0 1 1 0 60z', '#F3EEE4') + wcBlob('M50 40l11 8-4 13H43l-4-13z', '#3a2f2a') + wcBlob('M50 22v18M61 48l17-6M57 61l10 14M43 61l-10 14M39 48l-17-6', '#3a2f2a', 2.5, true),
     pin: wcBlob('M50 90S24 62 24 42a26 26 0 0 1 52 0c0 20-26 48-26 48z', '#5E9690') + wcBlob('M50 52a10 10 0 1 1 0-20 10 10 0 1 1 0 20z', '#F6E7C8'),
   };
-  const OUT_TINT = { park: '#E6EFDB', library: '#F4E3D6', boundless: '#F6EBD8', spark: '#F7EDCF', play: '#F6DFD8', swim: '#DDEAF2', sled: '#E3ECF3', treat: '#F7E1E6', ball: '#ECE6DA', pin: '#DCEBE8' };
+  const OUT_TINT = { park: '#E6EFDB', library: '#F4E3D6', boundless: '#F6EBD8', spark: '#F7EDCF', play: '#F6DFD8', swim: '#DDEAF2', sled: '#CFDDEA', treat: '#F7E1E6', ball: '#ECE6DA', pin: '#DCEBE8' };
   const OUT_DEFAULTS = [
     { id: 'o-park', name: 'Park', icon: 'park' },
     { id: 'o-library', name: 'Library', icon: 'library' },
@@ -4329,7 +4329,7 @@ Rules:
       return `<button class="out-pick${on ? ' on' : ''}" data-act="out-pick" data-id="${esc(p.id)}" style="--tint:${OUT_TINT[p.icon] || OUT_TINT.pin}" aria-pressed="${!!on}" aria-label="${esc(p.name)}">
           <span class="out-art">${outArt(p.icon, 96)}</span>
           <span class="out-name">${esc(p.name)}</span>
-          <span class="out-last">${on ? `${esc(OUT_NAME[t.kid] || 'Our')} pick today` : last ? `Last went ${esc(outAgo(last.d))}` : '&nbsp;'}</span>
+          <span class="out-last">${on ? (OUT_NAME[t.kid] ? `${esc(OUT_NAME[t.kid])}'s pick today` : 'Today’s pick') : last ? `Last went ${esc(outAgo(last.d))}` : '&nbsp;'}</span>
         </button>`;
     };
     const banner = chosen ? `<div class="out-today">
