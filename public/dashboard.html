@@ -1342,6 +1342,40 @@ input, select, textarea { font-size: max(16px, 1rem); }
 .fit-upd { font-size: 0.8125rem; color: var(--muted); text-decoration: none; text-transform: none; letter-spacing: 0; }
 .hh-sub { font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin: 4px 0 6px; display: flex; justify-content: space-between; gap: 12px; }
 
+/* ---- Outings: the boys pick where to go ---- */
+.out-head { display: grid; gap: 10px; padding: 4px 0 14px; }
+.out-head h2 { font-family: var(--serif); font-size: 1.75rem; line-height: 1.1; color: var(--text); }
+.out-tabs { justify-self: start; }
+.out-turn { font-size: 0.9375rem; color: var(--muted); }
+.out-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+@media (min-width: 640px) { .out-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.out-pick { position: relative; display: grid; justify-items: center; gap: 2px; padding: 12px 8px 10px; background: var(--card); border: 1.5px solid var(--hair); border-radius: 22px; cursor: pointer; color: var(--text); transition: transform .15s ease, border-color .15s ease, box-shadow .15s ease; }
+.out-pick:active { transform: scale(.97); }
+.out-art { display: grid; place-items: center; width: 100%; aspect-ratio: 1.25; border-radius: 16px; background: var(--tint, var(--soft)); margin-bottom: 6px; }
+.out-art svg { width: 62%; height: auto; }
+.out-name { font-family: var(--serif); font-weight: 700; font-size: 1.0625rem; line-height: 1.2; text-align: center; }
+.out-last { font-size: 0.75rem; color: var(--faint); min-height: 1.2em; text-align: center; }
+.out-pick.on { border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 22%, transparent); }
+.out-pick.on .out-last { color: var(--accent); font-weight: 600; }
+.out-pick.lit { transform: scale(1.04); border-color: var(--accent); box-shadow: 0 6px 18px rgba(42,31,43,.14); }
+.out-today { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 14px; align-items: center; background: var(--card); border: 1px solid var(--hair); border-radius: 22px; padding: 12px; margin-bottom: 14px; }
+.out-today-art { display: grid; place-items: center; width: 84px; height: 84px; border-radius: 18px; background: var(--tint, var(--soft)); grid-row: span 2; }
+.out-today-txt small { display: block; font-size: 0.75rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.out-today-txt b { font-family: var(--serif); font-size: 1.5rem; line-height: 1.15; }
+.out-today-acts { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.out-added { font-size: 0.8125rem; font-weight: 600; color: var(--accent); padding: 0 6px; }
+.out-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 16px 0 6px; }
+.out-recent { font-size: 0.8125rem; color: var(--muted); margin-bottom: 8px; }
+.out-edit { background: var(--card); border: 1px solid var(--hair); border-radius: 18px; padding: 12px; margin-top: 10px; display: grid; gap: 6px; }
+.out-edit h3 { font-size: 0.8125rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.out-row { display: flex; align-items: center; gap: 8px; }
+.out-row.off .out-ico, .out-row.off input { opacity: .45; }
+.out-row input { flex: 1 1 auto; min-width: 0; min-height: 44px; border: 1px solid var(--border); border-radius: 12px; padding: 8px 12px; }
+.out-ico { width: 44px; height: 44px; flex: none; display: grid; place-items: center; border: 0; border-radius: 12px; background: var(--tint, var(--soft)); cursor: pointer; padding: 0; }
+.out-hint { font-size: 0.75rem; color: var(--faint); }
+.sp-grid.duo .sp-card { gap: 10px; }
+@media (prefers-reduced-motion: reduce) { .out-pick { transition: none; } .out-pick.lit { transform: none; } }
+
 /* ---- Kids' art gallery space ---- */
 .art-card { gap: 10px; }
 .art-card-top { display: flex; align-items: center; gap: 12px; }
@@ -3291,6 +3325,10 @@ Rules:
       const home = $('projectsHome'); if (home) home.classList.add('hidden');
       view.innerHTML = artDetailHtml(); spRenderArchived(); return;
     }
+    if (ui.space === OUT_SPACE) {
+      const home = $('projectsHome'); if (home) home.classList.add('hidden');
+      view.innerHTML = outDetailHtml(); spRenderArchived(); return;
+    }
     let p = ui.space && S.projects[ui.space];
     if (ui.space && !p) { ui.space = null; p = null; saveUi(); }
     const home = $('projectsHome'); if (home) home.classList.toggle('hidden', !!p);
@@ -3391,7 +3429,7 @@ Rules:
     }).join('');
     return `<div class="sp-head"><h2>Projects</h2><span class="sp-sum">${projects.length} space${projects.length === 1 ? '' : 's'} · ${openSteps} open step${openSteps === 1 ? '' : 's'}</span></div>
       ${cards ? `<div class="sp-grid pinned">${cards}</div>` : ''}
-      ${artCardHtml()}
+      <div class="sp-grid duo">${artCardHtml()}${outCardHtml()}</div>
       ${rest.length ? `<div class="sp-rows-h"><h3>${pinned.length ? 'More spaces' : 'Spaces'}</h3><span class="sp-sum">Tap the pin to keep one on top</span></div>
       <div class="sp-rows">${rest.map(p => spRowHtml(p, spPinBtn(p, false))).join('')}</div>` : ''}
       <div class="sp-grid"><div class="sp-new"><input type="text" id="spNew" data-enter="sp-new" placeholder="New space, e.g. Eid gifts" aria-label="New space name"><button class="btn-add" data-act="sp-new">Add space</button></div></div>`;
@@ -3901,11 +3939,11 @@ Rules:
     const all = artAll();
     const counts = ART_KIDS.map(([k, n]) => `${n} ${all.filter(a => a.kid === k).length}`).join(' · ');
     const waiting = artWaiting().length;
-    return `<div class="sp-grid"><div class="sp-card art-card">
+    return `<div class="sp-card art-card">
         <button class="sp-open" data-act="sp-open" data-id="${ART_SPACE}" aria-label="Open Kids' art"></button>
         <div class="art-card-top">${spSvg('easel', 44)}<div><div class="sp-name">Kids' art</div><div class="sp-brief">${esc(all.length ? counts : 'Snap a piece and let the paper go')}${waiting ? ` · ${waiting} paper${waiting === 1 ? '' : 's'} to let go` : ''}</div></div></div>
         <label class="sp-pill art-snap-pill"><span class="ring"></span><span>Snap a piece</span><input type="file" accept="image/*" multiple class="art-file" data-kid="" hidden></label>
-      </div></div>`;
+      </div>`;
   }
 
   function artDetailHtml() {
@@ -4217,6 +4255,207 @@ Rules:
     });
     // Tapping the dark area around the sheet closes it.
     document.addEventListener('click', e => { if (e.target && e.target.id === 'artSheet') artClose(); });
+  }
+
+  // ---------- Outings: the boys pick where to go ----------
+  // A built-in space in Projects (like Kids' art). Big watercolor cards in the Moji card-grid style, no photos.
+  // Whose turn it is alternates between Hamad and Talal; a tap picks today's outing, "Surprise us" spins.
+  // Places and picks live on the main meta doc: meta.outings = { places: [...], picks: [{ place, kid, d, at, taskId }] }.
+  const OUT_SPACE = 'outings';
+  const OUT_KIDS = [['hamad', 'Hamad'], ['talal', 'Talal']];
+  const OUT_NAME = Object.fromEntries(OUT_KIDS);
+  SP_DOODLES.outing = '<path d="M32 54s-15-15.5-15-27a15 15 0 0 1 30 0c0 11.5-15 27-15 27z"/><circle cx="32" cy="27" r="5.5"/><path d="M12 56h40" stroke-dasharray="1 4.5"/>';
+  // Watercolor art for each kind of place, drawn the same way as the Rewards stickers (100 x 100 box).
+  const OUT_ART = {
+    park: wcBlob('M10 84q40-12 80 0v8H10z', '#8DB866') + wcBlob('M45 86V56h9v30z', '#8A5A3B') + wcBlob('M50 62a24 21 0 1 1 0-42 24 21 0 1 1 0 42z', '#4F8A5B') + wcLite('M36 34q6-10 16-10-10 4-16 10z') + wcBlob('M80 22a8 8 0 1 1 0-.1z', '#E8B84A'),
+    library: wcBlob('M18 84h64v6H18z', '#B8893A') + wcBlob('M22 40h12v44H22z', '#C9554A') + wcBlob('M36 32h12v52H36z', '#5E9690') + wcBlob('M50 44h11v40H50z', '#E8B84A') + wcBlob('M64 46l10-3 9 39-10 3z', '#7FA6C9') + wcLite('M24 46h8v4h-8zM38 38h8v4h-8z'),
+    boundless: wcBlob('M50 18c22 0 36 14 36 30 0 12-10 14-16 12s-10 2-8 8-4 14-16 14c-20 0-34-14-34-32s16-32 38-32z', '#EEDFC8') + '<circle cx="32" cy="42" r="6" fill="#C9554A" fill-opacity=".85"/><circle cx="46" cy="30" r="6" fill="#E8B84A" fill-opacity=".85"/><circle cx="64" cy="32" r="6" fill="#5E9690" fill-opacity=".85"/><circle cx="34" cy="62" r="6" fill="#7FA6C9" fill-opacity=".85"/>' + wcBlob('M66 88l18-30', '#8A5A3B', 5, true) + wcBlob('M84 58l4-8 2 10z', '#4F8A5B'),
+    spark: wcBlob('M50 12l8 26 26 8-26 8-8 26-8-26-26-8 26-8z', '#E8B84A') + wcLite('M50 24l4 16-8 2z') + wcBlob('M80 16l3 8 8 3-8 3-3 8-3-8-8-3 8-3z', '#C9554A') + wcBlob('M22 70l2 6 6 2-6 2-2 6-2-6-6-2 6-2z', '#7FA6C9'),
+    play: wcBlob('M16 86V50l10-10 10 10 14-14 14 14 10-10 10 10v36z', '#C9554A') + wcBlob('M24 86V60h52v26z', '#E8B84A') + wcBlob('M42 86V70a8 8 0 0 1 16 0v16z', '#7FA6C9') + wcLite('M26 52l6-6 4 4z'),
+    swim: wcBlob('M50 58a20 20 0 1 1 0-40 20 20 0 1 1 0 40zm0-11a9 9 0 1 0 0-18 9 9 0 1 0 0 18z', '#C9554A') + wcBlob('M34 26l8 6M58 50l8 6M66 26l-8 6M42 50l-8 6', '#fff', 4, true) + wcBlob('M8 72q10-8 21 0t21 0 21 0 21 0v18H8z', '#7FA6C9') + wcLite('M14 76q8-4 14 0'),
+    sled: wcBlob('M8 88q30-44 84-40v42H8z', '#E6EEF5') + wcBlob('M30 64l36-10', '#C9554A', 7, true) + wcBlob('M28 72l40-11q6-2 8 3', '#8A5A3B', 3, true) + wcBlob('M22 26l3 6 6 3-6 3-3 6-3-6-6-3 6-3z', '#7FA6C9') + wcBlob('M76 18l2 5 5 2-5 2-2 5-2-5-5-2 5-2z', '#7FA6C9'),
+    treat: wcBlob('M36 50h28L50 92z', '#D8A35A') + wcBlob('M50 52a16 16 0 1 1 0-32 16 16 0 1 1 0 32z', '#F0A3B5') + wcBlob('M38 46a12 12 0 1 1 24 0z', '#F6E7C8') + wcLite('M42 28q4-6 10-5-6 2-10 5z') + '<circle cx="50" cy="16" r="4" fill="#C9473F" fill-opacity=".9"/>',
+    ball: wcBlob('M50 82a30 30 0 1 1 0-60 30 30 0 1 1 0 60z', '#F3EEE4') + wcBlob('M50 40l11 8-4 13H43l-4-13z', '#3a2f2a') + wcBlob('M50 22v18M61 48l17-6M57 61l10 14M43 61l-10 14M39 48l-17-6', '#3a2f2a', 2.5, true),
+    pin: wcBlob('M50 90S24 62 24 42a26 26 0 0 1 52 0c0 20-26 48-26 48z', '#5E9690') + wcBlob('M50 52a10 10 0 1 1 0-20 10 10 0 1 1 0 20z', '#F6E7C8'),
+  };
+  const OUT_TINT = { park: '#E6EFDB', library: '#F4E3D6', boundless: '#F6EBD8', spark: '#F7EDCF', play: '#F6DFD8', swim: '#DDEAF2', sled: '#E3ECF3', treat: '#F7E1E6', ball: '#ECE6DA', pin: '#DCEBE8' };
+  const OUT_DEFAULTS = [
+    { id: 'o-park', name: 'Park', icon: 'park' },
+    { id: 'o-library', name: 'Library', icon: 'library' },
+    { id: 'o-boundless', name: 'Boundless', icon: 'boundless' },
+    { id: 'o-spark', name: 'Spark museum', icon: 'spark' },
+    { id: 'o-play', name: 'Play place', icon: 'play' },
+    { id: 'o-swim', name: 'Swimming', icon: 'swim' },
+    { id: 'o-sled', name: 'Sledding', icon: 'sled' },
+    { id: 'o-treat', name: 'Treat stop', icon: 'treat' },
+  ];
+  const outData = () => meta().outings || {};
+  const outPlacesAll = () => Array.isArray(outData().places) ? outData().places : OUT_DEFAULTS;
+  const outPlaces = () => outPlacesAll().filter(p => !p.off);
+  const outPicks = () => Array.isArray(outData().picks) ? outData().picks : [];
+  const outPlace = id => outPlacesAll().find(p => p.id === id);
+  const outToday = () => { const td = today(); return outPicks().filter(p => p.d === td).slice(-1)[0] || null; };
+  function outSave(patch) {
+    const d = Object.assign({ places: outPlacesAll().map(p => Object.assign({}, p)), picks: outPicks().slice() }, patch);
+    d.picks = d.picks.slice(-40);
+    setMeta({ outings: d });
+  }
+  // Whose turn: the boy who didn't make the last pick. Her tap on a name overrides it for this visit.
+  function outTurn() {
+    if (OUT_NAME[ui.outKid]) return ui.outKid;
+    const last = outPicks().slice().reverse().find(p => OUT_NAME[p.kid]);
+    return last && last.kid === 'hamad' ? 'talal' : 'hamad';
+  }
+  const outArt = (icon, size) => `<svg viewBox="-6 -6 112 112" width="${size}" height="${size}" aria-hidden="true" focusable="false"><g filter="url(#rwWater)">${OUT_ART[icon] || OUT_ART.pin}</g></svg>`;
+  const outAgo = d => { const n = Math.round((new Date(today() + 'T12:00') - new Date(d + 'T12:00')) / 864e5); return n <= 0 ? 'today' : n === 1 ? 'yesterday' : n < 7 ? new Date(d + 'T12:00').toLocaleDateString('en-US', { weekday: 'short' }) : spMD(d); };
+
+  function outCardHtml() {
+    const t = outToday(), pl = t && outPlace(t.place);
+    const brief = pl ? `Today: ${pl.name}${OUT_NAME[t.kid] ? `, ${OUT_NAME[t.kid]}'s pick` : ''}` : `${OUT_NAME[outTurn()]}'s turn to pick`;
+    return `<div class="sp-card out-card">
+        <button class="sp-open" data-act="sp-open" data-id="${OUT_SPACE}" aria-label="Open Outings"></button>
+        <div class="art-card-top">${spSvg('outing', 44)}<div><div class="sp-name">Outings</div><div class="sp-brief">${esc(brief)}</div></div></div>
+        <button class="sp-pill" data-act="sp-open" data-id="${OUT_SPACE}"><span class="ring"></span><span>${pl ? 'See today’s pick' : 'Pick today’s outing'}</span></button>
+      </div>`;
+  }
+
+  function outDetailHtml() {
+    const kid = outTurn(), t = outToday(), chosen = t && outPlace(t.place);
+    const places = outPlaces();
+    const lastOf = id => outPicks().slice().reverse().find(p => p.place === id && p.d !== today());
+    const tabs = OUT_KIDS.map(([k, n]) => `<button class="seg-btn" data-act="out-kid" data-k="${k}" aria-pressed="${k === kid}">${n}</button>`).join('');
+    const card = p => {
+      const last = lastOf(p.id), on = chosen && chosen.id === p.id;
+      return `<button class="out-pick${on ? ' on' : ''}" data-act="out-pick" data-id="${esc(p.id)}" style="--tint:${OUT_TINT[p.icon] || OUT_TINT.pin}" aria-pressed="${!!on}" aria-label="${esc(p.name)}">
+          <span class="out-art">${outArt(p.icon, 96)}</span>
+          <span class="out-name">${esc(p.name)}</span>
+          <span class="out-last">${on ? `${esc(OUT_NAME[t.kid] || 'Our')} pick today` : last ? `Last went ${esc(outAgo(last.d))}` : '&nbsp;'}</span>
+        </button>`;
+    };
+    const banner = chosen ? `<div class="out-today">
+        <span class="out-today-art" style="--tint:${OUT_TINT[chosen.icon] || OUT_TINT.pin}">${outArt(chosen.icon, 72)}</span>
+        <div class="out-today-txt"><small>${t.kid === 'surprise' ? 'Surprise pick' : `${esc(OUT_NAME[t.kid] || '')} picked`}</small><b>${esc(chosen.name)}</b></div>
+        <div class="out-today-acts">${t.taskId && S.tasks[t.taskId] ? '<span class="out-added">On Today ✓</span>' : '<button class="mini" data-act="out-add">Add to Today</button>'}
+          <button class="mini ghost" data-act="out-again">Pick again</button></div>
+      </div>` : '';
+    const recent = outPicks().filter(p => p.d !== today()).slice(-3).reverse().map(p => { const pl = outPlace(p.place); return pl ? `${esc(pl.name)} · ${esc(outAgo(p.d))}${OUT_NAME[p.kid] ? ` (${esc(OUT_NAME[p.kid])})` : ''}` : ''; }).filter(Boolean);
+    const editor = ui.outEdit ? outEditHtml() : '';
+    return `${RW_WC_DEFS}<div class="sp-top"><button class="sp-back" data-act="sp-back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>Projects</button></div>
+      <div class="out-head"><h2>Where to today?</h2>
+        <div class="seg out-tabs" role="group" aria-label="Whose turn">${tabs}</div>
+        <p class="out-turn">${chosen ? 'Tap another card to change it.' : `${esc(OUT_NAME[kid])}, tap where you want to go.`}</p></div>
+      ${banner}
+      <div class="out-grid" id="outGrid">${places.map(card).join('')}</div>
+      <div class="out-foot">
+        <button class="btn-add" data-act="out-spin" ${places.length < 2 ? 'disabled' : ''}>Surprise us</button>
+        <button class="link-btn" data-act="out-edit" aria-expanded="${!!ui.outEdit}">${ui.outEdit ? 'Done editing' : 'Edit places'}</button>
+      </div>
+      ${recent.length ? `<p class="out-recent">Recent: ${recent.join(' · ')}</p>` : ''}
+      ${editor}`;
+  }
+
+  function outEditHtml() {
+    const icons = Object.keys(OUT_ART);
+    const newIcon = icons.includes(ui.outNewIcon) ? ui.outNewIcon : 'pin';
+    const rows = outPlacesAll().map(p => `<div class="out-row${p.off ? ' off' : ''}">
+        <button class="out-ico" data-act="out-icon" data-id="${esc(p.id)}" aria-label="Change picture for ${esc(p.name)}" style="--tint:${OUT_TINT[p.icon] || OUT_TINT.pin}">${outArt(p.icon, 36)}</button>
+        <input type="text" class="out-rename" data-id="${esc(p.id)}" value="${esc(p.name)}" aria-label="Place name">
+        <button class="mini ghost" data-act="out-hide" data-id="${esc(p.id)}">${p.off ? 'Show' : 'Hide'}</button>
+      </div>`).join('');
+    return `<div class="out-edit"><h3>Places</h3>${rows}
+        <div class="out-row add">
+          <button class="out-ico" data-act="out-newicon" aria-label="Change picture for the new place" style="--tint:${OUT_TINT[newIcon]}">${outArt(newIcon, 36)}</button>
+          <input type="text" id="outNew" placeholder="Add a place, e.g. Grandma's" aria-label="New place name">
+          <button class="mini" data-act="out-new">Add</button>
+        </div>
+        <p class="out-hint">Tap a picture to change it. Hidden places stay saved.</p></div>`;
+  }
+
+  function outPick(placeId, kid, opts = {}) {
+    const pl = outPlace(placeId); if (!pl) return;
+    const td = today(), before = outPicks().slice();
+    const old = outToday();
+    const picks = before.filter(p => p.d !== td);
+    // A pick that is already on Today moves with the change, so Today never shows the old place.
+    const task = old && old.taskId && S.tasks[old.taskId];
+    const taskBefore = task && clone(task);
+    if (task && old.place !== placeId) { stage('tasks', Object.assign({}, task, { title: `Outing: ${pl.name}` })); }
+    picks.push({ place: placeId, kid, d: td, at: Date.now(), taskId: task ? task.id : null });
+    ui.outKid = null; saveUi();
+    outSave({ picks });
+    if (!opts.quiet) toast(`${kid === 'surprise' ? 'Surprise' : OUT_NAME[kid] + ' picked'}: ${pl.name}`, () => { if (taskBefore && S.tasks[taskBefore.id]) stage('tasks', taskBefore); outSave({ picks: before }); });
+  }
+  function outAddToday() {
+    const t = outToday(), pl = t && outPlace(t.place); if (!pl) return;
+    const nt = makeTask({ title: `Outing: ${pl.name}`, category: 'kids', date: today(), source: 'outing' });
+    stage('tasks', nt);
+    outSave({ picks: outPicks().map(p => p === t ? Object.assign({}, p, { taskId: nt.id }) : p) });
+    toast(`${pl.name} is on Today`, () => { unstage('tasks', nt.id); outSave({ picks: outPicks().map(p => p.d === t.d && p.place === t.place ? Object.assign({}, p, { taskId: null }) : p) }); });
+  }
+  // Spin: light up cards in turn, slowing down, and land on one that wasn't the last outing.
+  let outSpinning = false;
+  function outSpin() {
+    const places = outPlaces(); if (outSpinning || places.length < 2) return;
+    const lastPlace = (outPicks().filter(p => p.d !== today()).slice(-1)[0] || {}).place;
+    const pool = places.filter(p => p.id !== lastPlace);
+    const target = pool[Math.floor(Math.random() * pool.length)];
+    const kid = outTurn();
+    const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const cards = [...document.querySelectorAll('#outGrid .out-pick')];
+    if (reduce || !cards.length) { outPick(target.id, kid); return; }
+    outSpinning = true;
+    const ti = places.findIndex(p => p.id === target.id);
+    const steps = places.length * 2 + ti;
+    let i = 0;
+    const tick = () => {
+      cards.forEach(c => c.classList.remove('lit'));
+      cards[i % cards.length].classList.add('lit');
+      if (i >= steps) { outSpinning = false; setTimeout(() => outPick(target.id, kid), 380); return; }
+      i++; setTimeout(tick, 60 + Math.pow(i / steps, 3) * 260);
+    };
+    tick();
+  }
+
+  function wireOutings() {
+    document.addEventListener('click', e => {
+      const el = e.target.closest('[data-act]'); if (!el || el.dataset.act.slice(0, 4) !== 'out-' || el.disabled) return;
+      if (outSpinning) return;
+      const id = el.dataset.id;
+      switch (el.dataset.act) {
+        case 'out-kid': ui.outKid = el.dataset.k; saveUi(); render(); break;
+        case 'out-pick': outPick(id, outTurn()); break;
+        case 'out-add': outAddToday(); break;
+        case 'out-again': {
+          // Clearing the pick also takes its Today task off, if it's still open.
+          const before = outPicks().slice(), t = outToday(), task = t && t.taskId && S.tasks[t.taskId];
+          const gone = task && task.status === 'todo' ? clone(task) : null;
+          if (gone) unstage('tasks', gone.id);
+          outSave({ picks: before.filter(p => p.d !== today()) });
+          toast('Cleared today’s pick', () => { if (gone) stage('tasks', gone); outSave({ picks: before }); });
+          break;
+        }
+        case 'out-spin': outSpin(); break;
+        case 'out-edit': ui.outEdit = !ui.outEdit; saveUi(); render(); break;
+        case 'out-hide': outSave({ places: outPlacesAll().map(p => p.id === id ? Object.assign({}, p, { off: !p.off }) : p) }); break;
+        case 'out-icon': { const icons = Object.keys(OUT_ART); outSave({ places: outPlacesAll().map(p => p.id === id ? Object.assign({}, p, { icon: icons[(icons.indexOf(p.icon) + 1) % icons.length] }) : p) }); break; }
+        case 'out-newicon': { const icons = Object.keys(OUT_ART), cur = icons.includes(ui.outNewIcon) ? ui.outNewIcon : 'pin'; const v = ($('outNew') || {}).value || ''; ui.outNewIcon = icons[(icons.indexOf(cur) + 1) % icons.length]; render(); const inp = $('outNew'); if (inp) inp.value = v; break; }
+        case 'out-new': {
+          const inp = $('outNew'), name = inp && inp.value.trim(); if (!name) { if (inp) inp.focus(); break; }
+          const icons = Object.keys(OUT_ART), icon = icons.includes(ui.outNewIcon) ? ui.outNewIcon : 'pin';
+          outSave({ places: [...outPlacesAll(), { id: newId('o'), name: name.slice(0, 40), icon }] });
+          ui.outNewIcon = null; toast(`Added ${name.slice(0, 40)}`); break;
+        }
+      }
+    });
+    document.addEventListener('change', e => {
+      const t = e.target; if (!t.classList || !t.classList.contains('out-rename')) return;
+      const name = t.value.trim().slice(0, 40); if (!name) { render(); return; }
+      outSave({ places: outPlacesAll().map(p => p.id === t.dataset.id ? Object.assign({}, p, { name }) : p) });
+    });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Enter' && e.target && e.target.id === 'outNew') { e.preventDefault(); const b = document.querySelector('[data-act="out-new"]'); if (b) b.click(); }
+      if (e.key === 'Enter' && e.target && e.target.classList && e.target.classList.contains('out-rename')) { e.preventDefault(); e.target.blur(); }
+    });
   }
 
   // Yousef's first-birthday ideas Farah listed on Nov 26, 2026, added once so the list doesn't start empty.
@@ -5162,6 +5401,7 @@ Rules:
     wireSpaces();
     wireGifts();
     wireArt();
+    wireOutings();
     wireFitbit();
     wireFeatures();
     wireAssist();
