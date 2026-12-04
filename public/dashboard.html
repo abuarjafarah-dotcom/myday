@@ -1355,25 +1355,27 @@ input, select, textarea { font-size: max(16px, 1rem); }
 .out-tabs .seg-btn[aria-pressed="true"] { background: var(--kc, var(--accent)); color: #fff; box-shadow: 0 3px 0 rgba(0,0,0,.12); }
 .out-art svg { overflow: visible; }
 .out-turn { font-size: 0.9375rem; color: var(--muted); }
-.out-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-@media (min-width: 640px) { .out-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
-.out-pick { position: relative; display: grid; justify-items: center; gap: 2px; padding: 12px 8px 10px; background: var(--card); border: 1.5px solid var(--hair); border-radius: 22px; cursor: pointer; color: var(--text); transition: transform .15s ease, border-color .15s ease, box-shadow .15s ease; }
-.out-pick:active { transform: scale(.97); }
-.out-art { display: grid; place-items: center; width: 100%; aspect-ratio: 1.25; border-radius: 16px; background: var(--tint, var(--soft)); margin-bottom: 6px; }
-.out-art svg { width: 62%; height: auto; }
-.out-name { font-family: var(--serif); font-weight: 700; font-size: 1.0625rem; line-height: 1.2; text-align: center; }
-.out-last { font-size: 0.75rem; color: var(--faint); min-height: 1.2em; text-align: center; }
-.out-pick.on { border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 22%, transparent); }
-.out-pick.on .out-last { color: var(--accent); font-weight: 600; }
-.out-pick.lit { transform: scale(1.04); border-color: var(--accent); box-shadow: 0 6px 18px rgba(42,31,43,.14); }
+.out-wheel { position: relative; width: min(100%, 380px); aspect-ratio: 1; margin: 18px auto 16px; }
+.out-wheel-rot { position: absolute; inset: 0; will-change: transform; }
+.out-wheel-rot > svg { display: block; width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 6px 10px rgba(90,63,44,.18)); }
+.out-wheel text { font-family: inherit; font-weight: 800; fill: #2A1F2B; pointer-events: none; }
+.out-wedge { cursor: pointer; }
+.out-wedge .wd { stroke: #fff; stroke-width: 3; }
+.out-wedge:focus { outline: none; }
+.out-wedge:focus-visible .wd { stroke: var(--accent); stroke-width: 4; }
+.out-wedge.won .wd { fill: #FFE58A; }
+.out-pointer { position: absolute; left: 50%; top: -16px; transform: translateX(-50%); width: 42px; height: 48px; z-index: 2; filter: drop-shadow(0 3px 2px rgba(0,0,0,.2)); pointer-events: none; }
+.out-hub { position: absolute; left: 50%; top: 50%; width: 27%; aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%; border: 5px solid #fff; background: #FF8A65; color: #fff; font-weight: 900; font-size: 1.3rem; box-shadow: 0 4px 0 #D9643F, 0 8px 16px rgba(0,0,0,.18); cursor: pointer; z-index: 2; padding: 0; }
+.out-hub:active { transform: translate(-50%, -47%); box-shadow: 0 2px 0 #D9643F; }
+.out-hub:disabled { opacity: .75; cursor: default; }
 .out-today { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 14px; align-items: center; background: var(--card); border: 1px solid var(--hair); border-radius: 22px; padding: 12px; margin-bottom: 14px; }
 .out-today-art { display: grid; place-items: center; width: 84px; height: 84px; border-radius: 18px; background: var(--tint, var(--soft)); grid-row: span 2; }
 .out-today-txt small { display: block; font-size: 0.75rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
 .out-today-txt b { font-family: var(--serif); font-size: 1.5rem; line-height: 1.15; }
 .out-today-acts { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
 .out-added { font-size: 0.8125rem; font-weight: 600; color: var(--accent); padding: 0 6px; }
-.out-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 16px 0 6px; }
-.out-recent { font-size: 0.8125rem; color: var(--muted); margin-bottom: 8px; }
+.out-foot { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin: 14px 0 6px; }
+.out-recent { font-size: 0.8125rem; color: var(--muted); margin: 0; }
 .out-edit { background: var(--card); border: 1px solid var(--hair); border-radius: 18px; padding: 12px; margin-top: 10px; display: grid; gap: 6px; }
 .out-edit h3 { font-size: 0.8125rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
 .out-row { display: flex; align-items: center; gap: 8px; }
@@ -1382,7 +1384,7 @@ input, select, textarea { font-size: max(16px, 1rem); }
 .out-ico { width: 44px; height: 44px; flex: none; display: grid; place-items: center; border: 0; border-radius: 12px; background: var(--tint, var(--soft)); cursor: pointer; padding: 0; }
 .out-hint { font-size: 0.75rem; color: var(--faint); }
 .sp-grid.duo .sp-card { gap: 10px; }
-@media (prefers-reduced-motion: reduce) { .out-pick { transition: none; } .out-pick.lit { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .out-wheel-rot { transition: none !important; } }
 
 /* ---- Kids' art gallery space ---- */
 .art-card { gap: 10px; }
@@ -4323,27 +4325,18 @@ Rules:
 
   function outCardHtml() {
     const t = outToday(), pl = t && outPlace(t.place);
-    const brief = pl ? `Today: ${pl.name}${OUT_NAME[t.kid] ? `, ${OUT_NAME[t.kid]}'s pick` : ''}` : `${OUT_NAME[outTurn()]}'s turn to pick`;
+    const brief = pl ? `Today: ${pl.name}${OUT_NAME[t.kid] ? `, ${OUT_NAME[t.kid]}'s pick` : ''}` : `${OUT_NAME[outTurn()]}'s turn to spin`;
     return `<div class="sp-card out-card">
         <button class="sp-open" data-act="sp-open" data-id="${OUT_SPACE}" aria-label="Open Outings"></button>
         <div class="art-card-top">${spSvg('outing', 44)}<div><div class="sp-name">Outings</div><div class="sp-brief">${esc(brief)}</div></div></div>
-        <button class="sp-pill" data-act="sp-open" data-id="${OUT_SPACE}"><span class="ring"></span><span>${pl ? 'See today’s pick' : 'Pick today’s outing'}</span></button>
+        <button class="sp-pill" data-act="sp-open" data-id="${OUT_SPACE}"><span class="ring"></span><span>${pl ? 'See today’s pick' : 'Spin for today’s outing'}</span></button>
       </div>`;
   }
 
   function outDetailHtml() {
     const kid = outTurn(), t = outToday(), chosen = t && outPlace(t.place);
     const places = outPlaces();
-    const lastOf = id => outPicks().slice().reverse().find(p => p.place === id && p.d !== today());
     const tabs = OUT_KIDS.map(([k, n]) => `<button class="seg-btn" data-act="out-kid" data-k="${k}" aria-pressed="${k === kid}" style="--kc:${RW_COLOR[k] || ''}">${n}</button>`).join('');
-    const card = p => {
-      const last = lastOf(p.id), on = chosen && chosen.id === p.id;
-      return `<button class="out-pick${on ? ' on' : ''}" data-act="out-pick" data-id="${esc(p.id)}" style="--tint:${OUT_TINT[p.icon] || OUT_TINT.pin}" aria-pressed="${!!on}" aria-label="${esc(p.name)}">
-          <span class="out-art">${outArt(p.icon, 96)}</span>
-          <span class="out-name">${esc(p.name)}</span>
-          <span class="out-last">${on ? (OUT_NAME[t.kid] ? `${esc(OUT_NAME[t.kid])}'s pick today` : 'Today’s pick') : last ? `Last went ${esc(outAgo(last.d))}` : '&nbsp;'}</span>
-        </button>`;
-    };
     const banner = chosen ? `<div class="out-today">
         <span class="out-today-art" style="--tint:${OUT_TINT[chosen.icon] || OUT_TINT.pin}">${outArt(chosen.icon, 72)}</span>
         <div class="out-today-txt"><small>${t.kid === 'surprise' ? 'Surprise pick' : `${esc(OUT_NAME[t.kid] || '')} picked`}</small><b>${esc(chosen.name)}</b></div>
@@ -4352,17 +4345,23 @@ Rules:
       </div>` : '';
     const recent = outPicks().filter(p => p.d !== today()).slice(-3).reverse().map(p => { const pl = outPlace(p.place); return pl ? `${esc(pl.name)} · ${esc(outAgo(p.d))}${OUT_NAME[p.kid] ? ` (${esc(OUT_NAME[p.kid])})` : ''}` : ''; }).filter(Boolean);
     const editor = ui.outEdit ? outEditHtml() : '';
+    // Keep the wheel where it stopped; only turn it if today's pick isn't under the pointer (e.g. places were edited).
+    const seg = places.length ? 360 / places.length : 360, ci = chosen ? places.findIndex(p => p.id === chosen.id) : -1;
+    if (ci >= 0) { const off = ((outRot + ci * seg) % 360 + 540) % 360 - 180; if (Math.abs(off) > seg * 0.45) outRot -= off; }
     return `${RW_WC_DEFS}<div class="sp-top"><button class="sp-back" data-act="sp-back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>Projects</button></div>
       <div class="out-head"><h2>Where to today?</h2>
         <div class="seg out-tabs" role="group" aria-label="Whose turn">${tabs}</div>
-        <p class="out-turn">${chosen ? 'Tap another card to change it.' : `${esc(OUT_NAME[kid])}, tap where you want to go.`}</p></div>
+        <p class="out-turn">${chosen ? 'Spin again or tap a picture to change it.' : `${esc(OUT_NAME[kid])}, tap Spin or tap a picture.`}</p></div>
+      <div class="out-wheel">
+        <div class="out-wheel-rot" style="transform:rotate(${outRot}deg)">${outWheelSvg(places, ci)}</div>
+        <svg class="out-pointer" viewBox="0 0 40 46" aria-hidden="true"><path d="M20 44 4 10a16 16 0 1 1 32 0z" fill="#FF8A65" stroke="#fff" stroke-width="4" stroke-linejoin="round"/><circle cx="20" cy="15" r="5" fill="#fff"/></svg>
+        <button class="out-hub" data-act="out-spin" ${places.length < 2 ? 'disabled' : ''}>Spin!</button>
+      </div>
       ${banner}
-      <div class="out-grid" id="outGrid">${places.map(card).join('')}</div>
       <div class="out-foot">
-        <button class="btn-add" data-act="out-spin" ${places.length < 2 ? 'disabled' : ''}>Surprise us</button>
+        ${recent.length ? `<p class="out-recent">Recent: ${recent.join(' · ')}</p>` : '<span></span>'}
         <button class="link-btn" data-act="out-edit" aria-expanded="${!!ui.outEdit}">${ui.outEdit ? 'Done editing' : 'Edit places'}</button>
       </div>
-      ${recent.length ? `<p class="out-recent">Recent: ${recent.join(' · ')}</p>` : ''}
       ${editor}`;
   }
 
@@ -4404,28 +4403,50 @@ Rules:
     outSave({ picks: outPicks().map(p => p === t ? Object.assign({}, p, { taskId: nt.id }) : p) });
     toast(`${pl.name} is on Today`, () => { unstage('tasks', nt.id); outSave({ picks: outPicks().map(p => p.d === t.d && p.place === t.place ? Object.assign({}, p, { taskId: null }) : p) }); });
   }
-  // Spin: light up cards in turn, slowing down, and land on one that wasn't the last outing.
+  // The wheel: one wedge per place, sticker art near the rim and the name under it. Wedge i sits at i*seg degrees clockwise from the top.
+  let outRot = 0;
+  function outWheelSvg(places, won) {
+    const n = Math.max(places.length, 1), seg = 360 / n, R = 148;
+    const pt = (a, r) => `${(r * Math.sin(a * Math.PI / 180)).toFixed(2)} ${(-r * Math.cos(a * Math.PI / 180)).toFixed(2)}`;
+    const art = Math.min(R * 0.36, 2 * R * 0.6 * Math.sin(Math.min(seg, 179) / 2 * Math.PI / 180) * 0.8);
+    const wedges = places.map((p, i) => {
+      const a0 = i * seg - seg / 2, a1 = i * seg + seg / 2;
+      const fill = OUT_TINT[p.icon] || OUT_TINT.pin;
+      const shape = n === 1 ? `<circle class="wd" r="${R}" fill="${fill}"/>` : `<path class="wd" fill="${fill}" d="M0 0L${pt(a0, R)}A${R} ${R} 0 ${seg > 180 ? 1 : 0} 1 ${pt(a1, R)}Z"/>`;
+      const name = p.name.length > 13 ? p.name.slice(0, 12) + '…' : p.name, fs = name.length > 9 ? 11.5 : 13.5;
+      return `<g class="out-wedge${i === won ? ' won' : ''}" data-act="out-pick" data-id="${esc(p.id)}" role="button" tabindex="0" aria-label="${esc(p.name)}">
+          ${shape}
+          <g transform="rotate(${(i * seg).toFixed(2)})"><svg x="${(-art / 2).toFixed(1)}" y="${(-R * 0.56 - art / 2).toFixed(1)}" width="${art.toFixed(1)}" height="${art.toFixed(1)}" viewBox="-10 -10 120 120" overflow="visible"><g filter="url(#rwSticker)"><g filter="url(#rwWater)">${OUT_ART[p.icon] || OUT_ART.pin}</g></g></svg>
+          <text y="${(-R * 0.86).toFixed(1)}" text-anchor="middle" font-size="${fs}">${esc(name)}</text></g></g>`;
+    }).join('');
+    const dots = Array.from({ length: 16 }, (_, i) => `<circle cx="${(158 * Math.sin(i * Math.PI / 8)).toFixed(1)}" cy="${(-158 * Math.cos(i * Math.PI / 8)).toFixed(1)}" r="3.6" fill="#FFF3C4"/>`).join('');
+    return `<svg viewBox="-170 -170 340 340" role="group" aria-label="Outing wheel"><circle r="167" fill="#FF8A65"/><circle r="167" fill="none" stroke="#D9643F" stroke-width="2"/>${dots}<circle r="151" fill="#fff"/>${wedges}</svg>`;
+  }
+  // Spin: the wheel whirls and slows onto a place that wasn't the last outing. Tapping a wedge turns it to the pointer and picks it.
   let outSpinning = false;
+  function outTurnTo(target, kid, spins, ms) {
+    const places = outPlaces(), seg = 360 / places.length, ti = places.findIndex(p => p.id === target.id);
+    const rot = document.querySelector('.out-wheel-rot');
+    const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const jitter = spins ? (Math.random() - 0.5) * seg * 0.6 : 0;
+    const want = -ti * seg + jitter;
+    let delta = ((want - outRot) % 360 + 360) % 360;
+    if (!spins && delta > 180) delta -= 360;   // a tap takes the short way round
+    outRot += spins * 360 + delta;
+    if (reduce || !rot) { outPick(target.id, kid); return; }
+    outSpinning = true;
+    document.querySelectorAll('.out-hub, .out-tabs .seg-btn').forEach(b => { b.disabled = true; });
+    rot.style.transition = `transform ${ms}ms cubic-bezier(.12,.8,.18,1)`;
+    requestAnimationFrame(() => { rot.style.transform = `rotate(${outRot}deg)`; });
+    setTimeout(() => { outSpinning = false; outPick(target.id, kid); }, ms + 150);
+  }
   function outSpin() {
     const places = outPlaces(); if (outSpinning || places.length < 2) return;
     const lastPlace = (outPicks().filter(p => p.d !== today()).slice(-1)[0] || {}).place;
-    const pool = places.filter(p => p.id !== lastPlace);
-    const target = pool[Math.floor(Math.random() * pool.length)];
-    const kid = outTurn();
-    const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const cards = [...document.querySelectorAll('#outGrid .out-pick')];
-    if (reduce || !cards.length) { outPick(target.id, kid); return; }
-    outSpinning = true;
-    const ti = places.findIndex(p => p.id === target.id);
-    const steps = places.length * 2 + ti;
-    let i = 0;
-    const tick = () => {
-      cards.forEach(c => c.classList.remove('lit'));
-      cards[i % cards.length].classList.add('lit');
-      if (i >= steps) { outSpinning = false; setTimeout(() => outPick(target.id, kid), 380); return; }
-      i++; setTimeout(tick, 60 + Math.pow(i / steps, 3) * 260);
-    };
-    tick();
+    const cur = (outToday() || {}).place;
+    const pool = places.filter(p => p.id !== lastPlace && p.id !== cur);
+    const from = pool.length ? pool : places;
+    outTurnTo(from[Math.floor(Math.random() * from.length)], outTurn(), 5, 4200);
   }
 
   function wireOutings() {
@@ -4435,7 +4456,7 @@ Rules:
       const id = el.dataset.id;
       switch (el.dataset.act) {
         case 'out-kid': ui.outKid = el.dataset.k; saveUi(); render(); break;
-        case 'out-pick': outPick(id, outTurn()); break;
+        case 'out-pick': { const pl = outPlace(id); if (pl) outTurnTo(pl, outTurn(), 0, 700); break; }
         case 'out-add': outAddToday(); break;
         case 'out-again': {
           // Clearing the pick also takes its Today task off, if it's still open.
@@ -4465,6 +4486,7 @@ Rules:
       outSave({ places: outPlacesAll().map(p => p.id === t.dataset.id ? Object.assign({}, p, { name }) : p) });
     });
     document.addEventListener('keydown', e => {
+      if ((e.key === 'Enter' || e.key === ' ') && e.target && e.target.classList && e.target.classList.contains('out-wedge')) { e.preventDefault(); e.target.dispatchEvent(new MouseEvent('click', { bubbles: true })); }
       if (e.key === 'Enter' && e.target && e.target.id === 'outNew') { e.preventDefault(); const b = document.querySelector('[data-act="out-new"]'); if (b) b.click(); }
       if (e.key === 'Enter' && e.target && e.target.classList && e.target.classList.contains('out-rename')) { e.preventDefault(); e.target.blur(); }
     });
