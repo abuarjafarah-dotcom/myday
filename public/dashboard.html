@@ -1062,6 +1062,14 @@ input, select, textarea { font-size: max(16px, 1rem); }
 .rw-app h1{font-size:28px;font-weight:900;margin:0;line-height:1.1}
 .rw-app .av{width:48px;height:48px;border-radius:16px;display:grid;place-items:center;color:#fff;font-weight:900;font-size:22px;flex:none}
 .rw-app .av.par{background:var(--ink)}
+.rw-app .av.sm{width:40px;height:40px;border-radius:14px;font-size:18px}
+.rw-app .rw-link{border:0;background:none;padding:8px 2px;font:800 13px Nunito,system-ui,sans-serif;letter-spacing:.04em;text-transform:none;color:var(--coral-deep);cursor:pointer;min-height:44px}
+.rw-app .rw-bal .btn.ghost[disabled]{background:var(--surface);color:var(--muted);box-shadow:inset 0 0 0 2px var(--line);opacity:.6}
+.rw-app .rw-confirm{background:#FFF1EC;border:2px solid #F7C9BB;border-radius:22px;padding:14px 16px;margin-bottom:12px}
+.rw-app .rw-confirm b{display:block;font-size:16px}
+.rw-app .rw-confirm p{margin:4px 0 12px;font-size:14px;font-weight:700;color:var(--muted);line-height:1.4}
+.rw-app .rw-confirm .acts{display:flex;gap:10px}
+.rw-app .stack > .rw-confirm:nth-child(n){background:#FFF1EC;box-shadow:none;border-radius:22px}
 .rw-app .pill{border:2px solid var(--line);background:var(--surface);border-radius:999px;padding:8px 14px;font-weight:800;color:var(--ink);cursor:pointer;font-size:14px}
 .rw-app .switch{display:flex;gap:8px;background:var(--surface);border:2px solid var(--line);padding:6px;border-radius:999px;margin-bottom:16px}
 .rw-app .switch button{flex:1;border:0;background:transparent;border-radius:999px;padding:10px;font-weight:800;font-size:15px;color:var(--muted);cursor:pointer}
@@ -2372,12 +2380,45 @@ body.art-lock { overflow: hidden; }
   }
 
   function rwApprovalsView(d) {
-    if (!d.approvals.length) return rwEmpty('Nothing waiting. Finished tasks and reward claims show up here for a yes or no.');
-    return `<div class="stack">${d.approvals.map(a => {
+    const list = !d.approvals.length ? rwEmpty('Nothing waiting. Finished tasks and reward claims show up here for a yes or no.')
+      : `<div class="stack">${d.approvals.map(a => {
       const kid = d.kids[a.kid];
       const meta = a.type === 'task' ? `${esc(kid.name)} · Task · ${RW_GEM}+${a.pts}` : `${esc(kid.name)} · Reward claim · <span class="chip gold">${RW_GEM}${a.cost}</span>`;
       return `<article class="task"><span class="emo" aria-hidden="true">${esc(a.emoji || '⭐')}</span><div class="tx"><b>${esc(a.name)}</b><span class="meta">${meta}</span></div><div class="acts"><button class="btn sm teal" data-rw="approve" data-id="${esc(a.id)}">Yes</button><button class="btn sm ghost" data-rw="decline" data-id="${esc(a.id)}">No</button></div></article>`;
     }).join('')}</div>`;
+    return list + rwStarsView(d);
+  }
+
+  // ---------- Parent: star balances with a reset to zero (confirm step, then Undo) ----------
+  // A reset clears that child's stars, anything still waiting for a yes, and the Enjoyed list.
+  // Chores and rewards stay. Stickers follow the star count, so they start over too.
+  let rwConfirm = '';   // '' | kid key | 'both' (screen-only, never saved)
+  const rwResetBits = (d, keys) => {
+    const pts = keys.reduce((n, k) => n + (d.kids[k].points || 0), 0);
+    const wait = d.approvals.filter(a => keys.includes(a.kid)).length;
+    const joy = keys.reduce((n, k) => n + d.kids[k].redeemed.length, 0);
+    return { pts, wait, joy, any: pts > 0 || wait > 0 || joy > 0 };
+  };
+  const rwPlural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
+  function rwConfirmBox(d, target) {
+    const keys = target === 'both' ? Object.keys(d.kids) : [target];
+    const b = rwResetBits(d, keys);
+    const who = target === 'both' ? 'both boys' : d.kids[target].name;
+    const extra = [b.wait ? rwPlural(b.wait, 'waiting request', 'waiting requests') : '', b.joy ? 'the Enjoyed list' : ''].filter(Boolean);
+    return `<div class="rw-confirm" role="group" aria-label="Confirm reset"><b>Reset ${esc(who)} to 0 stars?</b>
+      <p>${extra.length ? `Also clears ${extra.join(' and ')}. ` : ''}Chores and rewards stay.</p>
+      <div class="acts"><button class="btn sm coral" data-rw="reset-go" data-v="${esc(target)}">Reset to 0</button><button class="btn sm ghost" data-rw="reset-cancel">Keep</button></div></div>`;
+  }
+  function rwStarsView(d) {
+    const keys = Object.keys(d.kids);
+    const rows = keys.map(k => {
+      const kid = d.kids[k], b = rwResetBits(d, [k]);
+      if (rwConfirm === k) return rwConfirmBox(d, k);
+      return `<article class="task rw-bal"><div class="av sm" style="background:${RW_COLOR[k] || '#6B63FF'}" aria-hidden="true">${esc(kid.name[0])}</div><div class="tx"><b>${esc(kid.name)}</b><span class="meta">⭐ ${kid.points || 0} stars</span></div><button class="btn sm ghost" data-rw="reset" data-v="${esc(k)}" ${b.any ? '' : 'disabled'} aria-label="Reset ${esc(kid.name)} to 0 stars">Reset</button></article>`;
+    }).join('');
+    const both = rwResetBits(d, keys).any && keys.length > 1;
+    return `<h2 class="sec" style="margin-top:24px"><span>Stars</span>${both && rwConfirm !== 'both' ? `<button class="rw-link" data-rw="reset" data-v="both">Reset both</button>` : ''}</h2>
+      ${rwConfirm === 'both' ? rwConfirmBox(d, 'both') : ''}<div class="stack">${rows}</div>`;
   }
 
   function rwAddView(d) {
@@ -2437,9 +2478,30 @@ body.art-lock { overflow: hidden; }
     const uiOnly = fn => { fn(); saveUi(); renderRewards(); };
     switch (act) {
       case 'kid': return uiOnly(() => { ui.rwKid = el.dataset.v; });
-      case 'parent': return uiOnly(() => { ui.rwView = ui.rwView === 'parent' ? 'kid' : 'parent'; });
+      case 'parent': rwConfirm = ''; return uiOnly(() => { ui.rwView = ui.rwView === 'parent' ? 'kid' : 'parent'; });
       case 'tab': return uiOnly(() => { ui.rwTab = el.dataset.v; });
-      case 'ptab': return uiOnly(() => { ui.rwPTab = el.dataset.v; });
+      case 'ptab': rwConfirm = ''; return uiOnly(() => { ui.rwPTab = el.dataset.v; });
+      case 'reset': rwConfirm = el.dataset.v; return renderRewards();
+      case 'reset-cancel': rwConfirm = ''; return renderRewards();
+      case 'reset-go': {
+        const target = el.dataset.v, keys = target === 'both' ? Object.keys(d.kids) : [target];
+        if (!keys.every(x => d.kids[x])) { rwConfirm = ''; return renderRewards(); }
+        // Snapshot only what the reset touches, so Undo puts it back without undoing anything else.
+        const before = keys.map(x => ({ k: x, points: d.kids[x].points || 0, redeemed: d.kids[x].redeemed.slice() }));
+        const held = d.approvals.filter(a => keys.includes(a.kid));
+        keys.forEach(x => { d.kids[x].points = 0; d.kids[x].redeemed = []; });
+        d.approvals = d.approvals.filter(a => !keys.includes(a.kid));
+        rwConfirm = '';
+        rwSave(d);
+        const who = target === 'both' ? 'Both boys are' : `${d.kids[target].name} is`;
+        return toast(`${who} back to 0 stars`, () => {
+          const n = clone(rwData());
+          before.forEach(b => { const kd = n.kids[b.k]; if (!kd) return; kd.points = (kd.points || 0) + b.points; kd.redeemed = b.redeemed.concat(kd.redeemed); });
+          const have = new Set(n.approvals.map(a => a.id));
+          n.approvals = held.filter(a => !have.has(a.id)).concat(n.approvals);
+          rwSave(n); toast('Stars are back');
+        });
+      }
       case 'addkid': return uiOnly(() => { ui.rwAddKid = el.dataset.v; });
       case 'addtype': return uiOnly(() => { ui.rwType = el.dataset.v; rwDraft.name = ''; rwDraft.emoji = ''; });
       case 'preset': {
