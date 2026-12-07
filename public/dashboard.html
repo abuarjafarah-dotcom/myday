@@ -623,6 +623,12 @@ details.fold > summary .count { font-size: 0.8125rem; letter-spacing: 0; text-tr
 .tl-acts { padding: 0 0 10px 28px; }
 .tl-acts .cap-seg { max-width: none; margin-top: 0; }
 .tl-acts .cap-pill { min-height: 40px; }
+/* Email-sourced tasks: where it came from, and a quiet way to say it isn't a task */
+.src-line { display: flex; align-items: center; gap: 6px; margin-top: 4px; max-width: 340px; }
+.tl-acts .src-line { max-width: none; }
+.src-line .src-from { flex: 1 1 auto; min-width: 0; font-size: 0.75rem; color: var(--faint); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.src-line .src-x { flex: 0 0 auto; min-height: 36px; padding: 0 12px; border: 1px solid var(--border); border-radius: 999px; background: none; color: var(--muted); font: inherit; font-size: 0.75rem; font-weight: 500; cursor: pointer; }
+.src-line .src-x:hover, .src-line .src-x:focus-visible { background: var(--chip); color: var(--text); }
 /* A: compact */
 .tl-a-item { border-top: 1px solid var(--hair, var(--border)); }
 .tl-a-item:first-of-type { border-top: 0; }
@@ -3136,6 +3142,16 @@ Rules:
     return `<div class="cap-seg" role="group" aria-label="What to do with ${name}">${CAP_OPTS.map(([k, l]) =>
       `<button type="button" data-act="cap" data-to="${k}" data-id="${id}" aria-label="${l}: ${name}">${l}</button>`).join('')}</div>`;
   }
+  // Tasks MyDay pulled from email (school radar or the email scan) say where they came from, with "Not a task":
+  // it removes the task and stops that email from adding it again.
+  const isMailTask = t => t && (t.source === 'school' || t.source === 'gmail');
+  function srcLineHtml(t) {
+    if (!isMailTask(t) || t.status === 'done') return '';
+    const it = schItemFor(t);
+    const from = it ? [it.from, it.subject].filter(Boolean).join(' · ') : String(t.notes || '').replace(/^From school email:\s*/i, '') || 'an email';
+    return `<div class="src-line"><span class="src-from" title="${esc(from)}">From email: ${esc(from)}</span>
+      <button type="button" class="src-x" data-act="not-task" data-id="${esc(t.id)}" aria-label="Not a task: remove ${esc(t.title)} and don't add it from email again">Not a task</button></div>`;
+  }
   function capApply(id, to) {
     const t = S.tasks[id]; if (!t) return;
     const undo = snapTasks([id]);
@@ -3143,7 +3159,9 @@ Rules:
       case 'todo': setTask(id, t.who === 'omar' && t.status !== 'done' ? { who: null, category: t.prevCategory || t.category } : { status: 'todo' }); toast(`Reopened: ${t.title}`, undo); break;
       case 'done': setTask(id, { status: 'done', who: null }); toast(`Done: ${t.title}`, undo); break;
       case 'tomorrow': moveTo(id, addDays(today(), 1)); toast(`Tomorrow: ${t.title}`, undo); break;
-      case 'letgo': setTask(id, { status: 'dropped', droppedAt: Date.now() }); toast(`Let go: ${t.title}`, undo); break;
+      case 'letgo':
+        if (isMailTask(t)) { mailTaskRemove(id, false); break; }
+        setTask(id, { status: 'dropped', droppedAt: Date.now() }); toast(`Let go: ${t.title}`, undo); break;
       case 'omar': capToOmar(id, undo); break;
     }
   }
@@ -3162,7 +3180,7 @@ Rules:
     const doing = t.status === 'doing' ? `<span class="badge">In progress</span>` : '';
     return `<div class="wkt-item ${done ? 'done' : ''}"><span class="wkt-box ${done ? 'on' : ''}" aria-hidden="true"></span>
       <div class="wkt-body"><div class="wkt-meta">${t.time ? `<span>${esc(t.time)}</span>` : ''}${catTag(t.category)}</div>
-      <div class="t">${from}${doing}${esc(t.title)}</div>${withActs && !single ? capHtml(t) : ''}</div>${single ? capHtml(t) : ''}</div>`;
+      <div class="t">${from}${doing}${esc(t.title)}</div>${withActs && !single ? capHtml(t) + srcLineHtml(t) : ''}</div>${single ? capHtml(t) : ''}</div>`;
   }
   // A calendar event in the week, with the Farah / Omar / Other capsule from the weekly check-in.
   function wkCalRow(i, mon) {
@@ -5530,6 +5548,7 @@ Rules:
         case 'to-today': moveTo(id, today()); break;
         case 'to-tomorrow': moveTo(id, addDays(today(), 1)); break;
         case 'cap': tlOpen = null; capApply(id, el.dataset.to); break;
+        case 'not-task': tlOpen = null; mailTaskRemove(id, true); break;
         case 'tl-open': tlOpen = tlOpen === id ? null : id; render(); break;
         case 'drop': setTask(id, { status: 'dropped', droppedAt: Date.now() }); break;
         // Delete: hides the task everywhere, removes its calendar block, and keeps a tombstone (status dropped)
@@ -5537,6 +5556,7 @@ Rules:
         case 'task-delete': {
           const t = S.tasks[id]; if (!t) break;
           const undo = snapTasks([id]); infoOpen.delete(id);
+          if (isMailTask(t)) { mailTaskRemove(id, true); break; }
           setTask(id, { status: 'dropped', droppedAt: Date.now(), deleted: true });
           toast(`Deleted “${t.title}”.`, undo); break;
         }
@@ -6814,8 +6834,15 @@ Rules:
     try {
       const d = await getJson(`/api/gmail?mode=school&today=${today()}&senders=${encodeURIComponent(cfg.senders.join(','))}`);
       const items = Object.assign({}, cfg.items), td = today(), added = [];
+      // Anything removed before (by email + what it said, by subject + title, or the same event on the same day)
+      // stays removed, including items saved under the older ids.
+      const known = new Set(cfg.blocked || []);
+      Object.values(items).forEach(x => schKeys(x).forEach(k => known.add(k)));
       (d.items || []).forEach(it => {
-        if (items[it.id]) return;
+        if (items[it.id] || (it.end || it.date) < td) return;
+        if (S.tasks['t-sch-' + it.id] || S.tasks['t-schp-' + it.id]) return;
+        if (schKeys(it).some(k => known.has(k))) return;
+        schKeys(it).forEach(k => known.add(k));
         const tasks = [];
         if (it.kind !== 'noschool') {
           const t = makeTask({ title: `${it.icon} ${it.title}`, category: 'kids', date: it.date, time: it.time || null, source: 'school' });
@@ -6843,16 +6870,47 @@ Rules:
     const cfg = schoolCfg(), it = cfg.items[id]; if (!it) return;
     (it.tasks || []).forEach(tid => { if (S.tasks[tid]) unstage('tasks', tid); });
     const items = Object.assign({}, cfg.items, { [id]: Object.assign({}, it, { undone: true, tasks: [] }) });
-    setMetaStaged({ school: Object.assign(cfg, { items }) }); commit();
+    const blocked = Array.from(new Set((cfg.blocked || []).concat(schKeys(it)))).slice(-400);
+    setMetaStaged({ school: Object.assign(cfg, { items, blocked }) }); commit();
+  }
+  // Keys that identify one thing an email said: the email + kind + title, the subject + title, and the event's day.
+  const schTitle = s => String(s || '').toLowerCase().replace(/^[^a-z0-9]+/, '').trim();
+  function schKeys(it) {
+    const title = schTitle(it.title), keys = [`d:${it.kind}|${it.date}|${title}`];
+    if (it.mailId) keys.push(`m:${it.mailId}|${it.kind}|${title}`);
+    if (it.subject) keys.push(`s:${String(it.subject).toLowerCase().trim()}|${title}`);
+    return keys;
+  }
+  function schItemFor(t) {
+    const m = /^t-schp?-(.+)$/.exec(t && t.id || ''); return m ? schoolCfg().items[m[1]] || null : null;
+  }
+  // "Not a task" (remove = true) or Let go (remove = false) on a task that came from email: the task and its prep
+  // twin leave your days, and the school radar won't add it again. One toast, one Undo for all of it.
+  function mailTaskRemove(id, remove) {
+    const t = S.tasks[id]; if (!t) return;
+    const cfg = schoolCfg(), it = schItemFor(t), prevSchool = clone(cfg);
+    const sib = it ? (it.tasks || []).filter(x => x !== id && S.tasks[x] && isOpen(S.tasks[x])) : [];
+    const ids = [id, ...sib], undoTasks = snapTasks(ids), at = Date.now();
+    ids.forEach(x => stage('tasks', Object.assign({}, S.tasks[x], { status: 'dropped', droppedAt: at }, remove ? { deleted: true } : {})));
+    if (t.source === 'school') {
+      const subj = it ? it.subject : String(t.notes || '').replace(/^From school email:\s*/i, '');
+      const keys = it ? schKeys(it) : [`s:${subj.toLowerCase().trim()}|${schTitle(t.title)}`];
+      const items = Object.assign({}, cfg.items);
+      if (it) items[it.id] = Object.assign({}, it, { undone: true });
+      setMetaStaged({ school: Object.assign({}, cfg, { items, blocked: Array.from(new Set((cfg.blocked || []).concat(keys))).slice(-400) }) });
+    }
+    commit();
+    toast(`${remove ? 'Removed' : 'Let go'}: ${t.title}. It won't come back from that email.`, () => { undoTasks(); if (t.source === 'school') setMeta({ school: prevSchool }); });
   }
   function schoolHtml() {
     const cfg = schoolCfg(), td = today();
     const list = Object.values(cfg.items).filter(i => (i.end || i.date) >= td).sort((a, b) => a.date.localeCompare(b.date));
     const when = cfg.scannedAt ? new Date(cfg.scannedAt).toLocaleString('en-US', { weekday: 'short', hour: 'numeric', minute: '2-digit' }) : 'not yet';
-    return `<p class="muted">Reads school emails for no-school days, early release, picture day, dress-up days, field trips and things to bring. Adds each to its day with a prep task the evening before. Last checked: ${esc(when)}.</p>
+    const nBlocked = (cfg.blocked || []).length ? new Set((cfg.blocked || []).filter(k => k[0] !== 'd')).size : 0;
+    return `<p class="muted">Reads email from your school and daycare (the addresses below, plus school apps) for no-school days, early release, picture day, dress-up days, field trips and things to bring. Newsletters and stores are skipped, and so are dates that have passed. Last checked: ${esc(when)}.${nBlocked ? ` ${nBlocked} removed item${nBlocked === 1 ? '' : 's'} won't come back.` : ''}</p>
       <label class="sched-mail">School email addresses (optional, makes it sharper)<input type="text" inputmode="email" id="schoolSenders" value="${esc(cfg.senders.join(', '))}" placeholder="teacher@school.org, office@school.org"></label>
       ${list.length ? list.map(i => `<div class="wr-row ${i.undone ? 'off' : ''}"><span class="t">${esc(i.icon)} ${esc(i.title)}<span class="muted">${esc(shortDay(i.date))}${i.end ? ' – ' + esc(shortDay(i.end)) : ''}${i.time ? ' · ' + esc(i.time) : ''} · ${esc(i.subject || i.from || '')}</span></span>
-        <span class="as-acts">${i.undone ? '<span class="muted">Removed</span>' : `<button class="mini ghost" data-act="sch-undo" data-id="${esc(i.id)}">Undo</button>`}</span></div>`).join('')
+        <span class="as-acts">${i.undone ? '<span class="muted">Removed</span>' : `<button class="mini ghost" data-act="sch-undo" data-id="${esc(i.id)}">Not a task</button>`}</span></div>`).join('')
         : '<div class="empty">Nothing coming up from school yet.</div>'}
       ${school.err ? `<p class="muted" role="alert">${esc(school.err)}</p>` : ''}
       <div class="rv-actions"><button class="btn-secondary" data-act="sch-scan" ${school.busy ? 'disabled' : ''}>${school.busy ? 'Checking…' : 'Check school email now'}</button></div>`;
@@ -8201,7 +8259,7 @@ Rules:
     return age < 7 ? d.toLocaleDateString('en-US', { weekday: 'short' }) : d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
   };
   const tlTime = s => esc(String(s || '').replace(/\s*([AP])M$/i, (m, a) => a.toLowerCase() === 'a' ? 'a' : 'p').replace(':00', ''));
-  const tlCapOpen = t => `<div class="tl-acts">${capHtml(t)}</div>`;
+  const tlCapOpen = t => `<div class="tl-acts">${capHtml(t)}${srcLineHtml(t)}</div>`;
   function tlRowA(e) {
     if (e.ev) return `<div class="tl-a-item ev"><div class="tl-a-main"><span class="wkt-box cal" aria-hidden="true"></span><span class="tl-title">${esc(e.ev.title || '(No title)')}</span><span class="tl-time">${tlTime(evTime(e.ev))}</span></div></div>`;
     const t = e.t, open = tlOpen === t.id, from = tlFrom(t), done = t.status === 'done';

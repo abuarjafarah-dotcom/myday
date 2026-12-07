@@ -74,6 +74,7 @@ Categories: ${CATEGORIES.join(", ")}.
 Rules:
 - Only real actions: sign or return a form, pay, RSVP or reply, register, bring or pack or wear something, arrange pickup for an early dismissal, a deadline, an appointment to confirm.
 - Skip pure announcements, newsletters with nothing to do, marketing, receipts.
+- Skip anything whose date has already passed, and anything you are not sure is meant for this family. When in doubt, leave it out.
 - One short imperative title per task, like "Return permission slip" or "RSVP to birthday party".
 - due is the deadline or the event date as YYYY-MM-DD (resolve words like "Friday" from today's date), or null.
 - why is under 80 characters and says where it came from (for example "Ms. Lee: field trip form due Fri").
@@ -160,6 +161,8 @@ async function scanForTasks(auth: Record<string, string>, today: string, seen: S
   let suggestions = await askClaude(withText, today);
   const how = suggestions ? "claude" : "rules";
   if (!suggestions) suggestions = ruleExtract(withText, today);
+  // A deadline or event that has already passed is not a task.
+  suggestions = suggestions.filter((x) => !x.due || x.due >= today);
   return Response.json({ suggestions, how, scanned: mails.length, scannedIds: mails.map((m) => m.id) });
 }
 
@@ -188,10 +191,14 @@ export async function GET(request: Request) {
           const get = (n: string) => headers.find((h) => h.name.toLowerCase() === n.toLowerCase())?.value || "";
           const plain = findPart(m.payload, "text/plain");
           const body = (plain || stripHtml(findPart(m.payload, "text/html"))).slice(0, 12000);
-          return { id, subject: get("Subject") || "", from: get("From").replace(/\s*<[^>]+>\s*$/, "").replace(/^"|"$/g, ""), body };
+          const fromRaw = get("From");
+          const fromAddr = ((fromRaw.match(/<([^>]+)>/) || [])[1] || fromRaw).trim().toLowerCase();
+          const ms = Number((m as GmailMessage & { internalDate?: string }).internalDate) || 0;
+          const sent = ms ? new Date(ms).toLocaleDateString("en-CA", { timeZone: "America/Chicago" }) : "";
+          return { id, subject: get("Subject") || "", from: fromRaw.replace(/\s*<[^>]+>\s*$/, "").replace(/^"|"$/g, ""), fromAddr, sent, body };
         })
       );
-      return Response.json({ items: extractSchool(mails, today), scanned: mails.length }, { headers: { "Cache-Control": "no-store" } });
+      return Response.json({ items: extractSchool(mails, today, senders), scanned: mails.length }, { headers: { "Cache-Control": "no-store" } });
     }
     if (url.searchParams.get("mode") === "tasks") {
       const t = url.searchParams.get("today") || "";
