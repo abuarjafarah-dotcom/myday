@@ -1,0 +1,369 @@
+{
+  "note": "Cookbook tab recipes. Steps are short summaries for cooking at a glance; pork and alcohol are swapped out. staple=true means pantry basics, left unticked unless you tap them.",
+  "recipes": [
+    {
+      "id": "lemon-rice",
+      "title": "Buttery Lemon Rice with Herbs",
+      "kind": "side",
+      "serves": "4",
+      "time": "40 min",
+      "blurb": "Bright side for fish or chicken. Dill is best with fish.",
+      "groups": [
+        { "items": [
+          { "t": "1 cup long-grain rice", "g": "Long-grain rice" },
+          { "t": "1½ cups chicken stock", "g": "Chicken stock" },
+          { "t": "1 garlic clove, finely chopped", "g": "Garlic" },
+          { "t": "Kosher salt and black pepper", "g": "Kosher salt", "staple": true },
+          { "t": "3 tbsp chopped dill, chives or parsley, plus more to finish", "g": "Fresh dill or parsley" },
+          { "t": "2 tbsp unsalted butter, in small pieces", "g": "Unsalted butter" },
+          { "t": "1 tsp lemon zest + 1–2 tbsp lemon juice", "g": "Lemons" }
+        ] }
+      ],
+      "steps": [
+        "Rinse the rice in a bowl of water, swishing and draining until the water runs mostly clear. Drain and move to a pot with a tight lid.",
+        "Add stock, garlic, ½ tsp salt and ¼ tsp pepper. Boil, then cover and simmer on low about 15 min, until the liquid is gone.",
+        "Off the heat, rest covered 10 min. Stir in herbs, butter, zest and 1 tbsp lemon juice. Taste, adjust, top with more herbs."
+      ]
+    },
+    {
+      "id": "ricotta-panini",
+      "title": "Ricotta, Egg and Spinach Panini",
+      "kind": "breakfast",
+      "serves": "1",
+      "time": "20 min",
+      "blurb": "Stovetop panini, no press needed. Good for brunch.",
+      "groups": [
+        { "items": [
+          { "t": "1 tbsp salted butter, soft", "g": "Salted butter" },
+          { "t": "2 slices sourdough", "g": "Sourdough bread" },
+          { "t": "2 tbsp whole-milk ricotta", "g": "Ricotta" },
+          { "t": "¾ cup packed baby spinach, divided", "g": "Baby spinach" },
+          { "t": "Kosher salt and black pepper", "g": "Kosher salt", "staple": true },
+          { "t": "1 tsp olive oil", "g": "Olive oil", "staple": true },
+          { "t": "1 large egg", "g": "Eggs" },
+          { "t": "¼ avocado, sliced", "g": "Avocado" },
+          { "t": "1 lemon wedge", "g": "Lemon" }
+        ] }
+      ],
+      "steps": [
+        "Butter one side of each bread slice; lay them butter-side down.",
+        "Spread ricotta on one slice, add ½ cup spinach, salt and pepper, and close the sandwich butter-side up.",
+        "Heat a grill pan or skillet on medium. Cook the sandwich under parchment and a heavy pan about 3 min, flip, then 1–2 min more. The second side burns fast.",
+        "Fry the egg in the oil about 2 min, flip off the heat, 1 min more for an over-medium yolk.",
+        "Open the sandwich, add the rest of the spinach, the egg and avocado with salt and a squeeze of lemon. Close, cut on the diagonal."
+      ]
+    },
+    {
+      "id": "onion-crostini",
+      "title": "French Onion Crostini",
+      "kind": "appetizer",
+      "serves": "6–8 (about 30)",
+      "time": "2 hr",
+      "blurb": "Caramelized onion and Gruyère sauce on crisp baguette. Sauce keeps 3 days.",
+      "groups": [
+        { "name": "Caramelized onions", "items": [
+          { "t": "3 tbsp unsalted butter", "g": "Unsalted butter" },
+          { "t": "2 lb yellow onions (about 3), thinly sliced", "g": "Yellow onions (2 lb)" },
+          { "t": "¾ tsp kosher salt, ¼ tsp black pepper", "g": "Kosher salt", "staple": true }
+        ] },
+        { "name": "White sauce", "items": [
+          { "t": "1 tbsp unsalted butter", "g": "Unsalted butter" },
+          { "t": "1 garlic clove, finely chopped", "g": "Garlic" },
+          { "t": "1 tbsp + 1 tsp all-purpose flour", "g": "Flour", "staple": true },
+          { "t": "1 cup whole milk", "g": "Whole milk" },
+          { "t": "1 tsp fresh thyme (or ¼ tsp dried)", "g": "Fresh thyme" },
+          { "t": "¼ tsp salt, ¼ tsp pepper", "g": "Kosher salt", "staple": true },
+          { "t": "3 oz Gruyère, grated (¾ cup)", "g": "Gruyère (6 oz total)" }
+        ] },
+        { "name": "Crostini", "items": [
+          { "t": "6 tbsp olive oil", "g": "Olive oil", "staple": true },
+          { "t": "1 baguette (10 oz), in ½-inch rounds", "g": "Baguette" },
+          { "t": "3 oz Gruyère, grated (¾ cup)", "g": "Gruyère (6 oz total)" },
+          { "t": "Fresh thyme, to garnish", "g": "Fresh thyme" }
+        ] }
+      ],
+      "steps": [
+        "Melt butter in a large pot on medium, add onions, salt and pepper; cook 10 min until soft. Drop to medium-low and cook 40–50 min more, stirring now and then, until deep golden. Set aside; keep the pot.",
+        "Heat the oven to 425°F.",
+        "Same pot: melt butter, cook garlic and flour 30–60 sec. Whisk in milk ¼ cup at a time, add thyme, salt, pepper; whisk about 2 min until thick. Melt in the Gruyère, then stir in the onions.",
+        "Oil a sheet pan. Spread onion mix on each bread round and rub its bottom in the oil as you place it, leaving small gaps.",
+        "Top with the rest of the Gruyère and bake 15–18 min until crisp and golden (broil 1–2 min for more color).",
+        "Sprinkle thyme, cool 5 min, serve warm."
+      ]
+    },
+    {
+      "id": "miso-udon",
+      "title": "Miso Carbonara Udon",
+      "kind": "main",
+      "serves": "4",
+      "time": "35 min",
+      "blurb": "Carbonara with udon and a miso twist. Made with beef or turkey bacon.",
+      "swap": "Pancetta swapped for beef or turkey bacon.",
+      "groups": [
+        { "items": [
+          { "t": "6 large egg yolks + 1 whole egg", "g": "Eggs (7)" },
+          { "t": "¼ cup (1 oz) grated Pecorino Romano", "g": "Pecorino Romano" },
+          { "t": "Black pepper", "g": "Black pepper", "staple": true },
+          { "t": "8 oz beef or turkey bacon, small dice", "g": "Beef or turkey bacon (8 oz)" },
+          { "t": "1 lb frozen udon noodles", "g": "Frozen udon (1 lb)" },
+          { "t": "2 tbsp white miso paste", "g": "White miso" },
+          { "t": "1 scallion, thinly sliced", "g": "Scallions" }
+        ] }
+      ],
+      "steps": [
+        "Boil a big pot of water. No salt needed.",
+        "Beat yolks, egg, Pecorino and some pepper in a bowl.",
+        "Crisp the bacon in a large skillet on medium-high, 6–8 min. Lift it out; leave the fat in the pan. (Turkey bacon is lean, so add 1–2 tbsp oil.)",
+        "Whisk 1 tbsp of the hot fat into the eggs so they don't scramble later.",
+        "Cook udon 1 min after the water reboils, then move it into the skillet with miso, ¼ cup noodle water and 1 tsp pepper. Toss 1 min on medium-high.",
+        "Off the heat, pour in the egg mix slowly while tossing until silky. Loosen with noodle water. Toss in most of the bacon.",
+        "Plate, top with scallion and the saved bacon. Serve hot. Leftover whites → egg white frittata."
+      ]
+    },
+    {
+      "id": "cordon-bleu",
+      "title": "Chicken Cordon Bleu with Dijon Béchamel",
+      "kind": "main",
+      "serves": "2",
+      "time": "50 min",
+      "blurb": "Baked, rolled chicken with a cheesy filling and a tangy Dijon sauce. Nice with spinach salad or plain broccoli.",
+      "swap": "Ham swapped for smoked turkey or halal beef slices.",
+      "groups": [
+        { "name": "Chicken", "items": [
+          { "t": "Avocado oil spray or oil", "g": "Avocado oil spray" },
+          { "t": "2 boneless skinless chicken breasts (1¼ lb)", "g": "Chicken breasts (1¼ lb)" },
+          { "t": "Kosher salt and black pepper", "g": "Kosher salt", "staple": true },
+          { "t": "2 thin slices smoked turkey or halal beef (2 oz)", "g": "Smoked turkey slices" },
+          { "t": "4 slices Swiss cheese (2½ oz), torn in half", "g": "Swiss cheese slices" },
+          { "t": "¼ cup all-purpose flour", "g": "Flour", "staple": true },
+          { "t": "1 large egg", "g": "Eggs" },
+          { "t": "¼ cup panko + ¼ cup plain breadcrumbs", "g": "Panko" }
+        ] },
+        { "name": "Dijon béchamel", "items": [
+          { "t": "1 tbsp unsalted butter", "g": "Unsalted butter" },
+          { "t": "1 tbsp all-purpose flour", "g": "Flour", "staple": true },
+          { "t": "1 cup whole milk", "g": "Whole milk" },
+          { "t": "1 tbsp Dijon mustard", "g": "Dijon mustard" },
+          { "t": "¼ tsp each black pepper and kosher salt", "g": "Kosher salt", "staple": true },
+          { "t": "Dash of cayenne and of nutmeg", "g": "Nutmeg", "staple": true },
+          { "t": "Chopped parsley, to serve", "g": "Parsley" }
+        ] }
+      ],
+      "steps": [
+        "Heat the oven to 425°F convection (450°F regular). Oil a quarter-sheet pan.",
+        "Pound each breast to ¼ inch between plastic wrap. Salt and pepper both sides.",
+        "Lay 1 slice of turkey and 4 cheese halves across the middle. Roll up from a short end; set seam-side down. Repeat.",
+        "Set out three bowls: flour, beaten egg, panko mixed with breadcrumbs.",
+        "Keeping the seam closed, coat each roll in flour, then egg, then press on crumbs. Place seam-side down on the pan.",
+        "Spray or drizzle with oil and bake about 25 min to 165°F. Broil 1–2 min if it needs color.",
+        "With 10 min left: melt butter on medium-high, whisk in flour 1 min, add milk ¼ cup at a time, then mustard, pepper, salt, cayenne, nutmeg. Whisk about 2 min until it coats a spoon.",
+        "Serve with the sauce and parsley."
+      ]
+    },
+    {
+      "id": "steak-chimichurri",
+      "title": "Steak Chimichurri Bowls",
+      "kind": "main",
+      "serves": "4",
+      "time": "50 min",
+      "blurb": "Skirt steak over jasmine rice with pickled onion and a lime-jalapeño chimichurri.",
+      "groups": [
+        { "name": "Pickled onion", "items": [
+          { "t": "½ medium red onion (5 oz), thinly sliced", "g": "Red onion" },
+          { "t": "½ cup distilled white vinegar", "g": "White vinegar" },
+          { "t": "½ cup water", "g": "Water", "staple": true },
+          { "t": "1 tbsp sugar", "g": "Sugar", "staple": true },
+          { "t": "1 tsp kosher salt", "g": "Kosher salt", "staple": true }
+        ] },
+        { "name": "Chimichurri", "items": [
+          { "t": "½ bunch cilantro, finely chopped", "g": "Cilantro" },
+          { "t": "½ bunch parsley, finely chopped", "g": "Parsley" },
+          { "t": "6 anchovy fillets, finely chopped (or ½ tsp salt)", "g": "Anchovies" },
+          { "t": "4 large garlic cloves, finely chopped", "g": "Garlic" },
+          { "t": "½ jalapeño, seeded, finely chopped", "g": "Jalapeño" },
+          { "t": "½ cup olive oil", "g": "Olive oil", "staple": true },
+          { "t": "Juice of 1 lime", "g": "Lime" },
+          { "t": "1 tbsp red wine vinegar", "g": "Red wine vinegar" },
+          { "t": "Kosher salt", "g": "Kosher salt", "staple": true }
+        ] },
+        { "name": "Steak and rice", "items": [
+          { "t": "1 lb skirt steak", "g": "Skirt steak (1 lb)" },
+          { "t": "Kosher salt and black pepper", "g": "Kosher salt", "staple": true },
+          { "t": "1 tbsp avocado or other neutral oil", "g": "Avocado oil", "staple": true },
+          { "t": "Jasmine rice (1½ cups raw for 4)", "g": "Jasmine rice" }
+        ] }
+      ],
+      "steps": [
+        "Pickled onion: put onion in a heatproof bowl. Bring vinegar, water, sugar and salt to a gentle boil, pour over. Wait 15 min. Keeps 2 weeks.",
+        "Chimichurri: stir cilantro, parsley, anchovies, garlic, jalapeño, olive oil, lime and vinegar; salt to taste. Keeps 5 days.",
+        "Cook the rice. Take the steak out 30 min early, cut to fit the pan, pat very dry, season well.",
+        "Heat a cast-iron skillet on high until smoking, 3–5 min. Add the oil.",
+        "Sear in batches, 2–3 min a side (130°F for medium-rare). Rest 5 min under foil, slice against the grain.",
+        "Bowls: rice, steak, pickled onion, chimichurri on top."
+      ]
+    },
+    {
+      "id": "piccata",
+      "title": "Chicken Piccata",
+      "kind": "main",
+      "serves": "2–4",
+      "time": "30 min",
+      "blurb": "One skillet, lemon and capers. Serve with mashed potatoes or butter-Parmesan pasta.",
+      "groups": [
+        { "items": [
+          { "t": "2 boneless skinless chicken breasts (1¼ lb)", "g": "Chicken breasts (1¼ lb)" },
+          { "t": "Kosher salt and black pepper", "g": "Kosher salt", "staple": true },
+          { "t": "¼ cup all-purpose flour", "g": "Flour", "staple": true },
+          { "t": "2 tbsp olive oil", "g": "Olive oil", "staple": true },
+          { "t": "¾ cup chicken stock", "g": "Chicken stock" },
+          { "t": "¼ cup drained capers", "g": "Capers" },
+          { "t": "4 garlic cloves, finely chopped", "g": "Garlic" },
+          { "t": "3 tbsp unsalted butter, in pieces", "g": "Unsalted butter" },
+          { "t": "2 tbsp fresh lemon juice", "g": "Lemons" },
+          { "t": "3 tbsp chopped parsley", "g": "Parsley" }
+        ] }
+      ],
+      "steps": [
+        "Slice each breast in half horizontally, cover with plastic wrap and pound to an even thickness. Salt and pepper both sides.",
+        "Coat each piece in flour.",
+        "Heat oil in a large skillet on medium-high until shimmering. Cook the chicken in one layer about 3 min a side until golden. Move to a plate.",
+        "Medium heat: add stock and scrape up the browned bits. Add capers and garlic; simmer 3–4 min until reduced by half.",
+        "Stir in butter and lemon juice until melted. Season to taste.",
+        "Return the chicken and simmer 1–2 min until the sauce thickens slightly.",
+        "Plate, spoon the sauce over, finish with parsley."
+      ]
+    },
+    {
+      "id": "mushroom-chicken",
+      "title": "Creamy Mushroom Chicken",
+      "kind": "main",
+      "serves": "3–4",
+      "time": "40 min",
+      "blurb": "A little cream cheese makes the sauce velvety; balsamic adds depth. Great with mashed potatoes.",
+      "groups": [
+        { "items": [
+          { "t": "2 boneless skinless chicken breasts (1¼ lb)", "g": "Chicken breasts (1¼ lb)" },
+          { "t": "Kosher salt and black pepper", "g": "Kosher salt", "staple": true },
+          { "t": "¼ cup all-purpose flour", "g": "Flour", "staple": true },
+          { "t": "2 tbsp avocado or other neutral oil", "g": "Avocado oil", "staple": true },
+          { "t": "2 tbsp unsalted butter", "g": "Unsalted butter" },
+          { "t": "8 oz cremini or white mushrooms, sliced thin", "g": "Cremini mushrooms (8 oz)" },
+          { "t": "1 shallot (3 oz), chopped", "g": "Shallot" },
+          { "t": "3 garlic cloves, finely chopped", "g": "Garlic" },
+          { "t": "¾ cup chicken stock", "g": "Chicken stock" },
+          { "t": "¼ cup (2 oz) cream cheese, in pieces", "g": "Cream cheese" },
+          { "t": "2 tsp balsamic vinegar", "g": "Balsamic vinegar" },
+          { "t": "1 tsp fresh thyme, chopped, plus more to serve", "g": "Fresh thyme" }
+        ] }
+      ],
+      "steps": [
+        "Slice each breast in half horizontally, cover and pound even. Salt and pepper both sides.",
+        "Coat each piece in flour.",
+        "Heat oil in a large skillet on medium-high. Brown the chicken in one layer (2 batches if needed), about 3 min a side. Move to a plate.",
+        "Same pan, medium: melt butter, add mushrooms with ¼ tsp each salt and pepper, 3–5 min until golden. Add shallot 1 min, then garlic 1 min.",
+        "Add stock and cream cheese, scraping the pan. Simmer 3–4 min until melted and reduced by half.",
+        "Stir in balsamic and thyme; season to taste.",
+        "Return the chicken and simmer 1–2 min until the sauce thickens slightly.",
+        "Plate, spoon sauce over, sprinkle with thyme."
+      ]
+    },
+    {
+      "id": "lamb-rack",
+      "title": "Rack of Lamb with Pomegranate-Mint Sauce",
+      "kind": "main",
+      "serves": "6",
+      "time": "1 hr + resting",
+      "blurb": "Special-occasion lamb with a sumac rub, mint-pomegranate sauce, pistachios and pomegranate seeds. Nice with an orange-cucumber-avocado salad.",
+      "groups": [
+        { "name": "Lamb rub", "items": [
+          { "t": "1 tsp Aleppo pepper flakes", "g": "Aleppo pepper" },
+          { "t": "1 tsp sumac", "g": "Sumac" },
+          { "t": "½ tsp ground nutmeg", "g": "Nutmeg", "staple": true },
+          { "t": "Kosher salt and black pepper", "g": "Kosher salt", "staple": true }
+        ] },
+        { "name": "Pomegranate, mint and pistachio sauce", "items": [
+          { "t": "2 large garlic cloves", "g": "Garlic" },
+          { "t": "2 cups packed fresh mint", "g": "Fresh mint (2 bunches)" },
+          { "t": "½ cup olive oil", "g": "Olive oil", "staple": true },
+          { "t": "Juice of 1 large lemon (¼ cup)", "g": "Lemon" },
+          { "t": "¼ cup pomegranate molasses", "g": "Pomegranate molasses" },
+          { "t": "Kosher salt and black pepper", "g": "Kosher salt", "staple": true }
+        ] },
+        { "name": "Lamb and garnish", "items": [
+          { "t": "2 racks of lamb, frenched (8 chops each, about 3 lb)", "g": "Racks of lamb (2, frenched)" },
+          { "t": "¼ cup shelled pistachios, lightly crushed", "g": "Shelled pistachios" },
+          { "t": "½ cup pomegranate seeds", "g": "Pomegranate seeds" }
+        ] }
+      ],
+      "steps": [
+        "Rub: mix Aleppo, sumac, nutmeg and about ¾ tsp each salt and pepper.",
+        "Sauce: blend garlic, mint, oil, lemon juice and molasses with ½ tsp each salt and pepper until thick. Set 6 tbsp aside for the lamb; keep the rest for serving.",
+        "Pat the racks dry, massage in the rub, then spread on the 6 tbsp of sauce. Rest 20–30 min at room temp (or 2–4 hr in the fridge).",
+        "Oven rack in the top third; heat to 450°F.",
+        "Roast fat-side up on a sheet pan 15 min, flip, then 5–10 min more: 120°F rare, 130°F medium-rare, 150°F well-done (it rises about 5° while resting, so err low). Tent with foil 7–10 min.",
+        "Cut into chops between the bones, arrange, spoon over the reserved sauce and scatter pistachios and pomegranate seeds."
+      ],
+      "gap": "The last step was cut off in the screenshot; it's filled in from the rest of the recipe."
+    },
+    {
+      "id": "sumac-drumsticks",
+      "title": "Sumac-Rubbed Drumsticks with Marinated Onions",
+      "kind": "main",
+      "serves": "6",
+      "time": "1½ hr + marinating",
+      "blurb": "A quick grilled take on musakhan flavors. Serve with flatbread on the side.",
+      "groups": [
+        { "name": "Marinade", "items": [
+          { "t": "1 medium red onion, quartered", "g": "Red onion" },
+          { "t": "4–5 large garlic cloves", "g": "Garlic" },
+          { "t": "2 tsp sumac", "g": "Sumac" },
+          { "t": "1½ tsp Aleppo pepper flakes", "g": "Aleppo pepper" },
+          { "t": "1½ tsp ground allspice", "g": "Allspice", "staple": true },
+          { "t": "1 tsp ground coriander", "g": "Ground coriander", "staple": true },
+          { "t": "½ tsp each black pepper, cayenne, cinnamon, turmeric", "g": "Turmeric", "staple": true },
+          { "t": "⅓ cup olive oil", "g": "Olive oil", "staple": true },
+          { "t": "Juice of 1 large lemon (¼ cup)", "g": "Lemon" }
+        ] },
+        { "name": "Chicken", "items": [
+          { "t": "3 lb chicken drumsticks", "g": "Chicken drumsticks (3 lb)" },
+          { "t": "Kosher salt", "g": "Kosher salt", "staple": true },
+          { "t": "Sumac and vinegar-marinated onions, to serve", "g": "Red onions (for marinated onions)" },
+          { "t": "Flatbread, to serve", "g": "Flatbread" }
+        ] }
+      ],
+      "steps": [
+        "Blend onion, garlic and all the spices with the olive oil and lemon juice into a thick marinade.",
+        "Pat the chicken dry and salt it well, under the skin too. Bag it with the marinade, massage to coat, and refrigerate 1–4 hr (30 min works in a pinch), turning once.",
+        "Heat a gas grill for two zones, direct side at 400°F.",
+        "Grill over indirect heat, lid closed, turning every 7–8 min, 25–30 min until cooked through. Rest about 5 min.",
+        "Serve on the marinated onions with flatbread."
+      ],
+      "gap": "Still need: the page after step 4, and the Sumac and Vinegar-Marinated Onions recipe."
+    },
+    {
+      "id": "sesame-quinoa",
+      "title": "Sesame Quinoa and Kale",
+      "kind": "side",
+      "pending": true,
+      "blurb": "One-pot quinoa with frozen kale. Add a fried egg and a little sriracha for a full meal.",
+      "gap": "Send the ingredients and steps pages."
+    },
+    {
+      "id": "sweet-potato-hash",
+      "title": "Sweet Potato and Chickpea Hash",
+      "kind": "breakfast",
+      "serves": "4",
+      "pending": true,
+      "blurb": "Sweet potato, red onion, bell pepper and chickpeas with za'atar and warm spices, topped with a poached egg.",
+      "gap": "Only the first 2 ingredients came through. Send the rest of the ingredients and the steps."
+    },
+    {
+      "id": "breakfast-board",
+      "title": "Mediterranean Breakfast Board",
+      "kind": "breakfast",
+      "pending": true,
+      "blurb": "Hummus, labneh with za'atar, falafel, eggs, tabbouleh, feta, olives, vegetables, fruit and pita.",
+      "gap": "Send the pages that list what goes on the board."
+    }
+  ]
+}

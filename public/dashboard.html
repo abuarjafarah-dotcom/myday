@@ -1207,6 +1207,38 @@ input, select, textarea { font-size: max(16px, 1rem); }
 .sy-idea { min-height: 32px; padding: 0 12px; border: 1px solid var(--border); border-radius: 999px; background: var(--card); color: var(--body); font: inherit; font-size: 0.8125rem; cursor: pointer; }
 .sy-idea:hover { border-color: var(--accent); }
 .sy-idea.ck { border-style: dashed; }
+/* Dec 15: Cookbook (Plan → Cookbook): recipes from public/recipes.json, missing items → grocery, pick a night → dinner */
+.ck-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin: 2px 2px 10px; }
+.ck-head h2 { margin: 0; font-size: 1.25rem; }
+.ck-filters { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; margin-bottom: 12px; }
+.ck-filters::-webkit-scrollbar { display: none; }
+.ck-chip { flex: 0 0 auto; min-height: 36px; padding: 0 14px; border: 1px solid var(--border); border-radius: 999px; background: var(--card); color: var(--body); font: inherit; font-size: 0.875rem; cursor: pointer; }
+.ck-chip.on { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.ck-list { display: grid; gap: 8px; }
+.ck-card { display: block; width: 100%; text-align: left; padding: 14px 16px; border: 1px solid var(--border); border-radius: 14px; background: var(--card); color: var(--text); font: inherit; cursor: pointer; }
+.ck-card b { display: block; font-size: 1rem; }
+.ck-card .muted { font-size: 0.8125rem; }
+.ck-card.pending { opacity: .7; border-style: dashed; }
+.ck-tag { display: inline-block; margin: 6px 6px 0 0; padding: 2px 8px; border-radius: 999px; background: var(--soft); font-size: 0.75rem; color: var(--muted); }
+.ck-tag.on { background: var(--accent); color: var(--on-accent); }
+.ck-back { min-height: 44px; border: 0; background: none; color: var(--accent); font: inherit; font-weight: 600; padding: 0 2px; cursor: pointer; }
+.ck-note { padding: 10px 12px; border-radius: 10px; background: var(--soft); font-size: 0.875rem; margin: 8px 0; }
+.ck-days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
+.ck-day { min-height: 56px; padding: 4px 2px; border: 1px solid var(--border); border-radius: 10px; background: var(--card); color: var(--body); font: inherit; font-size: 0.75rem; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; overflow: hidden; }
+.ck-day b { font-size: 0.875rem; }
+.ck-day i { font-style: normal; font-size: 0.625rem; color: var(--muted); max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ck-day.on { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.ck-day.on i { color: var(--on-accent); }
+.ck-grp { margin: 12px 0 4px; font-size: 0.75rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+.ck-ing { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 44px; padding: 6px 4px; border: 0; border-bottom: 1px solid var(--border); background: none; color: var(--body); font: inherit; font-size: 0.9375rem; text-align: left; cursor: pointer; }
+.ck-ing .bx { flex: 0 0 22px; height: 22px; border: 2px solid var(--border); border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 0.8125rem; }
+.ck-ing.need .bx { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.ck-ing.staple { color: var(--muted); }
+.ck-add { position: sticky; bottom: calc(84px + env(safe-area-inset-bottom)); display: flex; gap: 8px; align-items: center; padding: 10px; margin-top: 10px; border-radius: 14px; background: var(--card); border: 1px solid var(--border); box-shadow: 0 4px 14px rgba(0,0,0,.08); z-index: 2; }
+.ck-add select { min-height: 44px; font-size: 1rem; border-radius: 10px; border: 1px solid var(--border); background: var(--card); color: var(--body); padding: 0 8px; max-width: 42%; }
+.ck-add .btn-add { flex: 1; margin: 0; min-height: 44px; }
+.ck-steps { padding-left: 22px; margin: 6px 0 0; }
+.ck-steps li { margin: 0 0 10px; line-height: 1.45; }
 .sy-idea-more { min-height: 32px; min-width: 32px; padding: 0 8px; border: 0; background: none; color: var(--muted); font: inherit; font-size: 0.9rem; cursor: pointer; }
 
 /* Plan Week: empty dinner nights show a small + Dinner until tapped */
@@ -1593,6 +1625,7 @@ body.art-lock { overflow: hidden; }
     <div class="rit-modes" role="tablist" aria-label="Plan">
       <button class="rit-mode" role="tab" data-act="ritual" data-mode="day"><b>Today</b></button>
       <button class="rit-mode" role="tab" data-act="ritual" data-mode="week"><b>Week</b></button>
+      <button class="rit-mode" role="tab" data-act="ritual" data-mode="cook"><b>Cookbook</b></button>
       <button class="rit-mode" role="tab" data-act="ritual" data-mode="tax"><b>Tax</b></button>
       <button class="rit-mode" role="tab" data-act="ritual" data-mode="road" aria-label="Mom Mastery Road"><b>Mastery Road</b></button>
       <button class="rit-mode" role="tab" data-act="ritual" data-mode="journal"><b>2027 Journal</b></button>
@@ -1604,7 +1637,7 @@ body.art-lock { overflow: hidden; }
     <div id="ritualWeek" class="rit-panel">
     <div class="wkt-head">
       <div><span class="eyebrow">Plan · Week</span><h2 class="wkt-title" id="wkTitle"></h2></div>
-      <div class="wkt-acts"><button class="btn-secondary" data-act="fridge">Fridge sheet</button></div>
+      <div class="wkt-acts"><button class="btn-secondary" data-act="ritual" data-mode="cook">Cookbook</button><button class="btn-secondary" data-act="fridge">Fridge sheet</button></div>
     </div>
     <div id="wkSummary"></div>
     <div class="card energy-card">
@@ -1641,6 +1674,7 @@ body.art-lock { overflow: hidden; }
     </details>
       <details id="checkinPanel" class="rit-more"><summary>Weekly check-in</summary><div id="syncView"></div><div id="resetView" class="sy-reset"></div></details>
     </div>
+    <div id="ritualCook" class="rit-panel" hidden><div id="cookView"></div></div>
     <div id="ritualTax" class="rit-panel"><iframe src="/tax.html" title="Tax tracker" style="display:block;width:100%;height:78vh;min-height:560px;border:0;border-radius:12px;background:var(--bg)"></iframe></div>
     <div id="ritualRoad" class="rit-panel"><iframe src="/road.html" title="Mom Mastery Road" loading="lazy" style="display:block;width:100%;height:78vh;min-height:560px;border:0;border-radius:12px;background:var(--bg)"></iframe></div>
     <div id="ritualJournal" class="rit-panel" hidden><iframe id="journalFrame" data-src="/journal.html" title="2027 Journal" style="display:block;width:100%;height:78vh;min-height:560px;border:0;border-radius:12px;background:var(--bg)"></iframe></div>
@@ -7578,11 +7612,13 @@ Rules:
   const mealLines = k => String((meta().mealItems || {})[k] || '').split(/\n/).map(x => x.trim()).filter(Boolean);
   function mealRow(d, wk) {
     const name = (wk.meals || {})[d], k = mealKey(name); if (!k) return '';
+    const rc = cookFind(name), rcBtn = rc ? `<button class="mini" data-act="ck-open" data-id="${esc(rc.id)}">Recipe</button>` : '';
+    if (rc && ui.mealEdit !== d && !mealLines(k).length) return `<div class="sy-mealrow">${rcBtn}</div>`;
     if (ui.mealEdit === d) return `<div class="sy-mealrow"><textarea id="mi-${d}" aria-label="Ingredients for ${esc(name)}" placeholder="One per line. Add the store if you like: rice at Costco">${esc((meta().mealItems || {})[k] || '')}</textarea>
       <button class="mini primary" data-act="meal-save" data-d="${d}">Save ingredients</button><button class="mini" data-act="meal-cancel">Cancel</button></div>`;
     const lines = mealLines(k), added = (wk.mealAdded || {})[d] === k;
     if (!lines.length) return `<div class="sy-mealrow"><button class="mini" data-act="meal-edit" data-d="${d}">Save ingredients for ${esc(name)}</button></div>`;
-    return `<div class="sy-mealrow"><button class="mini ${added ? '' : 'primary'}" data-act="meal-add" data-d="${d}" ${added ? 'disabled' : ''}>${added ? 'On your grocery lists' : `Add ${lines.length} ingredient${lines.length === 1 ? '' : 's'} to grocery`}</button><button class="mini" data-act="meal-edit" data-d="${d}">Edit</button></div>`;
+    return `<div class="sy-mealrow"><button class="mini ${added ? '' : 'primary'}" data-act="meal-add" data-d="${d}" ${added ? 'disabled' : ''}>${added ? 'On your grocery lists' : `Add ${lines.length} ingredient${lines.length === 1 ? '' : 's'} to grocery`}</button><button class="mini" data-act="meal-edit" data-d="${d}">Edit</button>${rcBtn}</div>`;
   }
   // Dinner ideas: under an empty Dinner box, a few past dinners she hasn't had in the last week, longest ago first,
   // so the week switches things up. Read from the dinner log and the Plan's saved dinners; takeout and leftovers skipped.
@@ -7615,6 +7651,72 @@ Rules:
     const n = Math.min(3, pool.length), start = ((i + ideaShift) * n) % pool.length, pick = [];
     for (let j = 0; j < n; j++) pick.push(pool[(start + j) % pool.length]);
     return `<div class="sy-ideas"><span class="sy-ideas-h">Ideas</span>${pick.map(x => `<button type="button" class="sy-idea${x.book ? ' ck' : ''}" data-act="dn-idea" data-d="${d}" data-n="${esc(x.name)}"${x.book ? ' title="From the cookbook"' : ''}>${esc(x.name)}</button>`).join('')}${pool.length > n ? '<button type="button" class="sy-idea-more" data-act="dn-more" aria-label="Show other ideas">↻</button>' : ''}</div>`;
+  }
+  // ---------- cookbook (Plan → Cookbook) ----------
+  // Recipes live in public/recipes.json (added from her screenshots). Tap a recipe: tick what you're missing → grocery;
+  // tap a night → that night's dinner (same path as Week's dinner box, so the dinner log and fridge sheet agree).
+  let cookBook = null, cookLoading = false;
+  function cookLoad() {
+    if (cookBook || cookLoading) return; cookLoading = true;
+    fetch('/recipes.json', { cache: 'no-store' }).then(r => r.ok ? r.json() : null).then(j => { cookBook = (j && Array.isArray(j.recipes)) ? j.recipes : []; cookLoading = false; render(); })
+      .catch(() => { cookBook = []; cookLoading = false; render(); });
+  }
+  const cookFind = name => { if (!cookBook) cookLoad(); const k = mealKey(name); return k && cookBook ? cookBook.find(r => !r.pending && mealKey(r.title) === k) : null; };
+  const COOK_KINDS = [['all', 'All'], ['main', 'Dinners'], ['side', 'Sides'], ['breakfast', 'Breakfast'], ['appetizer', 'Appetizers']];
+  function cookWeek() { const mon = syncWeekStart(); return Array.from({ length: 7 }, (_, i) => addDays(mon, i)); }
+  function cookMade(title) {   // how many times it's in the dinner log
+    const doc = dinnerDoc || {}, k = mealKey(title), ids = new Set((doc.dishes || []).filter(x => mealKey(x.name) === k).map(x => x.id));
+    return (doc.log || []).filter(e => ids.has(e.dishId)).length;
+  }
+  function cookNights(title) {
+    const k = mealKey(title);
+    return cookWeek().filter(d => mealKey((syncWeekOf(mondayOf(d)).meals || {})[d]) === k);
+  }
+  const wdShort = d => parseYmd(d).toLocaleDateString('en-US', { weekday: 'short' });
+  function renderCook() {
+    const el = $('cookView'); if (!el) return;
+    if (!cookBook) { cookLoad(); el.innerHTML = stateHtml ? stateHtml('loading', 'Loading recipes…') : '<div class="empty">Loading recipes…</div>'; return; }
+    const r = ui.cookOpen && cookBook.find(x => x.id === ui.cookOpen);
+    el.innerHTML = r ? cookDetail(r) : cookListHtml();
+  }
+  function cookListHtml() {
+    const f = ui.cookKind || 'all', ready = cookBook.filter(r => !r.pending), pend = cookBook.filter(r => r.pending);
+    const shown = ready.filter(r => f === 'all' || r.kind === f);
+    const card = r => {
+      const nights = r.pending ? [] : cookNights(r.title), made = r.pending ? 0 : cookMade(r.title);
+      return `<button class="ck-card${r.pending ? ' pending' : ''}" data-act="ck-open" data-id="${esc(r.id)}"><b>${esc(r.title)}</b>
+        <span class="muted">${esc([r.serves && 'Serves ' + r.serves, r.time].filter(Boolean).join(' · ') || (r.pending ? 'Waiting for pages' : ''))}</span><br>
+        ${nights.map(d => `<span class="ck-tag on">${esc(wdShort(d))}</span>`).join('')}${made ? `<span class="ck-tag">Made ${made}×</span>` : ''}${r.swap ? '<span class="ck-tag">No pork</span>' : ''}</button>`;
+    };
+    return `<div class="ck-head"><h2>Cookbook</h2><span class="muted">${ready.length} recipes</span></div>
+      <div class="ck-filters" role="group" aria-label="Filter recipes">${COOK_KINDS.map(([k, l]) => `<button class="ck-chip${f === k ? ' on' : ''}" data-act="ck-kind" data-k="${k}">${l}</button>`).join('')}</div>
+      <div class="ck-list">${shown.length ? shown.map(card).join('') : '<div class="empty">No recipes here yet.</div>'}</div>
+      ${pend.length ? `<p class="ck-grp">Waiting for pages</p><div class="ck-list">${pend.map(card).join('')}</div>` : ''}
+      <p class="muted" style="margin-top:14px">Send Claude screenshots of a recipe to add it here.</p>`;
+  }
+  function cookNeedSet(id) { ui.cookNeed = ui.cookNeed || {}; return new Set(ui.cookNeed[id] || []); }
+  function cookDetail(r) {
+    const need = cookNeedSet(r.id), st = stores(), pick = st.includes(ui.cookStore) ? ui.cookStore : st[0];
+    const nights = new Set(cookNights(r.title));
+    const days = r.pending ? '' : `<div class="card"><h2><span>Cook it on</span><span class="muted">week of ${esc(shortDay(syncWeekStart()))}</span></h2>
+      <div class="ck-days">${cookWeek().map(d => { const cur = (syncWeekOf(mondayOf(d)).meals || {})[d] || ''; const on = nights.has(d);
+        return `<button class="ck-day${on ? ' on' : ''}" data-act="ck-day" data-id="${esc(r.id)}" data-d="${d}" aria-pressed="${on}" aria-label="${esc(wdShort(d))}${cur ? ', now ' + esc(cur) : ''}"><b>${esc(wdShort(d))}</b><i>${on ? '✓' : esc(cur || '·')}</i></button>`; }).join('')}</div>
+      <p class="muted" style="margin:8px 0 0;font-size:.8125rem">Tap a night to make it dinner. Tap again to clear.</p></div>`;
+    let idx = 0;
+    const groups = (r.groups || []).map((g, gi) => `${g.name ? `<p class="ck-grp">${esc(g.name)}</p>` : ''}${(g.items || []).map((it, ii) => {
+      const key = gi + '-' + ii, on = need.has(key); idx++;
+      return `<button class="ck-ing${on ? ' need' : ''}${it.staple ? ' staple' : ''}" data-act="ck-need" data-id="${esc(r.id)}" data-k="${key}" aria-pressed="${on}"><span class="bx">${on ? '✓' : ''}</span><span>${esc(it.t)}</span></button>`; }).join('')}`).join('');
+    const n = new Set([...need].map(k => { const [a, b] = k.split('-').map(Number); const it = ((r.groups || [])[a] || {}).items; return it && it[b] ? norm(it[b].g || it[b].t) : null; }).filter(Boolean)).size;
+    return `<button class="ck-back" data-act="ck-back">‹ Cookbook</button>
+      <div class="ck-head"><h2>${esc(r.title)}</h2></div>
+      <p class="muted" style="margin:0 2px 6px">${esc([r.serves && 'Serves ' + r.serves, r.time].filter(Boolean).join(' · '))}</p>
+      ${r.blurb ? `<p style="margin:0 2px 8px">${esc(r.blurb)}</p>` : ''}
+      ${r.swap ? `<div class="ck-note">${esc(r.swap)}</div>` : ''}${r.gap ? `<div class="ck-note">${esc(r.gap)}</div>` : ''}
+      ${days}
+      ${r.groups ? `<div class="card"><h2><span>Ingredients</span><span class="muted">tick what you're missing</span></h2>${groups}
+        <div class="ck-add"><select id="ckStore" aria-label="Store">${st.map(x => `<option${x === pick ? ' selected' : ''}>${esc(x)}</option>`).join('')}</select>
+        <button class="btn-add" data-act="ck-grocery" data-id="${esc(r.id)}" ${n ? '' : 'disabled'}>${n ? `Add ${n} to grocery` : 'Tick what you need'}</button></div></div>` : ''}
+      ${r.steps ? `<div class="card"><h2>Steps</h2><ol class="ck-steps">${r.steps.map(x => `<li>${esc(x)}</li>`).join('')}</ol></div>` : ''}`;
   }
   function saveSync(mon, patch) {
     const all = Object.assign({}, syncAll()); all[mon] = Object.assign(syncWeekOf(mon), patch);
@@ -8256,7 +8358,8 @@ Rules:
     const wrap = $('sub-plan'); if (!wrap) return;
     const mode = ritualMode(), tab = mode === 'evening' || mode === 'meals' ? 'day' : mode === 'month' ? 'tax' : mode;   // wrap-up lives inside Today; a saved 'month' is now Tax; dinners moved to the Recap
     document.querySelectorAll('.rit-mode').forEach(b => { const on = b.dataset.mode === tab; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); });
-    $('ritualDay').hidden = tab !== 'day'; $('ritualWeek').hidden = tab !== 'week'; $('ritualTax').hidden = tab !== 'tax'; $('ritualRoad').hidden = tab !== 'road'; $('ritualJournal').hidden = tab !== 'journal';
+    $('ritualDay').hidden = tab !== 'day'; $('ritualWeek').hidden = tab !== 'week'; $('ritualTax').hidden = tab !== 'tax'; $('ritualRoad').hidden = tab !== 'road'; $('ritualJournal').hidden = tab !== 'journal'; $('ritualCook').hidden = tab !== 'cook';
+    if (tab === 'cook') renderCook();
     if (tab === 'journal') { const jf = $('journalFrame'); if (jf && !jf.getAttribute('src')) jf.setAttribute('src', jf.dataset.src); }   // load the journal only when it is opened
     if (!(ui.tab === 'schedule' && ui.sub === 'plan')) { $('ritualEve').innerHTML = ''; return; }   // keeps ids unique while hidden
     // Wrap-up opens itself in the evening, and the check-in opens when you pick Week; otherwise the user's own toggle sticks.
@@ -8374,6 +8477,7 @@ Rules:
     [/^(sick|kid sick|sick day|.* (is )?sick)$/, 'Sick day', 'Back-up care, notes, symptom log', () => { ui.tab = 'home'; saveUi(); closeCmd(); sickStart(); }],
     [/^(email|mail|inbox|gmail)$/, 'Email', 'Unread from the last day', () => openFold('inbox', 'gmailList')],
     [/^(school( radar)?|school email)$/, 'School radar', 'From school emails', () => openFold('school', 'schoolBox')],
+    [/^(cookbook|recipes?)$/, 'Cookbook', 'Your recipes, missing items to grocery', () => { ui.tab = 'schedule'; ui.sub = 'plan'; ui.ritual = 'cook'; ui.ritualAt = Date.now(); ui.cookOpen = null; saveUi(); closeCmd(); render(); }],
     [/^((mom )?mastery road|road|balance|2027( plan)?|game plan|quests?)$/, 'Mom Mastery Road', 'Balance, quests and hours for 2027', () => { ui.tab = 'schedule'; ui.sub = 'plan'; ui.ritual = 'road'; ui.ritualAt = Date.now(); saveUi(); closeCmd(); render(); }],
     [/^(read (today|the day)( aloud)?|arabic day|teta)$/, 'Read today aloud', 'In Arabic, for the boys', () => { closeCmd(); readDayAloud(); }],
     [/^(life admin|admin|taxes?|deadlines?)$/, 'Life admin', 'Yearly deadlines', () => openFold('admin', 'adminBox')],
@@ -8687,6 +8791,24 @@ Rules:
           saveSync(mon, { mealAdded: Object.assign({}, wk.mealAdded, { [d]: k }) }); render();
           toast(n ? `${n} added to your grocery lists.` : 'Already on your grocery lists.'); break; }
         case 'dn-more': ideaShift++; render(); break;
+        case 'ck-kind': ui.cookKind = el.dataset.k; saveUi(); render(); break;
+        case 'ck-open': ui.tab = 'schedule'; ui.sub = 'plan'; ui.ritual = 'cook'; ui.ritualAt = Date.now(); ui.cookOpen = el.dataset.id; saveUi(); render(); window.scrollTo({ top: 0 }); break;
+        case 'ck-back': ui.cookOpen = null; saveUi(); render(); break;
+        case 'ck-need': { const id = el.dataset.id, s2 = cookNeedSet(id), k = el.dataset.k; s2.has(k) ? s2.delete(k) : s2.add(k);
+          ui.cookNeed[id] = [...s2]; saveUi(); renderCook(); break; }
+        case 'ck-grocery': { const r = (cookBook || []).find(x => x.id === el.dataset.id); if (!r) break;
+          const store = ($('ckStore') || {}).value || stores()[0], seen = new Set(); let n = 0;
+          cookNeedSet(r.id).forEach(k => { const [a, b] = k.split('-').map(Number), it = (((r.groups || [])[a] || {}).items || [])[b]; if (!it) return;
+            const g = it.g || it.t; if (seen.has(norm(g))) return; seen.add(norm(g)); n += addGrocery(g, store) || 0; });
+          ui.cookStore = store; ui.cookNeed[r.id] = []; saveUi(); render();
+          toast(n ? `${n} added to ${store}.` : 'Already on your grocery list.'); break; }
+        case 'ck-day': { const r = (cookBook || []).find(x => x.id === el.dataset.id); if (!r) break;
+          const d = el.dataset.d, mon = mondayOf(d), wk = syncWeekOf(mon), cur = (wk.meals || {})[d] || '', clear = mealKey(cur) === mealKey(r.title);
+          saveSync(mon, { meals: Object.assign({}, wk.meals, { [d]: clear ? '' : r.title }) }); mealLogSet(d, clear ? '' : r.title); render();
+          const day = d === today() ? 'tonight' : parseYmd(d).toLocaleDateString('en-US', { weekday: 'long' });
+          toast(clear ? `Cleared ${day}'s dinner.` : `${r.title} for ${day}${cur ? ` (was ${cur})` : ''}.`, clear ? null : () => {
+            const w = syncWeekOf(mon); saveSync(mon, { meals: Object.assign({}, w.meals, { [d]: cur }) }); mealLogSet(d, cur); render(); });
+          break; }
         case 'dn-open': dnOpen.add(el.dataset.d); render(); break;
         case 'dn-idea': { if (document.activeElement && document.activeElement.blur) document.activeElement.blur();   // so the re-render shows the new dinner, not a half-typed box
           const d = el.dataset.d, name = el.dataset.n, mon = mondayOf(d), wk = syncWeekOf(mon), k = mealKey(name);
