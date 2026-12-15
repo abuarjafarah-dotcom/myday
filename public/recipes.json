@@ -1,5 +1,5 @@
 {
-  "note": "Cookbook tab recipes. Steps are short summaries for cooking at a glance; pork and alcohol are swapped out. staple=true means pantry basics, left unticked unless you tap them.",
+  "note": "Cookbook tab recipes. Steps are short summaries for cooking at a glance; pork and alcohol are swapped out. staple=true means pantry basics, left unticked unless you tap them. Recipes with \"book\": \"hayam\" are from the Mother-in-Law Cookbook (Hayam's), in the book's own wording; \"ar\" is the Arabic name, \"aka\" the other names her dinners use.",
   "recipes": [
     {
       "id": "lemon-rice",
@@ -364,6 +364,599 @@
       "pending": true,
       "blurb": "Hummus, labneh with za'atar, falafel, eggs, tabbouleh, feta, olives, vegetables, fruit and pita.",
       "gap": "Send the pages that list what goes on the board."
+    },
+    {
+      "id": "hayam-eggplant",
+      "title": "Eggplant & Meat",
+      "ar": "باذنجان ولحمة",
+      "kind": "main",
+      "book": "hayam",
+      "groups": [
+        { "items": [
+          { "t": "Fried eggplant", "g": "Eggplant" },
+          { "t": "Peeled tomatoes", "g": "Tomatoes" },
+          { "t": "Fried onion", "g": "Onions" },
+          { "t": "Chickpeas", "g": "Chickpeas" },
+          { "t": "Horn pepper", "g": "Horn peppers" },
+          { "t": "Meat broth", "g": "Meat broth" }
+        ] }
+      ],
+      "steps": [
+        "Simmer the ingredients in the meat broth for 15 minutes."
+      ]
+    },
+    {
+      "id": "hayam-turkey",
+      "title": "Turkey",
+      "ar": "ديك رومي",
+      "kind": "main",
+      "book": "hayam",
+      "groups": [
+        { "items": [
+          { "t": "Turkey", "g": "Turkey" },
+          { "t": "Salt", "g": "Salt", "staple": true },
+          { "t": "Flour", "g": "Flour", "staple": true },
+          { "t": "Vinegar", "g": "Vinegar" },
+          { "t": "Black pepper", "g": "Black pepper", "staple": true },
+          { "t": "Allspice", "g": "Allspice" },
+          { "t": "Cardamom", "g": "Cardamom" },
+          { "t": "Paprika", "g": "Paprika" },
+          { "t": "Ginger", "g": "Ginger" },
+          { "t": "Garlic", "g": "Garlic" },
+          { "t": "Onion", "g": "Onion" },
+          { "t": "Laban", "g": "Laban (yogurt)" },
+          { "t": "Oil", "g": "Oil", "staple": true },
+          { "t": "Carrots", "g": "Carrots" },
+          { "t": "Lemon", "g": "Lemon" }
+        ] }
+      ],
+      "gap": "The book lists ingredients only for this one, no amounts or steps."
+    },
+    {
+      "id": "hayam-cauliflower",
+      "title": "Cauliflower & Meat",
+      "ar": "زهرة ولحمة",
+      "kind": "main",
+      "book": "hayam",
+      "aka": ["Zahra", "Zahra o lahme", "Zahra w lahme", "Zahra wa lahme", "Cauliflower and meat"],
+      "groups": [
+        { "items": [
+          { "t": "Cauliflower", "g": "Cauliflower" },
+          { "t": "Meat", "g": "Meat" }
+        ] }
+      ],
+      "gap": "The book lists just cauliflower and meat for this one, no amounts or steps."
+    },
+    {
+      "id": "hayam-sumagiyya",
+      "title": "Sumagiyya",
+      "ar": "سماقية",
+      "kind": "main",
+      "book": "hayam",
+      "aka": ["Sumaghiyyeh", "Sumagiyyeh"],
+      "groups": [
+        { "items": [
+          { "t": "Pre-cooked meat", "g": "Meat" },
+          { "t": "Swiss chard", "g": "Swiss chard" },
+          { "t": "Sumac", "g": "Sumac" },
+          { "t": "Sautéed onion", "g": "Onions" },
+          { "t": "Garlic", "g": "Garlic" },
+          { "t": "Pepper", "g": "Pepper", "staple": true },
+          { "t": "Meat water", "g": "Meat broth" },
+          { "t": "Flour", "g": "Flour", "staple": true },
+          { "t": "Tahini", "g": "Tahini" },
+          { "t": "Lemon", "g": "Lemon" },
+          { "t": "Salt", "g": "Salt", "staple": true }
+        ] }
+      ],
+      "gap": "The book lists ingredients only for this one, no amounts or steps."
+    },
+    {
+      "id": "hayam-fishtahini",
+      "title": "Fish with Tahini",
+      "ar": "سمك بطحينية",
+      "kind": "main",
+      "book": "hayam",
+      "aka": ["Fish tahini", "Samak bi tahini", "Samak b tahini"],
+      "groups": [
+        { "items": [
+          { "t": "Fish", "g": "Fish" },
+          { "t": "Pepper", "g": "Pepper", "staple": true },
+          { "t": "Garlic", "g": "Garlic" },
+          { "t": "Salt", "g": "Salt", "staple": true },
+          { "t": "Dried coriander", "g": "Dried coriander" },
+          { "t": "Cumin", "g": "Cumin" },
+          { "t": "Lemon", "g": "Lemon" },
+          { "t": "Flour", "g": "Flour", "staple": true },
+          { "t": "Starch", "g": "Cornstarch" },
+          { "t": "Baking powder", "g": "Baking powder" },
+          { "t": "Fried onion rings", "g": "Onions" },
+          { "t": "Tahini", "g": "Tahini" },
+          { "t": "Vinegar", "g": "Vinegar" },
+          { "t": "Water", "g": "Water", "staple": true }
+        ] }
+      ],
+      "steps": [
+        "Marinate the fish with pepper, garlic and salt for 2 hours.",
+        "Add dried coriander, cumin and lemon.",
+        "Coat with flour, starch and baking powder.",
+        "Fry the onion rings.",
+        "Blend tahini, vinegar, salt and a cup of water; pour over the fish.",
+        "Bake everything for 30 minutes."
+      ]
+    },
+    {
+      "id": "hayam-friedfish",
+      "title": "Fried Fish with Rice",
+      "ar": "سمك مقلي مع رز",
+      "kind": "main",
+      "book": "hayam",
+      "aka": ["Fried fish"],
+      "groups": [
+        { "items": [
+          { "t": "Fish", "g": "Fish" },
+          { "t": "Cumin", "g": "Cumin" },
+          { "t": "Garlic", "g": "Garlic" },
+          { "t": "Pepper", "g": "Pepper", "staple": true },
+          { "t": "Salt", "g": "Salt", "staple": true },
+          { "t": "Flour", "g": "Flour", "staple": true },
+          { "t": "Onion", "g": "Onion" },
+          { "t": "Fish oil", "g": "Frying oil" },
+          { "t": "Rice", "g": "Rice" },
+          { "t": "Spices", "g": "Spices" },
+          { "t": "Turmeric", "g": "Turmeric" },
+          { "t": "Black pepper", "g": "Black pepper", "staple": true },
+          { "t": "Dried lime", "g": "Dried lime (loomi)" },
+          { "t": "Mixed spice", "g": "Mixed spice" }
+        ] }
+      ],
+      "steps": [
+        "Fry the fish with cumin, garlic, pepper, salt and flour for 30 minutes.",
+        "Sauté the onion in the fish oil and add the rice.",
+        "Season with spices, turmeric, black pepper, dried lime and mixed spice."
+      ]
+    },
+    {
+      "id": "hayam-gazawi",
+      "title": "Gazawi Meat Fatteh with Rice",
+      "ar": "فتة لحمة ورز غزاوية",
+      "kind": "main",
+      "book": "hayam",
+      "aka": ["Gazawi fatteh", "Gazawi fatte", "Fatteh ghazawiyeh"],
+      "gap": "This page in the book is still blank, so there's no recipe text yet. You can still pick it as a night's dinner."
+    },
+    {
+      "id": "hayam-makdous",
+      "title": "Fattet Makdous",
+      "ar": "فتة مكدوس",
+      "kind": "main",
+      "book": "hayam",
+      "aka": ["Fatteh makdous", "Fattet makdoos", "Makdous fatteh"],
+      "groups": [
+        { "items": [
+          { "t": "Bread", "g": "Pita bread" },
+          { "t": "Fried peeled eggplant", "g": "Eggplant" },
+          { "t": "2 peeled tomatoes", "g": "Tomatoes" },
+          { "t": "Onion", "g": "Onion" },
+          { "t": "Garlic", "g": "Garlic" },
+          { "t": "1 tbsp tomato paste", "g": "Tomato paste" },
+          { "t": "Salt", "g": "Salt", "staple": true },
+          { "t": "Pepper", "g": "Pepper", "staple": true },
+          { "t": "Mixed spice", "g": "Mixed spice" },
+          { "t": "Cardamom", "g": "Cardamom" },
+          { "t": "Pomegranate molasses", "g": "Pomegranate molasses" },
+          { "t": "Tahini", "g": "Tahini" },
+          { "t": "Laban", "g": "Laban (yogurt)" },
+          { "t": "Vinegar", "g": "Vinegar" }
+        ] }
+      ],
+      "steps": [
+        "Fry the bread and peeled eggplant.",
+        "Cook the peeled tomatoes with onion, garlic and tomato paste.",
+        "Layer bread, tomato, eggplant and laban.",
+        "Top with tahini sauce (tahini, laban, vinegar, salt, pepper, garlic) and pomegranate molasses."
+      ]
+    },
+    {
+      "id": "hayam-lamb",
+      "title": "Lamb Leg",
+      "ar": "فخذة خروف",
+      "kind": "main",
+      "book": "hayam",
+      "aka": ["Leg of lamb", "Fakhdet kharouf"],
+      "groups": [
+        { "items": [
+          { "t": "Lamb leg", "g": "Lamb leg" },
+          { "t": "Laban (yogurt)", "g": "Laban (yogurt)" },
+          { "t": "2 tbsp oil", "g": "Oil", "staple": true },
+          { "t": "2 tbsp vinegar", "g": "Vinegar" },
+          { "t": "Pepper", "g": "Pepper", "staple": true },
+          { "t": "Ginger", "g": "Ginger" },
+          { "t": "Erfch (spice)", "g": "Erfch (spice)" },
+          { "t": "Salt", "g": "Salt", "staple": true },
+          { "t": "Turmeric", "g": "Turmeric" },
+          { "t": "Garlic", "g": "Garlic" },
+          { "t": "Onion", "g": "Onion" },
+          { "t": "Bay leaf", "g": "Bay leaves" },
+          { "t": "Boiling water", "g": "Boiling water", "staple": true }
+        ] }
+      ],
+      "steps": [
+        "Put garlic inside the meat.",
+        "Cook with onion, erfch, bay leaf and boiling water."
+      ],
+      "gap": "The book page leaves the lamb leg itself and the bay leaf out of the ingredient list; they are added here from the steps. \"Erfch\" is written as on the page (عرقة)."
+    },
+    {
+      "id": "hayam-kofta",
+      "title": "Kofta Bil Khall Wal Tahiniya",
+      "ar": "كفتة بالخل والطحينية",
+      "kind": "main",
+      "book": "hayam",
+      "aka": ["Kofta", "Kofta with tahini", "Kofta bil tahini", "Kofta tahini"],
+      "groups": [
+        { "items": [
+          { "t": "Kofta made from ground beef", "g": "Ground beef" },
+          { "t": "Potatoes", "g": "Potatoes" },
+          { "t": "Tomatoes", "g": "Tomatoes" },
+          { "t": "Tomato paste", "g": "Tomato paste" },
+          { "t": "Tahini", "g": "Tahini" },
+          { "t": "Vinegar", "g": "Vinegar" },
+          { "t": "Water", "g": "Water", "staple": true },
+          { "t": "Salt", "g": "Salt", "staple": true },
+          { "t": "Black pepper", "g": "Black pepper", "staple": true }
+        ] }
+      ],
+      "steps": [
+        "Arrange the kofta with sliced potatoes and tomatoes in a baking dish.",
+        "Make the sauce from tomato paste, tahini, vinegar and water.",
+        "Pour it over the dish and bake until the kofta is cooked through and the potatoes are tender."
+      ]
+    },
+    {
+      "id": "hayam-mahshi",
+      "title": "Mahshi",
+      "ar": "محشي",
+      "kind": "main",
+      "book": "hayam",
+      "aka": ["Mahshi kousa", "Kousa mahshi", "Koosa mahshi", "Kousa"],
+      "groups": [
+        { "items": [
+          { "t": "Zucchini", "g": "Zucchini" },
+          { "t": "Meat", "g": "Ground meat" },
+          { "t": "Onion", "g": "Onion" },
+          { "t": "Half can yogurt", "g": "Yogurt" },
+          { "t": "Egg", "g": "Eggs" },
+          { "t": "Tablespoon cornstarch", "g": "Cornstarch" },
+          { "t": "Hot water", "g": "Hot water", "staple": true },
+          { "t": "Salt", "g": "Salt", "staple": true },
+          { "t": "Black pepper", "g": "Black pepper", "staple": true },
+          { "t": "Garlic", "g": "Garlic" },
+          { "t": "Rice", "g": "Rice" }
+        ] }
+      ],
+      "steps": [
+        "Stuff the zucchini with meat and onion.",
+        "Fry the stuffed zucchini until golden on all sides.",
+        "Make the sauce: yogurt, egg, cornstarch and hot water; boil on the stove with salt and black pepper.",
+        "Fry garlic and rice and add them to the sauce."
+      ]
+    },
+    {
+      "id": "hayam-musakhan",
+      "title": "Palestinian Chicken Musakhan",
+      "ar": "مسخّن دجاج فلسطيني",
+      "kind": "main",
+      "book": "hayam",
+      "aka": ["Musakhan", "Msakhan", "Chicken musakhan"],
+      "groups": [
+        { "items": [
+          { "t": "Chicken", "g": "Chicken" },
+          { "t": "Onion", "g": "Onion" },
+          { "t": "Sumac", "g": "Sumac" },
+          { "t": "Olive oil", "g": "Olive oil" },
+          { "t": "Allspice", "g": "Allspice" },
+          { "t": "Cinnamon", "g": "Cinnamon" },
+          { "t": "Salt", "g": "Salt", "staple": true },
+          { "t": "Black pepper", "g": "Black pepper", "staple": true },
+          { "t": "Taboon bread", "g": "Taboon bread" },
+          { "t": "Pine nuts", "g": "Pine nuts" },
+          { "t": "Almonds", "g": "Almonds" },
+          { "t": "Parsley", "g": "Parsley" },
+          { "t": "Pomegranate seeds", "g": "Pomegranate seeds" },
+          { "t": "Lemon", "g": "Lemon" }
+        ] }
+      ],
+      "gap": "The book has the ingredients for this one but no written steps."
+    },
+    {
+      "id": "hayam-maftoul",
+      "title": "Maftoul",
+      "ar": "مفتول",
+      "kind": "main",
+      "book": "hayam",
+      "aka": ["Maftool"],
+      "gap": "This page in the book is still blank, so there's no recipe text yet. You can still pick it as a night's dinner."
+    },
+    {
+      "id": "hayam-maqluba",
+      "title": "Maqluba",
+      "ar": "مقلوبة",
+      "kind": "main",
+      "book": "hayam",
+      "aka": ["Makloube", "Maqloube", "Maqlouba", "Maklouba", "Makloubeh"],
+      "groups": [
+        { "items": [
+          { "t": "Eggplant", "g": "Eggplant" },
+          { "t": "Tomato", "g": "Tomato" },
+          { "t": "Fried onion", "g": "Onions" },
+          { "t": "Meat cooked with whole spices", "g": "Meat" },
+          { "t": "Egyptian rice", "g": "Egyptian rice (short grain)" },
+          { "t": "Turmeric", "g": "Turmeric" },
+          { "t": "Seven spice", "g": "Seven spice" },
+          { "t": "Salt", "g": "Salt", "staple": true },
+          { "t": "Cinnamon", "g": "Cinnamon" },
+          { "t": "Black pepper", "g": "Black pepper", "staple": true }
+        ] }
+      ],
+      "gap": "The book lists ingredients only for this one, no amounts or steps."
+    },
+    {
+      "id": "hayam-malfouf",
+      "title": "Malfouf",
+      "ar": "ملفوف",
+      "kind": "main",
+      "book": "hayam",
+      "aka": ["Stuffed cabbage", "Malfouf mahshi"],
+      "groups": [
+        { "items": [
+          { "t": "Cabbage", "g": "Cabbage" },
+          { "t": "Rice", "g": "Rice" },
+          { "t": "Cilantro", "g": "Cilantro" },
+          { "t": "Dill", "g": "Dill" },
+          { "t": "Ground meat", "g": "Ground meat" },
+          { "t": "Tomato", "g": "Tomato" },
+          { "t": "Onion", "g": "Onion" },
+          { "t": "Garlic", "g": "Garlic" },
+          { "t": "Cumin", "g": "Cumin" },
+          { "t": "Lemon", "g": "Lemon" }
+        ] }
+      ],
+      "gap": "The book lists ingredients only for this one, no amounts or steps."
+    },
+    {
+      "id": "hayam-halisba",
+      "title": "Hal Isba'",
+      "ar": "حل أصبع",
+      "kind": "appetizer",
+      "book": "hayam",
+      "aka": ["Hal isba", "Hal esba"],
+      "groups": [
+        { "items": [
+          { "t": "Caramelized onion", "g": "Onions" },
+          { "t": "Salt", "g": "Salt", "staple": true },
+          { "t": "Pepper", "g": "Pepper", "staple": true },
+          { "t": "Eggs", "g": "Eggs" },
+          { "t": "Torn bread", "g": "Pita bread" },
+          { "t": "Vermicelli", "g": "Vermicelli" }
+        ] }
+      ],
+      "steps": [
+        "Caramelize the onion.",
+        "Season with salt and pepper.",
+        "Drop the eggs into water.",
+        "Serve over torn bread and vermicelli."
+      ]
+    },
+    {
+      "id": "hayam-qalayet",
+      "title": "Qalayet Bandora",
+      "ar": "قلاية بندورة",
+      "kind": "appetizer",
+      "book": "hayam",
+      "aka": ["Galayet bandora", "Qalayet banadora", "Galayah"],
+      "groups": [
+        { "items": [
+          { "t": "Small onions", "g": "Small onions" },
+          { "t": "Peeled tomatoes", "g": "Tomatoes" },
+          { "t": "Garlic", "g": "Garlic" },
+          { "t": "Pepper", "g": "Pepper", "staple": true }
+        ] }
+      ],
+      "gap": "The book lists ingredients only for this one, no amounts or steps."
+    },
+    {
+      "id": "hayam-yalanji",
+      "title": "Yalanji",
+      "ar": "يلنجي",
+      "kind": "appetizer",
+      "book": "hayam",
+      "aka": ["Yalanji grape leaves"],
+      "groups": [
+        { "items": [
+          { "t": "Tomato", "g": "Tomato" },
+          { "t": "Cinnamon", "g": "Cinnamon" },
+          { "t": "Allspice", "g": "Allspice" },
+          { "t": "Salt", "g": "Salt", "staple": true },
+          { "t": "Black pepper", "g": "Black pepper", "staple": true },
+          { "t": "Rice", "g": "Rice" },
+          { "t": "Parsley", "g": "Parsley" },
+          { "t": "Onion", "g": "Onion" }
+        ] }
+      ],
+      "gap": "The book lists ingredients only for this one, no amounts or steps."
+    },
+    {
+      "id": "hayam-arayes",
+      "title": "Arayes",
+      "ar": "عرايس",
+      "kind": "appetizer",
+      "book": "hayam",
+      "aka": ["Arayis"],
+      "groups": [
+        { "items": [
+          { "t": "Pita bread", "g": "Pita bread" },
+          { "t": "Ground beef", "g": "Ground beef" },
+          { "t": "Onion", "g": "Onion" },
+          { "t": "Tomato", "g": "Tomato" },
+          { "t": "Parsley", "g": "Parsley" },
+          { "t": "Olive oil", "g": "Olive oil" },
+          { "t": "Salt", "g": "Salt", "staple": true },
+          { "t": "Black pepper", "g": "Black pepper", "staple": true },
+          { "t": "Allspice", "g": "Allspice" }
+        ] }
+      ],
+      "gap": "The book lists ingredients only for this one, no amounts or steps."
+    },
+    {
+      "id": "hayam-laban",
+      "title": "Homemade Laban",
+      "ar": "لبن",
+      "kind": "appetizer",
+      "book": "hayam",
+      "aka": ["Laban", "Homemade yogurt"],
+      "groups": [
+        { "items": [
+          { "t": "Milk", "g": "Milk" },
+          { "t": "Boiled water", "g": "Boiled water" },
+          { "t": "Powdered milk", "g": "Powdered milk" },
+          { "t": "Laban starter (yogurt)", "g": "Plain yogurt" }
+        ] }
+      ],
+      "steps": [
+        "Fill an empty yogurt container with milk.",
+        "Add boiled milk and powdered milk, then the yogurt starter.",
+        "Place in a warm oven and leave overnight."
+      ]
+    },
+    {
+      "id": "hayam-honeycomb",
+      "title": "Honeycomb Dough",
+      "ar": "عجينة خلية النحل",
+      "kind": "appetizer",
+      "book": "hayam",
+      "aka": ["Khaliat nahl", "Honeycomb bread"],
+      "groups": [
+        { "items": [
+          { "t": "Flour", "g": "Flour", "staple": true },
+          { "t": "¾ cup warm milk", "g": "Milk" },
+          { "t": "Sugar", "g": "Sugar", "staple": true },
+          { "t": "Yeast", "g": "Yeast" },
+          { "t": "Egg yolk", "g": "Eggs" },
+          { "t": "Mazola oil", "g": "Corn oil" }
+        ] }
+      ],
+      "gap": "The book lists ingredients only for this one, no amounts or steps."
+    },
+    {
+      "id": "hayam-anise",
+      "title": "Anise Biscuit",
+      "ar": "بسكوت اليانسون",
+      "kind": "sweet",
+      "book": "hayam",
+      "aka": ["Anise biscuits", "Kaak yansoon"],
+      "groups": [
+        { "items": [
+          { "t": "Anise seeds", "g": "Anise seeds" },
+          { "t": "Powdered sugar", "g": "Powdered sugar" },
+          { "t": "Eggs", "g": "Eggs" },
+          { "t": "Corn oil", "g": "Corn oil" },
+          { "t": "Flour", "g": "Flour", "staple": true },
+          { "t": "Baking powder", "g": "Baking powder" }
+        ] }
+      ],
+      "steps": [
+        "Whisk the eggs and sugar.",
+        "Add the oil, flour, baking powder and anise.",
+        "Spread on a tray and bake at 180°C (350°F) for 30 minutes.",
+        "Cut and turn."
+      ]
+    },
+    {
+      "id": "hayam-namoura",
+      "title": "Namoura",
+      "ar": "نمورة ماما مدهون",
+      "kind": "sweet",
+      "book": "hayam",
+      "aka": ["Namoura Mama Madhoun", "Basbousa", "Hareeseh"],
+      "groups": [
+        { "items": [
+          { "t": "1 cup laban rayeb", "g": "Laban rayeb (yogurt)" },
+          { "t": "1/3 cup sugar", "g": "Sugar", "staple": true },
+          { "t": "1/2 tsp baking soda", "g": "Baking soda", "staple": true },
+          { "t": "1 cup coarse semolina", "g": "Coarse semolina" },
+          { "t": "Ghee for the tray", "g": "Ghee" },
+          { "t": "Almonds", "g": "Almonds" }
+        ] },
+        { "name": "Syrup", "items": [
+          { "t": "1 cup sugar", "g": "Sugar", "staple": true },
+          { "t": "1/2 cup water", "g": "Water", "staple": true },
+          { "t": "1/3 stick butter", "g": "Butter" }
+        ] }
+      ],
+      "steps": [
+        "Mix the laban, sugar and baking soda; let it stand.",
+        "Add the coarse semolina.",
+        "Grease the tray with ghee and heat it in the oven for 15 minutes. Spread the batter, cut it and add the almonds.",
+        "Brown it briefly.",
+        "Boil the sugar and water for the syrup, add the butter, and pour it over the hot namoura."
+      ],
+      "gap": "Mama Madhoun's recipe. The Arabic page says 10 minutes in the oven and ⅓ cup water for the syrup; the English page says 15 minutes and ½ cup."
+    },
+    {
+      "id": "hayam-awameh",
+      "title": "Awameh",
+      "ar": "عوامة",
+      "kind": "sweet",
+      "book": "hayam",
+      "aka": ["Awwameh", "Luqaimat"],
+      "groups": [
+        { "items": [
+          { "t": "Flour", "g": "Flour", "staple": true },
+          { "t": "Yeast", "g": "Yeast" },
+          { "t": "Cornstarch", "g": "Cornstarch" },
+          { "t": "Baking powder", "g": "Baking powder" },
+          { "t": "Warm water", "g": "Warm water", "staple": true }
+        ] }
+      ],
+      "gap": "The book lists ingredients only for this one, no amounts or steps."
+    },
+    {
+      "id": "hayam-qudret",
+      "title": "Qudret Qader",
+      "ar": "قدرة قادر",
+      "kind": "sweet",
+      "book": "hayam",
+      "aka": ["Qudrat qadir", "Kudret kader"],
+      "groups": [
+        { "items": [
+          { "t": "Caramel", "g": "Caramel" },
+          { "t": "Milk", "g": "Milk" },
+          { "t": "Eggs (2)", "g": "Eggs" },
+          { "t": "Vanilla", "g": "Vanilla" },
+          { "t": "Cake base", "g": "Cake base" }
+        ] }
+      ],
+      "gap": "The book lists ingredients only for this one, no amounts or steps."
+    },
+    {
+      "id": "hayam-qatayef",
+      "title": "Qatayef",
+      "ar": "قطايف",
+      "kind": "sweet",
+      "book": "hayam",
+      "aka": ["Atayef", "Katayef"],
+      "groups": [
+        { "items": [
+          { "t": "1½ cups flour", "g": "Flour", "staple": true },
+          { "t": "½ tsp baking powder", "g": "Baking powder" },
+          { "t": "½ tsp yeast", "g": "Yeast" },
+          { "t": "½ cup semolina", "g": "Semolina" },
+          { "t": "1 tbsp sugar", "g": "Sugar", "staple": true },
+          { "t": "1 cup water", "g": "Water", "staple": true }
+        ] }
+      ],
+      "gap": "The book lists ingredients only for this one, no amounts or steps."
     }
   ]
 }

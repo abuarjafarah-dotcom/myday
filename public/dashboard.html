@@ -1219,6 +1219,7 @@ input, select, textarea { font-size: max(16px, 1rem); }
 .ck-card b { display: block; font-size: 1rem; }
 .ck-card .muted { font-size: 0.8125rem; }
 .ck-card.pending { opacity: .7; border-style: dashed; }
+.ck-ar { font-size: 0.875rem; color: var(--muted); font-family: inherit; }
 .ck-tag { display: inline-block; margin: 6px 6px 0 0; padding: 2px 8px; border-radius: 999px; background: var(--soft); font-size: 0.75rem; color: var(--muted); }
 .ck-tag.on { background: var(--accent); color: var(--on-accent); }
 .ck-back { min-height: 44px; border: 0; background: none; color: var(--accent); font: inherit; font-weight: 600; padding: 0 2px; cursor: pointer; }
@@ -7661,16 +7662,22 @@ Rules:
     fetch('/recipes.json', { cache: 'no-store' }).then(r => r.ok ? r.json() : null).then(j => { cookBook = (j && Array.isArray(j.recipes)) ? j.recipes : []; cookLoading = false; render(); })
       .catch(() => { cookBook = []; cookLoading = false; render(); });
   }
-  const cookFind = name => { if (!cookBook) cookLoad(); const k = mealKey(name); return k && cookBook ? cookBook.find(r => !r.pending && mealKey(r.title) === k) : null; };
-  const COOK_KINDS = [['all', 'All'], ['main', 'Dinners'], ['side', 'Sides'], ['breakfast', 'Breakfast'], ['appetizer', 'Appetizers']];
+  // A dinner matches a recipe by its title or one of its other names (aka), e.g. "Makloube" → Maqluba.
+  const cookKeys = r => [r.title].concat(r.aka || []).map(mealKey);
+  const cookFind = name => { if (!cookBook) cookLoad(); const k = mealKey(name); return k && cookBook ? cookBook.find(r => !r.pending && cookKeys(r).includes(k)) : null; };
+  // Dec 15: Hayam's = the Mother-in-Law Cookbook (book: 'hayam' in recipes.json); Sweets for its desserts.
+  const COOK_KINDS = [['all', 'All'], ['hayam', "Hayam's"], ['main', 'Dinners'], ['side', 'Sides'], ['sweet', 'Sweets'], ['breakfast', 'Breakfast'], ['appetizer', 'Appetizers']];
+  // When her dinner log already has this dish under another name ("Makloube"), keep using her name so the log stays one dish.
+  const cookDinnerName = r => { const ks = cookKeys(r), x = ((dinnerDoc || {}).dishes || []).find(x => x && ks.includes(mealKey(x.name))); return x ? x.name : r.title; };
+  const cookArHtml = r => r.ar ? `<span class="ck-ar" lang="ar" dir="rtl">${esc(r.ar)}</span>` : '';
   function cookWeek() { const mon = syncWeekStart(); return Array.from({ length: 7 }, (_, i) => addDays(mon, i)); }
   function cookMade(title) {   // how many times it's in the dinner log
-    const doc = dinnerDoc || {}, k = mealKey(title), ids = new Set((doc.dishes || []).filter(x => mealKey(x.name) === k).map(x => x.id));
+    const doc = dinnerDoc || {}, r = (cookBook || []).find(x => x.title === title), ks = r ? cookKeys(r) : [mealKey(title)], ids = new Set((doc.dishes || []).filter(x => ks.includes(mealKey(x.name))).map(x => x.id));
     return (doc.log || []).filter(e => ids.has(e.dishId)).length;
   }
   function cookNights(title) {
-    const k = mealKey(title);
-    return cookWeek().filter(d => mealKey((syncWeekOf(mondayOf(d)).meals || {})[d]) === k);
+    const r = (cookBook || []).find(x => x.title === title), ks = r ? cookKeys(r) : [mealKey(title)];
+    return cookWeek().filter(d => ks.includes(mealKey((syncWeekOf(mondayOf(d)).meals || {})[d])));
   }
   const wdShort = d => parseYmd(d).toLocaleDateString('en-US', { weekday: 'short' });
   function renderCook() {
@@ -7681,17 +7688,17 @@ Rules:
   }
   function cookListHtml() {
     const f = ui.cookKind || 'all', ready = cookBook.filter(r => !r.pending), pend = cookBook.filter(r => r.pending);
-    const shown = ready.filter(r => f === 'all' || r.kind === f);
+    const shown = ready.filter(r => f === 'all' || r.kind === f || (f === 'hayam' && r.book === 'hayam'));
     const card = r => {
       const nights = r.pending ? [] : cookNights(r.title), made = r.pending ? 0 : cookMade(r.title);
       return `<button class="ck-card${r.pending ? ' pending' : ''}" data-act="ck-open" data-id="${esc(r.id)}"><b>${esc(r.title)}</b>
-        <span class="muted">${esc([r.serves && 'Serves ' + r.serves, r.time].filter(Boolean).join(' · ') || (r.pending ? 'Waiting for pages' : ''))}</span><br>
+        ${(m => m ? `<span class="muted">${esc(m)}</span>` : (r.ar ? cookArHtml(r) : `<span class="muted">${r.pending ? 'Waiting for pages' : ''}</span>`))([r.serves && 'Serves ' + r.serves, r.time].filter(Boolean).join(' · '))}<br>
         ${nights.map(d => `<span class="ck-tag on">${esc(wdShort(d))}</span>`).join('')}${made ? `<span class="ck-tag">Made ${made}×</span>` : ''}${r.swap ? '<span class="ck-tag">No pork</span>' : ''}</button>`;
     };
     return `<div class="ck-head"><h2>Cookbook</h2><span class="muted">${ready.length} recipes</span></div>
       <div class="ck-filters" role="group" aria-label="Filter recipes">${COOK_KINDS.map(([k, l]) => `<button class="ck-chip${f === k ? ' on' : ''}" data-act="ck-kind" data-k="${k}">${l}</button>`).join('')}</div>
       <div class="ck-list">${shown.length ? shown.map(card).join('') : '<div class="empty">No recipes here yet.</div>'}</div>
-      ${pend.length ? `<p class="ck-grp">Waiting for pages</p><div class="ck-list">${pend.map(card).join('')}</div>` : ''}
+      ${(p => p.length ? `<p class="ck-grp">Waiting for pages</p><div class="ck-list">${p.map(card).join('')}</div>` : '')(pend.filter(r => f === 'all' || r.kind === f))}
       <p class="muted" style="margin-top:14px">Send Claude screenshots of a recipe to add it here.</p>`;
   }
   function cookNeedSet(id) { ui.cookNeed = ui.cookNeed || {}; return new Set(ui.cookNeed[id] || []); }
@@ -7708,8 +7715,8 @@ Rules:
       return `<button class="ck-ing${on ? ' need' : ''}${it.staple ? ' staple' : ''}" data-act="ck-need" data-id="${esc(r.id)}" data-k="${key}" aria-pressed="${on}"><span class="bx">${on ? '✓' : ''}</span><span>${esc(it.t)}</span></button>`; }).join('')}`).join('');
     const n = new Set([...need].map(k => { const [a, b] = k.split('-').map(Number); const it = ((r.groups || [])[a] || {}).items; return it && it[b] ? norm(it[b].g || it[b].t) : null; }).filter(Boolean)).size;
     return `<button class="ck-back" data-act="ck-back">‹ Cookbook</button>
-      <div class="ck-head"><h2>${esc(r.title)}</h2></div>
-      <p class="muted" style="margin:0 2px 6px">${esc([r.serves && 'Serves ' + r.serves, r.time].filter(Boolean).join(' · '))}</p>
+      <div class="ck-head"><h2>${esc(r.title)}</h2>${cookArHtml(r)}</div>
+      ${(r.serves || r.time) ? `<p class="muted" style="margin:0 2px 6px">${esc([r.serves && 'Serves ' + r.serves, r.time].filter(Boolean).join(' · '))}</p>` : ''}
       ${r.blurb ? `<p style="margin:0 2px 8px">${esc(r.blurb)}</p>` : ''}
       ${r.swap ? `<div class="ck-note">${esc(r.swap)}</div>` : ''}${r.gap ? `<div class="ck-note">${esc(r.gap)}</div>` : ''}
       ${days}
@@ -8803,10 +8810,10 @@ Rules:
           ui.cookStore = store; ui.cookNeed[r.id] = []; saveUi(); render();
           toast(n ? `${n} added to ${store}.` : 'Already on your grocery list.'); break; }
         case 'ck-day': { const r = (cookBook || []).find(x => x.id === el.dataset.id); if (!r) break;
-          const d = el.dataset.d, mon = mondayOf(d), wk = syncWeekOf(mon), cur = (wk.meals || {})[d] || '', clear = mealKey(cur) === mealKey(r.title);
-          saveSync(mon, { meals: Object.assign({}, wk.meals, { [d]: clear ? '' : r.title }) }); mealLogSet(d, clear ? '' : r.title); render();
+          const d = el.dataset.d, mon = mondayOf(d), wk = syncWeekOf(mon), cur = (wk.meals || {})[d] || '', clear = cookKeys(r).includes(mealKey(cur)), nm = cookDinnerName(r);
+          saveSync(mon, { meals: Object.assign({}, wk.meals, { [d]: clear ? '' : nm }) }); mealLogSet(d, clear ? '' : nm); render();
           const day = d === today() ? 'tonight' : parseYmd(d).toLocaleDateString('en-US', { weekday: 'long' });
-          toast(clear ? `Cleared ${day}'s dinner.` : `${r.title} for ${day}${cur ? ` (was ${cur})` : ''}.`, clear ? null : () => {
+          toast(clear ? `Cleared ${day}'s dinner.` : `${nm} for ${day}${cur ? ` (was ${cur})` : ''}.`, clear ? null : () => {
             const w = syncWeekOf(mon); saveSync(mon, { meals: Object.assign({}, w.meals, { [d]: cur }) }); mealLogSet(d, cur); render(); });
           break; }
         case 'dn-open': dnOpen.add(el.dataset.d); render(); break;
