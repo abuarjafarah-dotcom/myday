@@ -268,3 +268,121 @@ export async function summary(db: Db, owner: string, opts: { fresh?: boolean } =
     return { state: "error" };
   }
 }
+
+// ---------- day-by-day history for the 2027 Journal (sleep and steps per day) ----------
+
+export type DayHealth = { steps?: number | null; sleepMin?: number | null; bed?: string; wake?: string };
+export type History = { state: Summary["state"]; from?: string; to?: string; days?: Record<string, DayHealth>; fetchedAt?: number };
+
+const pad2 = (n: number) => String(n).padStart(2, "0");
+const ymdOf = (d: { year?: number; month?: number; day?: number } | undefined) =>
+  d && d.year && d.month && d.day ? `${d.year}-${pad2(d.month)}-${pad2(d.day)}` : "";
+const addDaysYmd = (s: string, n: number) => {
+  const [y, m, d] = s.split("-").map(Number);
+  return new Date(Date.UTC(y, m - 1, d + n)).toISOString().slice(0, 10);
+};
+const partsOf = (s: string) => { const [year, month, day] = s.split("-").map(Number); return { year, month, day }; };
+
+// A civil time comes back either as "2027-02-11T06:30:00" or as { date: {year,month,day}, time: {hours,minutes} }.
+function civil(v: unknown): { date: string; clock: string } | null {
+  if (!v) return null;
+  if (typeof v === "string") {
+    const m = /^(\d{4}-\d\d-\d\d)(?:[T ](\d\d):(\d\d))?/.exec(v);
+    return m ? { date: m[1], clock: m[2] ? `${m[2]}:${m[3]}` : "" } : null;
+  }
+  if (typeof v === "object") {
+    const o = v as { date?: { year?: number; month?: number; day?: number }; time?: { hours?: number; minutes?: number } };
+    const date = ymdOf(o.date);
+    if (!date) return null;
+    return { date, clock: o.time ? `${pad2(o.time.hours || 0)}:${pad2(o.time.minutes || 0)}` : "" };
+  }
+  return null;
+}
+// UTC timestamp -> her local date and clock.
+function local(iso: unknown): { date: string; clock: string } | null {
+  if (typeof iso !== "string") return null;
+  const t = new Date(iso);
+  if (isNaN(t.getTime())) return null;
+  const f = new Intl.DateTimeFormat("en-CA", { timeZone: TZ, year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).formatToParts(t);
+  const g = (k: string) => f.find(p => p.type === k)?.value || "";
+  return { date: `${g("year")}-${g("month")}-${g("day")}`, clock: `${g("hour")}:${g("minute")}` };
+}
+
+async function stepsByDay(token: string, from: string, to: string) {
+  const zero = { hours: 0, minutes: 0, seconds: 0, nanos: 0 };
+  const d = await call(token, `/dataTypes/steps/dataPoints:dailyRollUp`, {
+    method: "POST",
+    body: JSON.stringify({ range: { start: { date: partsOf(from), time: zero }, end: { date: partsOf(addDaysYmd(to, 1)), time: zero } }, windowSizeDays: 1 }),
+  });
+  const pts: Record<string, unknown>[] = Array.isArray(d.rollupDataPoints) ? d.rollupDataPoints : [];
+  const out: Record<string, number> = {};
+  pts.forEach((p, i) => {
+    const c = civil(p.civilStartTime) || local(p.startTime);
+    const date = c?.date || addDaysYmd(from, i);
+    const v = rollupValue(p);
+    if (v !== null && date >= from && date <= to) out[date] = Math.round(v);
+  });
+  return out;
+}
+
+async function sleepByDay(token: string, from: string, to: string) {
+  const filter = `sleep.interval.civil_end_time >= "${from}" AND sleep.interval.civil_end_time < "${addDaysYmd(to, 1)}"`;
+  const out: Record<string, { sleepMin: number; bed?: string; wake?: string; main: boolean }> = {};
+  let pageToken = "";
+  for (let page = 0; page < 10; page++) {
+    const q = new URLSearchParams({ filter, pageSize: "100" });
+    if (pageToken) q.set("pageToken", pageToken);
+    const d = await call(token, `/dataTypes/sleep/dataPoints:reconcile?${q}`);
+    for (const p of (Array.isArray(d.dataPoints) ? d.dataPoints : []) as { sleep?: Record<string, unknown> }[]) {
+      const s = p.sleep || {};
+      const iv = (s.interval || {}) as Record<string, unknown>;
+      const end = civil(iv.civilEndTime) || local(iv.endTime);
+      const start = civil(iv.civilStartTime) || local(iv.startTime);
+      if (!end) continue;
+      let mins = num((s.summary as Record<string, unknown> | undefined)?.minutesAsleep);
+      if (mins === null && typeof iv.startTime === "string" && typeof iv.endTime === "string") mins = Math.round((Date.parse(iv.endTime) - Date.parse(iv.startTime)) / 60000);
+      if (mins === null) continue;
+      const main = (s.metadata as Record<string, unknown> | undefined)?.mainSleep === true;
+      const cur = out[end.date];
+      if (!cur || (main && !cur.main) || (main === cur.main && mins > cur.sleepMin)) out[end.date] = { sleepMin: mins, bed: start?.clock, wake: end.clock, main };
+    }
+    pageToken = typeof d.nextPageToken === "string" ? d.nextPageToken : "";
+    if (!pageToken) break;
+  }
+  return out;
+}
+
+// One month at a time (from/to inside the same month). A month that ended more than 3 days ago is kept for good;
+// the current month is refreshed after 30 minutes.
+export async function history(db: Db, owner: string, from: string, to: string, opts: { fresh?: boolean } = {}): Promise<History> {
+  if (!clientCreds()) return { state: "setup" };
+  const link = await readLink(db, owner);
+  if (!link) return { state: "disconnected" };
+  const today = todayParts().date;
+  if (to > today) to = today;
+  if (from > to) return { state: "ok", from, to, days: {}, fetchedAt: Date.now() };
+  const id = `hist-${from}-${to}`;
+  const done = addDaysYmd(to, 3) < today;
+  if (!opts.fresh) {
+    const cached = await readDoc<History>(db, owner, id).catch(() => null);
+    if (cached && cached.state === "ok" && (done || (cached.fetchedAt && Date.now() - cached.fetchedAt < 30 * 60 * 1000))) return cached;
+  }
+  try {
+    const token = await accessToken(db, owner, link);
+    const [steps, sleep] = await Promise.all([settle(stepsByDay(token, from, to)), settle(sleepByDay(token, from, to))]);
+    if (!steps.ok && !sleep.ok) throw steps.e;
+    if (!steps.ok) console.error("Fitbit history steps", steps.e);
+    if (!sleep.ok) console.error("Fitbit history sleep", sleep.e);
+    const days: Record<string, DayHealth> = {};
+    if (steps.ok) for (const [d, v] of Object.entries(steps.v)) (days[d] = days[d] || {}).steps = v;
+    if (sleep.ok) for (const [d, v] of Object.entries(sleep.v)) Object.assign((days[d] = days[d] || {}), { sleepMin: v.sleepMin, bed: v.bed, wake: v.wake });
+    const out: History = { state: "ok", from, to, days, fetchedAt: Date.now() };
+    await writeDoc(db, owner, id, out).catch(() => {});
+    return out;
+  } catch (e) {
+    if (e instanceof ReconnectError) return { state: "reconnect" };
+    if (e instanceof StateError) return { state: e.state };
+    console.error("Fitbit history failed", e);
+    return { state: "error" };
+  }
+}

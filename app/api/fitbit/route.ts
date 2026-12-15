@@ -3,7 +3,7 @@ import { randomBytes } from "node:crypto";
 import { authOptions } from "@/lib/auth";
 import { supabaseAdmin } from "@/lib/supabaseAdmin";
 import { whoIs } from "@/lib/household";
-import { authUrl, clientCreds, summary, unlink } from "@/lib/fitbit";
+import { authUrl, clientCreds, history, summary, unlink } from "@/lib/fitbit";
 
 export const dynamic = "force-dynamic";
 
@@ -11,6 +11,7 @@ export const dynamic = "force-dynamic";
 //   GET                    { state, date, steps, sleepMinutes, activeMinutes, fetchedAt }
 //   GET ?fresh=1           same, skipping the 10-minute cache
 //   GET ?action=connect    sends her to Google to allow Fitbit data (then back to /api/fitbit/callback)
+//   GET ?from=YYYY-MM-DD&to=YYYY-MM-DD   sleep and steps per day for the 2027 Journal (one month at most)
 //   POST { op: "disconnect" }
 const noStore = { "Cache-Control": "no-store" };
 
@@ -34,6 +35,13 @@ export async function GET(request: Request) {
     const headers = new Headers({ Location: authUrl(`${url.origin}/api/fitbit/callback`, state, c.email) });
     headers.append("Set-Cookie", `fitbit_state=${state}; Path=/api/fitbit; HttpOnly; Secure; SameSite=Lax; Max-Age=600`);
     return new Response(null, { status: 302, headers });
+  }
+  const from = url.searchParams.get("from") || "", to = url.searchParams.get("to") || "";
+  if (from || to) {
+    const ok = /^\d{4}-\d\d-\d\d$/;
+    if (!ok.test(from) || !ok.test(to) || from > to || from.slice(0, 7) !== to.slice(0, 7)) return Response.json({ error: "bad_range" }, { status: 400 });
+    const h = await history(c.db, c.email, from, to, { fresh: url.searchParams.get("fresh") === "1" });
+    return Response.json(h, { headers: noStore });
   }
   const s = await summary(c.db, c.email, { fresh: url.searchParams.get("fresh") === "1" });
   return Response.json(s, { headers: noStore });

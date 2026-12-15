@@ -1496,6 +1496,7 @@ body.art-lock { overflow: hidden; }
   <div class="home-main">
     <div id="familyBox" class="h-family"></div>
     <div id="timelineBox" class="h-today"></div>
+    <div class="h-today h-journal" style="margin-bottom:12px"><iframe src="/journal.html?view=log" title="Log today" loading="lazy" style="display:block;width:100%;height:360px;border:0;background:transparent"></iframe></div>
     <details class="card h-today ab-add">
       <summary><span>+ Add a timed block</span></summary>
       <div class="ab-body">
@@ -1586,6 +1587,7 @@ body.art-lock { overflow: hidden; }
   <div class="sub-tabs">
     <button class="sub-tab-btn" data-act="sub" data-sub="plan">Plan</button>
     <button class="sub-tab-btn" data-act="sub" data-sub="recap">Recap</button>
+    <button class="sub-tab-btn" data-act="sub" data-sub="journal">2027 Journal</button>
   </div>
   <div id="sub-plan">
     <section class="omar-card" id="omarCard" aria-label="Omar this week" hidden></section>
@@ -1643,6 +1645,7 @@ body.art-lock { overflow: hidden; }
     <div id="ritualRoad" class="rit-panel"><iframe src="/road.html" title="Mom Mastery Road" loading="lazy" style="display:block;width:100%;height:78vh;min-height:560px;border:0;border-radius:12px;background:var(--bg)"></iframe></div>
   </div>
   <div id="sub-recap" class="hidden"><div id="recapView"></div></div>
+  <div id="sub-journal" class="hidden"><iframe id="journalFrame" data-src="/journal.html" title="2027 Journal" style="display:block;width:100%;height:78vh;min-height:560px;border:0;border-radius:12px;background:var(--bg)"></iframe></div>
 </section>
 
 <!-- ======== PROJECTS ======== -->
@@ -1711,7 +1714,7 @@ body.art-lock { overflow: hidden; }
   <div class="cmd-top"><textarea id="cmdInput" rows="1" enterkeyhint="go" autocomplete="off" autocapitalize="sentences" placeholder="Dump anything, or: move swim to Thursday" aria-label="Add, ask or do anything" aria-controls="cmdList"></textarea><button type="button" class="cmd-mic" id="cmdMic" data-act="cmd-mic" aria-pressed="false" aria-label="Brain dump by voice"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2.5" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3.5"/></svg><span id="cmdMicLabel">Voice</span></button><button type="button" class="cmd-x" data-act="cmd-close">Cancel</button></div>
   <div class="cmd-list" id="cmdList" role="listbox"></div>
 </div>
-<footer class="page-foot"><a href="/api/auth/signout?callbackUrl=/">Sign out</a><span class="build" id="buildTag">Version: Nov 14, Mastery Road and calm forecast</span></footer>
+<footer class="page-foot"><a href="/api/auth/signout?callbackUrl=/">Sign out</a><span class="build" id="buildTag">Version: Dec 14, 2027 Journal</span></footer>
 
 <script>
 (() => {
@@ -1781,13 +1784,14 @@ body.art-lock { overflow: hidden; }
   let pending = lsGet(LS.pending, {});           // "kind/id" -> object | null (delete), survives reloads until synced
   let ui = Object.assign({ tab: 'home', sub: 'plan', open: {}, showDone: false, wkView: 'cards', wkDay: 0, energy: 'today' }, lsGet(LS.ui, {}));
   if (['reset', 'sync', 'week', 'today'].includes(ui.sub)) { ui.sub = 'plan'; ui.ritual = 'week'; }   // Week now lives in Plan
-  if (!['plan', 'recap'].includes(ui.sub)) ui.sub = 'plan';
+  if (!['plan', 'recap', 'journal'].includes(ui.sub)) ui.sub = 'plan';
   // Deep link from a store-arrival alert: /dashboard?tab=grocery&store=Costco opens that store's list.
   try {
     const q = new URLSearchParams(location.search);
     if (q.get('open') === 'handoff') { ui.tab = 'schedule'; ui.sub = 'plan'; ui.ritual = 'evening'; ui.ritualAt = Date.now(); ui.handoffOpen = true; ui.hoScroll = true; history.replaceState(null, '', location.pathname); }
     if (q.get('open') === 'wrapup') { ui.tab = 'schedule'; ui.sub = 'plan'; ui.ritual = 'evening'; ui.ritualAt = Date.now(); ui.wrapAsk = Date.now(); history.replaceState(null, '', location.pathname); }
     if (q.get('open') === 'reset' || q.get('open') === 'sync') { ui.tab = 'schedule'; ui.sub = 'plan'; ui.ritual = 'week'; ui.ritualAt = Date.now(); history.replaceState(null, '', location.pathname); }
+    if (q.get('open') === 'journal') { ui.tab = 'schedule'; ui.sub = 'journal'; history.replaceState(null, '', location.pathname); }
     if (q.get('open') === 'road') { ui.tab = 'schedule'; ui.sub = 'plan'; ui.ritual = 'road'; ui.ritualAt = Date.now(); history.replaceState(null, '', location.pathname); }
     if (q.get('open') === 'plan') { ui.tab = 'schedule'; ui.sub = 'plan'; ui.ritual = null; history.replaceState(null, '', location.pathname); }
     if (q.get('open') === 'cmd') { ui.cmdOnLoad = true; history.replaceState(null, '', location.pathname); }
@@ -2689,12 +2693,14 @@ body.art-lock { overflow: hidden; }
   }
   function renderTabs() {
     if (['reset', 'sync', 'week', 'today'].includes(ui.sub)) { ui.sub = 'plan'; ui.ritual = 'week'; }   // Week now lives in Plan
-    if (!['plan', 'recap'].includes(ui.sub)) ui.sub = 'plan';
+    if (!['plan', 'recap', 'journal'].includes(ui.sub)) ui.sub = 'plan';
     document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === ui.tab));
     document.querySelectorAll('.tab-content').forEach(s => s.classList.toggle('active', s.id === ui.tab));
     document.querySelectorAll('.sub-tab-btn').forEach(b => b.classList.toggle('active', b.dataset.sub === ui.sub));
     $('sub-plan').classList.toggle('hidden', ui.sub !== 'plan');
     $('sub-recap').classList.toggle('hidden', ui.sub !== 'recap');
+    $('sub-journal').classList.toggle('hidden', ui.sub !== 'journal');
+    if (ui.sub === 'journal' && ui.tab === 'schedule') { const jf = $('journalFrame'); if (jf && !jf.getAttribute('src')) jf.setAttribute('src', jf.dataset.src); }   // load the journal only when it is opened
     document.body.dataset.cap = capMode();
     document.body.dataset.tab = ui.tab;
     applyDisplay();
@@ -8360,6 +8366,7 @@ Rules:
     [/^(week|week view|this week|calendar)$/, 'Week view', 'Plan → Week', () => { ui.tab = 'schedule'; ui.sub = 'plan'; ui.ritual = 'week'; ui.ritualAt = Date.now(); saveUi(); closeCmd(); render(); }],
     [/^(board|kanban|today board)$/, 'Week', 'Plan → Week', () => { ui.tab = 'schedule'; ui.sub = 'plan'; ui.ritual = 'week'; ui.ritualAt = Date.now(); saveUi(); closeCmd(); render(); }],
     [/^(recap|monthly recap)$/, 'Monthly recap', 'Plan → Recap', () => { ui.tab = 'schedule'; ui.sub = 'recap'; saveUi(); closeCmd(); render(); }],
+    [/^((2027 )?journal|trackers?|habits?|sleep|steps|mood|year in pixels|bucket list|reading|book bingo)$/, '2027 Journal', 'Habits, mood, sleep, steps and year in pixels', () => { ui.tab = 'schedule'; ui.sub = 'journal'; saveUi(); closeCmd(); render(); }],
     [/^(fridge( sheet)?|print( the)? week)$/, 'Fridge sheet', 'Printable week for the boys', () => { closeCmd(); fridgeSheet(); }],
     [/^(grocer(y|ies)|shopping( list)?|groceries list)$/, 'Grocery', 'Lists by store', () => { ui.tab = 'grocery'; saveUi(); closeCmd(); render(); }],
     [/^(projects?|ideas)$/, 'Projects', 'Projects and ideas', () => { ui.tab = 'projects'; saveUi(); closeCmd(); render(); }],
