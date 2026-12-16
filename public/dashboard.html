@@ -7692,13 +7692,13 @@ Rules:
     const card = r => {
       const nights = r.pending ? [] : cookNights(r.title), made = r.pending ? 0 : cookMade(r.title);
       return `<button class="ck-card${r.pending ? ' pending' : ''}" data-act="ck-open" data-id="${esc(r.id)}"><b>${esc(r.title)}</b>
-        ${(m => m ? `<span class="muted">${esc(m)}</span>` : (r.ar ? cookArHtml(r) : `<span class="muted">${r.pending ? 'Waiting for pages' : ''}</span>`))([r.serves && 'Serves ' + r.serves, r.time].filter(Boolean).join(' · '))}<br>
+        ${r.pending ? '<span class="muted">Part of the recipe is missing</span>' : (m => m ? `<span class="muted">${esc(m)}</span>` : cookArHtml(r))([r.serves && 'Serves ' + r.serves, r.time].filter(Boolean).join(' · '))}<br>
         ${nights.map(d => `<span class="ck-tag on">${esc(wdShort(d))}</span>`).join('')}${made ? `<span class="ck-tag">Made ${made}×</span>` : ''}${r.swap ? '<span class="ck-tag">No pork</span>' : ''}</button>`;
     };
     return `<div class="ck-head"><h2>Cookbook</h2><span class="muted">${ready.length} recipes</span></div>
       <div class="ck-filters" role="group" aria-label="Filter recipes">${COOK_KINDS.map(([k, l]) => `<button class="ck-chip${f === k ? ' on' : ''}" data-act="ck-kind" data-k="${k}">${l}</button>`).join('')}</div>
       <div class="ck-list">${shown.length ? shown.map(card).join('') : '<div class="empty">No recipes here yet.</div>'}</div>
-      ${(p => p.length ? `<p class="ck-grp">Waiting for pages</p><div class="ck-list">${p.map(card).join('')}</div>` : '')(pend.filter(r => f === 'all' || r.kind === f))}
+      ${(p => p.length ? `<p class="ck-grp">Not finished yet</p><div class="ck-list">${p.map(card).join('')}</div>` : '')(pend.filter(r => f === 'all' || r.kind === f))}
       <p class="muted" style="margin-top:14px">Send Claude screenshots of a recipe to add it here.</p>`;
   }
   function cookNeedSet(id) { ui.cookNeed = ui.cookNeed || {}; return new Set(ui.cookNeed[id] || []); }

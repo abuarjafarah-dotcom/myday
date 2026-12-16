@@ -346,7 +346,7 @@
       "kind": "side",
       "pending": true,
       "blurb": "One-pot quinoa with frozen kale. Add a fried egg and a little sriracha for a full meal.",
-      "gap": "Send the ingredients and steps pages."
+      "gap": "Only the title and description came through. Send a screenshot of the ingredients and steps to finish it."
     },
     {
       "id": "sweet-potato-hash",
@@ -355,7 +355,7 @@
       "serves": "4",
       "pending": true,
       "blurb": "Sweet potato, red onion, bell pepper and chickpeas with za'atar and warm spices, topped with a poached egg.",
-      "gap": "Only the first 2 ingredients came through. Send the rest of the ingredients and the steps."
+      "gap": "Only the first 2 ingredients came through. Send a screenshot of the rest of the ingredients and the steps to finish it."
     },
     {
       "id": "breakfast-board",
@@ -363,7 +363,7 @@
       "kind": "breakfast",
       "pending": true,
       "blurb": "Hummus, labneh with za'atar, falafel, eggs, tabbouleh, feta, olives, vegetables, fruit and pita.",
-      "gap": "Send the pages that list what goes on the board."
+      "gap": "Only the description came through. Send a screenshot of the list of what goes on the board to finish it."
     },
     {
       "id": "hayam-eggplant",
