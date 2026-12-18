@@ -2640,9 +2640,20 @@ body.art-lock { overflow: hidden; }
   }
   // Dress code. Rules: the big boys get as few layers as the weather allows (sensory comfort);
   // Yousef gets the full bundle. Edit these rows to tune; `max` is the feels-like °F ceiling for that row.
+  // Cold rows follow the "Dressing kids for winter" chart (Active for Life): layers and a wind-resistant outer layer
+  // at 20°, snow pants and waterproof boots at 15°, cover exposed skin at -18°, frostbite alert at -30°.
+  // `note` is a safety line shown under the outfits on Today.
   const DRESS_RULES = [
-    { max: 20,  big: 'Winter coat + hat + mittens', baby: 'Thermal onesie + fleece + snowsuit + hat & mittens' },
-    { max: 32,  big: 'Sweatshirt + warm jacket + hat', baby: 'Thermal onesie + fleece + puffer + hat & mittens' },
+    { max: -30, big: 'Winter coat + hat + neck warmer + mittens + snow pants + waterproof boots', baby: 'Thermal onesie + fleece + snowsuit + hat & mittens',
+      note: 'Frostbite alert: check cheeks, nose, fingers and toes for numbness or whiteness. If you see it, go inside and warm gently with warm (not hot) water.' },
+    { max: -18, big: 'Winter coat + hat + neck warmer + mittens + snow pants + waterproof boots', baby: 'Thermal onesie + fleece + snowsuit + hat & mittens',
+      note: 'Cover exposed skin: neck warmer or face mask. Exposed skin can freeze in 10 to 30 minutes.' },
+    { max: 15,  big: 'Winter coat + hat + mittens + snow pants + waterproof boots', baby: 'Thermal onesie + fleece + snowsuit + hat & mittens',
+      note: 'Warm socks and waterproof boots. Snow pants on.' },
+    { max: 20,  big: 'Wind-resistant jacket + hat + mittens (fleece, no cotton)', baby: 'Thermal onesie + fleece + snowsuit + hat & mittens',
+      note: 'Wind chill: wind can make this feel much colder. Dress in layers with a wind-resistant outer layer.' },
+    { max: 32,  big: 'Sweatshirt + warm jacket + hat', baby: 'Thermal onesie + fleece + puffer + hat & mittens',
+      note: 'Protect lips and face: lip balm and skin cream.' },
     { max: 45,  big: 'Sweatshirt + light jacket', baby: 'Thermal onesie + fleece + jacket + hat' },
     { max: 55,  big: 'Sweatshirt', baby: 'Long-sleeve onesie + pants + fleece + socks' },
     { max: 65,  big: 'Long sleeves', baby: 'Long-sleeve onesie + pants + socks' },
@@ -2660,7 +2671,7 @@ body.art-lock { overflow: hidden; }
     if (snow) { big += ' + snow boots'; baby += ' + snow boots'; }
     else if (wet) { big = big.replace(/light jacket|warm jacket/, 'rain jacket'); if (!/rain jacket/.test(big)) big += ' + rain jacket'; baby += ' + stroller rain cover'; }
     const why = `Feels like ${deg(feel)}°${unitLetter()}${cond ? ', ' + cond.toLowerCase() : ''}${w.precipChance >= 30 ? `, ${w.precipChance}% chance of rain` : ''}`;
-    return { big, baby, why };
+    return { big, baby, why, note: row.note || '' };
   }
   function dressToday() {
     const dc = meta().dress || {};
@@ -2676,7 +2687,7 @@ body.art-lock { overflow: hidden; }
     $('dress').innerHTML = `<div class="dc-row"><div class="dc-grid">
         <div class="dc-box"><span class="who">Boys</span> <span class="what">${esc(big || 'Not set')}</span></div>
         <div class="dc-box"><span class="who">Yousef</span> <span class="what">${esc(baby || 'Not set')}</span></div></div>
-      <button type="button" class="text-btn dress-pen" data-act="dress-pencil" aria-label="${editDress ? 'Close outfit editor' : 'Edit outfits'}" aria-expanded="${editDress}" title="${editDress ? 'Close' : 'Edit outfits'}"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 20h4L19 9l-4-4L4 16v4zM14 6l4 4"/></svg></button></div>`;
+      <button type="button" class="text-btn dress-pen" data-act="dress-pencil" aria-label="${editDress ? 'Close outfit editor' : 'Edit outfits'}" aria-expanded="${editDress}" title="${editDress ? 'Close' : 'Edit outfits'}"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 20h4L19 9l-4-4L4 16v4zM14 6l4 4"/></svg></button></div>${dr.note && !dr.manual ? `<p class="muted dc-note" style="font-size:.85rem;margin:4px 0 0">${esc(dr.note)}</p>` : ''}`;
     const wx = live.weather, range = wx && wx.lowFeels != null && wx.highFeels != null ? `Today feels like ${deg(wx.lowFeels)} to ${deg(wx.highFeels)}°${unitLetter()}. ` : '';
     $('dressPanel').innerHTML = editDress ? `<div class="dc-panel"><p class="muted">${esc(range)}${dr.manual ? 'Your choice for today. It goes back to automatic tomorrow.' : 'Outfits are picked from the forecast.'}</p>
         <label>Hamad &amp; Talal<input id="dcBig" value="${esc(big)}" placeholder="sweatshirt + light jacket"></label>
