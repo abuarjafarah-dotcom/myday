@@ -365,6 +365,229 @@
       "blurb": "Hummus, labneh with za'atar, falafel, eggs, tabbouleh, feta, olives, vegetables, fruit and pita.",
       "gap": "Only the description came through. Send a screenshot of the list of what goes on the board to finish it."
     },
+{
+      "id": "coconut-beef-bowls",
+      "title": "Spicy Coconut Beef Bowls with Crispy Tofu",
+      "kind": "main",
+      "serves": "2",
+      "blurb": "Gochujang coconut broth, crispy tofu and spiced beef over rice, with avocado and cucumber.",
+      "groups": [
+        {
+          "name": "Gochujang coconut broth",
+          "items": [
+            {
+              "t": "2 tbsp gochujang",
+              "g": "Gochujang"
+            },
+            {
+              "t": "200 ml beef broth",
+              "g": "Beef broth"
+            },
+            {
+              "t": "200 ml full-fat coconut milk",
+              "g": "Full-fat coconut milk"
+            },
+            {
+              "t": "3 garlic cloves, minced",
+              "g": "Garlic"
+            },
+            {
+              "t": "1 tsp freshly grated ginger",
+              "g": "Ginger"
+            },
+            {
+              "t": "1 tbsp soy sauce",
+              "g": "Soy sauce"
+            },
+            {
+              "t": "1 tsp honey",
+              "g": "Honey",
+              "staple": true
+            },
+            {
+              "t": "1 tsp sesame oil",
+              "g": "Sesame oil",
+              "staple": true
+            },
+            {
+              "t": "½ lime, juiced",
+              "g": "Lime"
+            }
+          ]
+        },
+        {
+          "name": "Crispy tofu",
+          "items": [
+            {
+              "t": "200 g extra-firm tofu",
+              "g": "Extra-firm tofu"
+            },
+            {
+              "t": "Cornstarch, to coat",
+              "g": "Cornstarch",
+              "staple": true
+            },
+            {
+              "t": "Avocado oil, for frying",
+              "g": "Avocado oil",
+              "staple": true
+            },
+            {
+              "t": "½ tbsp soy sauce",
+              "g": "Soy sauce"
+            },
+            {
+              "t": "1 tbsp honey",
+              "g": "Honey",
+              "staple": true
+            },
+            {
+              "t": "1 tsp sesame oil",
+              "g": "Sesame oil",
+              "staple": true
+            },
+            {
+              "t": "1 tsp rice vinegar",
+              "g": "Rice vinegar"
+            },
+            {
+              "t": "½ tsp garlic powder",
+              "g": "Garlic powder",
+              "staple": true
+            },
+            {
+              "t": "½ tsp chilli flakes",
+              "g": "Chilli flakes",
+              "staple": true
+            }
+          ]
+        },
+        {
+          "name": "Ginger and garlic beef",
+          "items": [
+            {
+              "t": "200 g minced beef",
+              "g": "Minced beef"
+            },
+            {
+              "t": "1 tbsp avocado oil",
+              "g": "Avocado oil",
+              "staple": true
+            },
+            {
+              "t": "3 garlic cloves, minced",
+              "g": "Garlic"
+            },
+            {
+              "t": "1 tbsp freshly grated ginger",
+              "g": "Ginger"
+            },
+            {
+              "t": "2 tbsp coconut aminos",
+              "g": "Coconut aminos"
+            },
+            {
+              "t": "1 tsp sesame oil",
+              "g": "Sesame oil",
+              "staple": true
+            },
+            {
+              "t": "½ tsp freshly ground black pepper",
+              "g": "Black pepper",
+              "staple": true
+            }
+          ]
+        },
+        {
+          "name": "Bowls and garnish",
+          "items": [
+            {
+              "t": "200 g steamed rice",
+              "g": "Jasmine or long-grain rice"
+            },
+            {
+              "t": "1 avocado, sliced",
+              "g": "Avocado"
+            },
+            {
+              "t": "1 cucumber, sliced",
+              "g": "Cucumber"
+            },
+            {
+              "t": "Spring onions",
+              "g": "Spring onions"
+            },
+            {
+              "t": "Toasted sesame seeds",
+              "g": "Sesame seeds",
+              "staple": true
+            },
+            {
+              "t": "Fresh coriander",
+              "g": "Fresh coriander"
+            },
+            {
+              "t": "Honey, to drizzle",
+              "g": "Honey",
+              "staple": true
+            },
+            {
+              "t": "Chilli oil (optional)",
+              "g": "Chilli oil",
+              "staple": true
+            }
+          ]
+        }
+      ],
+      "steps": [
+        "Pat the tofu dry, cut into bite-sized cubes and coat evenly with cornstarch.",
+        "Fry the tofu in avocado oil for 8–10 min, turning, until golden and crispy on all sides.",
+        "Whisk soy sauce, honey, sesame oil, rice vinegar, garlic powder and chilli flakes. Toss with the crispy tofu until glossy and caramelised. Set aside.",
+        "Heat avocado oil over medium-high. Sauté the garlic and ginger until fragrant, then fry the minced beef until browned and cooked through.",
+        "Stir in the coconut aminos, sesame oil and black pepper, and let the sauce reduce slightly to coat the beef.",
+        "In a saucepan, sauté the garlic and ginger in sesame oil, then stir in the gochujang for a minute. Pour in the beef broth, coconut milk, soy sauce and honey. Simmer gently 8–10 min, then stir in the lime juice.",
+        "Steam the rice. Divide it between two bowls, pour over the broth, then top with the tofu, beef, avocado and cucumber.",
+        "Garnish with spring onions, sesame seeds, coriander, a drizzle of honey and chilli oil if you like."
+      ]
+    },
+{
+      "id": "pomegranate-salsa",
+      "title": "Pomegranate Salsa",
+      "kind": "appetizer",
+      "pending": true,
+      "blurb": "Fresh avocado, pomegranate and herb salsa with red onion.",
+      "groups": [
+        {
+          "items": [
+            {
+              "t": "Avocado, diced",
+              "g": "Avocado"
+            },
+            {
+              "t": "Red onion, finely diced",
+              "g": "Red onion"
+            },
+            {
+              "t": "Fresh cilantro, chopped",
+              "g": "Fresh cilantro"
+            },
+            {
+              "t": "Pomegranate seeds",
+              "g": "Pomegranate"
+            }
+          ]
+        }
+      ],
+      "gap": "Only the main ingredients from the video came through, with no amounts or steps. Send a screenshot of the caption to finish it."
+    },
+{
+      "id": "stuffed-potatoes",
+      "title": "Stuffed Potatoes with Minced Meat",
+      "kind": "main",
+      "pending": true,
+      "blurb": "Potato shells stuffed with minced meat, browned and served in a savoury broth, with rice on the side.",
+      "gap": "Only the title came through, from a cooking video. Send the caption or a screenshot of the ingredients and steps to finish it."
+    },
     {
       "id": "hayam-eggplant",
       "title": "Eggplant & Meat",
