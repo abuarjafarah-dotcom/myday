@@ -9024,8 +9024,7 @@ Rules:
         case 'cp-set': { const k = el.dataset.k; ui.cpPick = null; saveUi(); cpSet(cpStart(ui.cpOff || 0), k, el.dataset.n); break; }
         case 'cp-other': { const inp = $('cpOther'), v = inp && inp.value.trim(); if (!v) { inp && inp.focus(); break; } const keep = $('cpKeep'), isNew = !cpMatch(v), saveNew = isNew && keep && keep.checked;
           if (saveNew) setMeta({ cookPlan: Object.assign({}, cpData(), { goTo: cpGoTo().concat({ id: 'go' + Date.now().toString(36), name: v, aka: [] }) }) });
-          ui.cpPick = null; if (saveNew) ui.cpGoOpen = true; saveUi(); cpSet(cpStart(ui.cpOff || 0), el.dataset.k, v);
-          if (saveNew) toast(`${v} added to go-to dishes.`); break; }
+          ui.cpPick = null; if (saveNew) ui.cpGoOpen = true; saveUi(); cpSet(cpStart(ui.cpOff || 0), el.dataset.k, v); break; }
         case 'cp-useall': { const start = cpStart(ui.cpOff || 0), prev = cpCycle(start), { out } = cpSuggest(start, prev), n = Object.keys(out).length; if (!n) break;
           cpSave(start, Object.assign(cpCycle(start), out)); render();
           toast(`${n} dish${n === 1 ? '' : 'es'} planned.`, () => { cpSave(start, prev); render(); }); break; }
