@@ -8351,6 +8351,7 @@ Rules:
         acts: [
           { label: 'Book back-up care', primary: true, run: () => { window.open(BH_URL, '_blank', 'noopener'); setCare(d, 'bh'); toast(`Back-up care for ${dayName(d)}: marked as booked.`, () => setCare(d, null)); } },
           ...(fam_ok ? [{ label: 'Ask Omar', run: () => { setCare(d, 'omar'); hhSend({ op: 'add', title: `👦 Cover the kids: no school ${shortDay(d)}`, to: 'omar', date: d }, `Asked Omar to cover ${dayName(d)}.`); } }] : []),
+          { label: 'It\u2019s handled', run: () => { setCare(d, 'done'); toast(`${dayName(d)}: care is handled.`, () => setCare(d, null)); } },
           { label: 'Handle later', run: () => snooze('care-' + d) }
         ] });
     }
