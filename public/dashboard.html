@@ -562,6 +562,12 @@ details.fold > summary .count { font-size: 0.8125rem; letter-spacing: 0; text-tr
 .wkt-counts { display: flex; gap: 14px; flex-wrap: wrap; font-size: 0.8125rem; color: var(--muted); margin: 0 0 10px; }
 .wkt-counts b { color: var(--text); font-variant-numeric: tabular-nums; }
 .wkt-sum { margin-bottom: 12px; }
+.wkt-fold { margin-bottom: 12px; }
+.wkt-fold > summary { cursor: pointer; list-style: none; min-height: 44px; display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 0.9375rem; }
+.wkt-fold > summary::-webkit-details-marker { display: none; }
+.wkt-fold-n { font-weight: 400; font-size: 0.8125rem; }
+.wkt-fold-tog { margin-left: auto; font-weight: 400; font-size: 0.8125rem; }
+.wkt-fold-tog::after { content: "Hide"; } .wkt-fold:not([open]) .wkt-fold-tog::after { content: "Show"; }
 .wkt-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
 .wkt-top .big { font-size: 1.5rem; font-weight: 700; font-variant-numeric: tabular-nums; margin: 0; }
 .wkt-top .muted { margin: 0; }
@@ -1685,7 +1691,12 @@ body.art-lock { overflow: hidden; }
       <div><span class="eyebrow">Plan · Week</span><h2 class="wkt-title" id="wkTitle"></h2></div>
       <div class="wkt-acts"><button class="btn-secondary" data-act="ritual" data-mode="cook">Cookbook</button><button class="btn-secondary" data-act="fridge">Fridge sheet</button></div>
     </div>
-    <div id="wkSummary"></div>
+    <details id="wkSumBox" class="wkt-fold" open>
+      <summary><span>Week summary</span><span class="wkt-fold-n muted" id="wkSumN"></span><span class="wkt-fold-tog muted"></span></summary>
+      <div id="wkSummary"></div>
+    </details>
+    <script>(function(){var b=document.getElementById('wkSumBox');if(!b)return;try{if(localStorage.getItem('fmd4-wkSumOpen')==='0')b.open=false;}catch(e){}
+      b.addEventListener('toggle',function(){try{localStorage.setItem('fmd4-wkSumOpen',b.open?'1':'0');}catch(e){}});})();</script>
     <div class="card energy-card">
       <div class="energy-head"><h2>Where your energy went</h2><div class="seg sm" id="energySeg" role="group" aria-label="Energy scope"></div></div>
       <div class="energy-block">
@@ -3381,6 +3392,7 @@ Rules:
       const p = its.length ? Math.round(dn / its.length * 100) : 0;
       return `<div class="wkt-cat"><div class="wkt-cat-top">${catTag(k)}<span>${esc(CATS[k].label)}</span><span class="n">${dn}/${its.length}</span></div><div class="wkt-mini"><i style="width:${p}%"></i></div></div>`;
     }).join('');
+    { const n = $('wkSumN'); if (n) n.textContent = `${doneN} of ${totalN} done`; }
     $('wkSummary').innerHTML = `<section class="card wkt-sum" aria-label="Week summary">
       <div class="wkt-top"><div><p class="big">${doneN} of ${totalN}</p><p class="muted">tasks done this week</p></div><span class="wkt-pct">${pct}%</span></div>
       <div class="wkt-meter"><i style="width:${pct}%"></i></div>
