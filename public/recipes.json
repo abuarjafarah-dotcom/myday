@@ -1,5 +1,5 @@
 {
-  "note": "Cookbook tab recipes. Steps are short summaries for cooking at a glance; pork and alcohol are swapped out. staple=true means pantry basics, left unticked unless you tap them. Recipes with \"book\": \"hayam\" are from the Mother-in-Law Cookbook (Hayam's), in the book's own wording; \"ar\" is the Arabic name, \"aka\" the other names her dinners use.",
+  "note": "Cookbook tab recipes. Steps are short summaries for cooking at a glance; pork and alcohol are swapped out. staple=true means pantry basics, left unticked unless you tap them. Recipes with \"book\": \"hayam\" are from the Mother-in-Law Cookbook (Hayam's), in the book's own wording; \"ar\" is the Arabic name, \"aka\" the other names her dinners use. Recipes with \"source\": \"One Tin Bakes\" are from that book (Farah's photos, Dec 21); ingredients as printed, steps summarised; \"page\" is the book page. ref=true marks a line that points to another page in the book, so it has no grocery item. \"swapTag\" labels the swap note on the card.",
   "recipes": [
     {
       "id": "lemon-rice",
@@ -957,6 +957,344 @@
         ] }
       ],
       "gap": "The book lists ingredients only for this one, no amounts or steps."
+    },
+    {
+      "id": "otb-plum-roll",
+      "title": "Roasted Plum Roll Cake",
+      "kind": "sweet",
+      "source": "One Tin Bakes",
+      "page": "28–29",
+      "serves": "12–14",
+      "blurb": "A tall roll cake that makes a round cake from a rectangular tin. Two 23 x 33cm (9 x 13in) tins bake it in one go; with one tin, halve the cake batter and bake the layers one after the other. The purée keeps a couple of days in the fridge.",
+      "groups": [
+        { "name": "For the roasted plum purée", "items": [
+          {"t": "6 plums, halved and stones removed", "g": "Plums"},
+          {"t": "1½ tablespoons light brown sugar", "g": "Light brown sugar"},
+          {"t": "1½ tablespoons clear honey", "g": "Honey"},
+          {"t": "juice of ½ lemon", "g": "Lemons"},
+          {"t": "whole spices, such as a few cardamom pods, a stick or two of cinnamon, a star anise or a couple of cloves (optional)", "g": "Whole spices", "staple": true}
+        ] },
+        { "name": "For the chiffon roll cake", "items": [
+          {"t": "6 large eggs, separated", "g": "Large eggs"},
+          {"t": "¼ teaspoon cream of tartar", "g": "Cream of tartar"},
+          {"t": "160g (5¾oz/¾ cup + 1 tablespoon) caster (superfine) sugar", "g": "Caster sugar", "staple": true},
+          {"t": "80ml (3fl oz/⅓ cup) neutral-tasting oil", "g": "Neutral oil", "staple": true},
+          {"t": "100ml (3½fl oz/⅓ cup + 1 tablespoon + 1 teaspoon) whole milk", "g": "Whole milk"},
+          {"t": "60g (2¼oz/½ cup) plain (all-purpose) flour", "g": "Plain flour", "staple": true},
+          {"t": "60g (2¼oz/½ cup) cornflour (cornstarch)", "g": "Cornstarch"},
+          {"t": "½ teaspoon fine sea salt", "g": "Sea salt", "staple": true}
+        ] },
+        { "name": "For the plum buttercream", "items": [
+          {"t": "340g (11¾oz/3 sticks) unsalted butter, at room temperature, diced, plus extra for greasing", "g": "Unsalted butter"},
+          {"t": "3 large egg whites (about 120ml/4fl oz/½ cup)", "g": "Large eggs"},
+          {"t": "225g (8oz/1⅛ cups) caster (superfine) sugar", "g": "Caster sugar", "staple": true},
+          {"t": "¼ teaspoon cream of tartar", "g": "Cream of tartar"},
+          {"t": "1 teaspoon vanilla bean paste", "g": "Vanilla bean paste"}
+        ] },
+        { "name": "To decorate (optional)", "items": [
+          {"t": "100g (3½oz) white chocolate, melted and cooled", "g": "White chocolate"},
+          {"t": "2 tablespoons finely chopped pistachios", "g": "Pistachios"}
+        ] }
+      ],
+      "steps": [
+        "Roast the plums: oven at 180°C (350°F). Plums cut side up in the tin, sugar over, then honey and lemon juice, plus whole spices if you like. Bake 20 min, until a little squishy.",
+        "Tip the plums and juices into a jug so the spices sit under the liquid while it cools. Take out the spices, blend smooth (sieve for a silky buttercream) and set aside. Wash the tin.",
+        "Line the tin base with parchment. Grease only the base if you like; keep the sides clean so the cake clings as it bakes.",
+        "Cake: yolks in one bowl, whites and cream of tartar in another. Whisk the yolks with half the sugar 3–4 min, until pale and thick. Whisk in the oil and milk, then the flour, cornflour and salt.",
+        "With clean beaters, whisk the whites on medium until foamy, then add the rest of the sugar a tablespoon at a time to medium peaks: stiff but still flexible.",
+        "Fold the meringue into the batter in three goes until streak-free. Divide between the tins and level.",
+        "Bake 12–14 min, until lightly browned and springy. Loosen the sides with a round-bladed knife, turn each cake onto parchment, peel off the lining while warm and leave to cool.",
+        "Buttercream: whisk the whites, sugar and cream of tartar in a heatproof bowl over simmering water (bowl not touching the water) until the sugar dissolves. Off the heat, whisk until cool, glossy and stiff. Add the butter bit by bit, then the vanilla and 160ml (5½fl oz/⅔ cup) of the plum purée.",
+        "Assemble: trim the edges, cut each cake in half lengthways into four long strips. Brush each with purée, then a thin layer of buttercream. Roll up the first strip from the short side like a Swiss roll, then wrap the next strip around it, and so on, to make one round cake.",
+        "Stand it swirl side up on a plate. Cover the top and sides with the rest of the buttercream and chill until firm. To decorate, pour the white chocolate over the top so it drips down the sides, scatter the pistachios and leave 20 min to set.",
+        "Best within 1–2 days of baking."
+      ]
+    },
+    {
+      "id": "otb-birthday",
+      "title": "Classic Birthday Cake",
+      "kind": "sweet",
+      "source": "One Tin Bakes",
+      "page": "30",
+      "serves": "12–16",
+      "swap": "Vanilla extract usually contains alcohol, so the grocery list asks for alcohol-free vanilla.",
+      "swapTag": "No alcohol",
+      "blurb": "Yellow sheet cake with a silky chocolate fudge frosting and lots of sprinkles. One layer, so the frosting stays soft.",
+      "groups": [
+        { "name": "For the sheet cake", "items": [
+          {"t": "170g (6oz/1½ sticks) unsalted butter, at room temperature, plus extra for greasing", "g": "Unsalted butter"},
+          {"t": "320g (11¼oz/2½ cups + 1 tablespoon) plain (all-purpose) flour", "g": "Plain flour", "staple": true},
+          {"t": "3 teaspoons baking powder", "g": "Baking powder", "staple": true},
+          {"t": "½ teaspoon fine sea salt", "g": "Sea salt", "staple": true},
+          {"t": "350g (12oz/1¾ cups) caster (superfine) sugar", "g": "Caster sugar", "staple": true},
+          {"t": "3 large eggs", "g": "Large eggs"},
+          {"t": "2 teaspoons vanilla extract", "g": "Alcohol-free vanilla"},
+          {"t": "175ml (6fl oz/⅔ cup + 1 tablespoon) sour cream", "g": "Sour cream"}
+        ] },
+        { "name": "For the chocolate fudge frosting", "items": [
+          {"t": "340g (11¾oz/3 sticks) unsalted butter, at room temperature", "g": "Unsalted butter"},
+          {"t": "120g (4¼oz/1 cup) icing (powdered) sugar", "g": "Powdered sugar"},
+          {"t": "2 tablespoons golden syrup or clear honey", "g": "Golden syrup or honey"},
+          {"t": "60g (2¼oz/½ cup) cocoa powder", "g": "Cocoa powder"},
+          {"t": "80ml (2¾fl oz/⅓ cup) hot water", "g": "Water", "staple": true},
+          {"t": "80ml (2¾fl oz/⅓ cup) sour cream", "g": "Sour cream"},
+          {"t": "1 teaspoon vanilla extract", "g": "Alcohol-free vanilla"},
+          {"t": "200g (7oz) dark chocolate (70% cocoa solids), melted and cooled", "g": "Dark chocolate 70%"},
+          {"t": "sprinkles of your choice, to decorate", "g": "Sprinkles"}
+        ] }
+      ],
+      "steps": [
+        "Oven at 180°C (350°F). Lightly grease the tin and line the base with parchment.",
+        "Whisk the flour, baking powder and salt together. In another large bowl, beat the butter and sugar on medium-high about 5 min, until light and fluffy.",
+        "Beat in the eggs one at a time, then the vanilla. Add the flour in three goes, alternating with the sour cream, starting and ending with flour. Level the batter in the tin.",
+        "Bake 35–40 min, until it springs back to a light touch. Cool in the tin.",
+        "Frosting: beat the butter on high a couple of minutes until creamy. Add the icing sugar, syrup (or honey) and cocoa and beat on high 5 min, until light and fluffy.",
+        "Whisk the hot water, sour cream and vanilla in a jug, add to the bowl and mix on medium until combined. It looks split for a while, then comes back smooth. Beat in the melted chocolate until silky.",
+        "Spread over the cake, finish with plenty of sprinkles and cut into squares.",
+        "Keeps in a sealed container up to 3 days."
+      ]
+    },
+    {
+      "id": "otb-carrot",
+      "title": "Chocolate and Cardamom Carrot Cake with Brown Butter Cream Cheese Frosting",
+      "kind": "sweet",
+      "source": "One Tin Bakes",
+      "serves": "12–14",
+      "pending": true,
+      "gap": "The cream cheese frosting is on page 22 of the book, which wasn't in the photos. Send a photo of page 22 to finish it. Until then, the frosting's own ingredients aren't on this list.",
+      "blurb": "Chocolate orange carrot cake with Scandi-style spice and a brown butter cream cheese frosting that tastes like toasty caramel.",
+      "groups": [
+        { "name": "For the carrot cake", "items": [
+          {"t": "300g (10½oz/2⅓ cups + 1 tablespoon) plain (all-purpose) flour", "g": "Plain flour", "staple": true},
+          {"t": "2 teaspoons baking powder", "g": "Baking powder", "staple": true},
+          {"t": "½ teaspoon fine sea salt", "g": "Sea salt", "staple": true},
+          {"t": "2 teaspoons ground cinnamon", "g": "Ground cinnamon"},
+          {"t": "1 teaspoon ground cardamom", "g": "Ground cardamom"},
+          {"t": "zest of 2 oranges, juice of 1", "g": "Oranges"},
+          {"t": "300g (10½oz) carrots, grated", "g": "Carrots"},
+          {"t": "75g (2¾oz/½ cup) dark chocolate chips", "g": "Dark chocolate chips"},
+          {"t": "150g (5½oz/1 cup) raisins or sultanas", "g": "Raisins"},
+          {"t": "4 large eggs", "g": "Large eggs"},
+          {"t": "400g (14oz/2 cups) light brown sugar", "g": "Light brown sugar"},
+          {"t": "240ml (8½fl oz/1 cup) light olive oil, plus extra for greasing", "g": "Light olive oil"}
+        ] },
+        { "name": "For the topping", "items": [
+          {"t": "1 batch cream cheese frosting (page 22)", "ref": true},
+          {"t": "milk chocolate shavings", "g": "Milk chocolate"},
+          {"t": "finely grated zest of 1 orange", "g": "Oranges"}
+        ] }
+      ],
+      "steps": [
+        "Oven at 180°C (350°F). Lightly grease the tin and line it with parchment that hangs over the two long sides.",
+        "Whisk the flour, baking powder, salt, spices and orange zest in a large bowl. Stir in the carrots, chocolate chips and raisins.",
+        "In another bowl, whisk the eggs, sugar, olive oil and the juice of 1 orange. Stir into the flour mixture until combined and spread evenly in the tin.",
+        "Bake 35–40 min, until it springs back or a skewer in the middle comes out clean.",
+        "Cool 20 min in the tin, then lift out with the paper onto a rack to cool completely.",
+        "Frosting (page 22 of the book), but brown the butter first: cook it in a small pan over medium heat, stirring, until it melts, sizzles and foams with little brown flecks. Chill in a bowl, stirring now and then, until firm. Beat it on its own until soft and creamy, then follow the page 22 method.",
+        "Spread over the cake and finish with grated milk chocolate and orange zest if you like.",
+        "Covered, it keeps 3–4 days."
+      ]
+    },
+    {
+      "id": "otb-tahini-bars",
+      "title": "Tahini Chocolate Chip Cookie Bars",
+      "kind": "sweet",
+      "source": "One Tin Bakes",
+      "page": "53",
+      "serves": "Makes 16",
+      "swap": "Vanilla extract usually contains alcohol, so the grocery list asks for alcohol-free vanilla.",
+      "swapTag": "No alcohol",
+      "gap": "Step 2 points to page 47 for browning the butter, which wasn't in the photos. The carrot cake page describes it: cook the butter over medium heat, stirring, until it melts, sizzles and foams with little brown flecks.",
+      "blurb": "Chocolate chip cookies with no shaping, baked as one tray. Tahini adds a warm, nutty depth. Roughly chopped bar chocolate works best; milk chocolate is fine too.",
+      "groups": [
+        { "items": [
+          {"t": "100g (3½oz/7 tablespoons) unsalted butter, diced, plus extra for greasing", "g": "Unsalted butter"},
+          {"t": "280g (10oz/2¼ cups) plain (all-purpose) flour", "g": "Plain flour", "staple": true},
+          {"t": "¾ teaspoon bicarbonate of soda (baking soda)", "g": "Baking soda", "staple": true},
+          {"t": "1 teaspoon flaked sea salt", "g": "Flaky sea salt"},
+          {"t": "75g (2¾oz/¼ cup) tahini", "g": "Tahini"},
+          {"t": "125g (4½oz/½ cup + 2 tablespoons) caster (superfine) sugar", "g": "Caster sugar", "staple": true},
+          {"t": "125g (4½oz/½ cup + 1 tablespoon) light brown sugar", "g": "Light brown sugar"},
+          {"t": "1 large egg, plus 1 large egg yolk", "g": "Large eggs"},
+          {"t": "1 teaspoon vanilla extract", "g": "Alcohol-free vanilla"},
+          {"t": "250g (9oz) dark chocolate, roughly chopped", "g": "Dark chocolate"}
+        ] }
+      ],
+      "steps": [
+        "Oven at 180°C (350°F). Grease the tin base and line it with parchment that hangs over the two long sides; hold it in place with two metal clips.",
+        "Brown the butter (page 47 of the book).",
+        "Whisk the flour, bicarbonate of soda and salt in a separate bowl.",
+        "Add the tahini and both sugars to the bowl of melted butter and whisk with an electric mixer about 5 min, until lighter. Mix in the egg, yolk and vanilla.",
+        "Gently mix in the flour until most of it is absorbed, then stir in the chocolate. Press the dough evenly into the tin.",
+        "Bake 25–30 min, until golden. Cool completely in the tin, lift out with the paper and cut into squares with a large sharp knife.",
+        "Keeps in a sealed container 3–4 days."
+      ]
+    },
+    {
+      "id": "otb-custard-tart",
+      "title": "Giant Portuguese Custard Tart",
+      "kind": "sweet",
+      "source": "One Tin Bakes",
+      "page": "82",
+      "serves": "8–10",
+      "pending": true,
+      "gap": "The steps carry on overleaf (page 83), which wasn't in the photos, so the last steps are missing. All the ingredients are here. The book prints the pastry as 320g (1¼oz); 320g is about 11¼oz.",
+      "blurb": "A tray-size pastel de nata. Two shelves with pizza stones or stacked trays copy a bakery rack oven at home.",
+      "groups": [
+        { "items": [
+          {"t": "unsalted butter or neutral-tasting oil, for greasing", "g": "Unsalted butter", "staple": true},
+          {"t": "320g (11¼oz) sheet ready-rolled all-butter puff pastry", "g": "All-butter puff pastry"},
+          {"t": "2 large egg yolks, beaten, for brushing", "g": "Large eggs"},
+          {"t": "icing (powdered) sugar and ground cinnamon, for dusting", "g": "Powdered sugar"}
+        ] },
+        { "name": "For the custard filling", "items": [
+          {"t": "250g (9oz/1½ cups) caster (superfine) sugar", "g": "Caster sugar", "staple": true},
+          {"t": "1 cinnamon stick, broken in half", "g": "Cinnamon sticks"},
+          {"t": "4 strips orange zest", "g": "Oranges"},
+          {"t": "360ml (12½fl oz/1½ cups) double (heavy) cream", "g": "Heavy cream"},
+          {"t": "300ml (10fl oz/1¼ cups) whole milk", "g": "Whole milk"},
+          {"t": "1 teaspoon vanilla bean paste", "g": "Vanilla bean paste"},
+          {"t": "3 large eggs, plus 3 large egg yolks", "g": "Large eggs"},
+          {"t": "50g (1¾oz/6 tablespoons) cornflour (cornstarch)", "g": "Cornstarch"}
+        ] }
+      ],
+      "steps": [
+        "Syrup: simmer 240ml (8½fl oz/1 cup) water with the sugar, cinnamon and orange zest a couple of minutes, until the sugar dissolves. Cover and set aside.",
+        "Grease the tin and line the base with parchment. Set two oven shelves about 13cm (5in) apart, each with a pizza stone, baking steel or two stacked baking trays.",
+        "Heat the oven to 190°C (375°F) 30 min before the tart goes in.",
+        "Roll the pastry about 3mm (⅛in) thick, trim to 28 x 38cm (11 x 15in) and drape it into the tin. Freeze about 10 min, until solid. Line with crumpled parchment and fill with baking beans or rice.",
+        "Bake on the oven rack 20 min. Take out the beans and paper, bake 10 min more until lightly browned. Brush inside with the beaten yolks and bake 2 min, until set. Take it out and turn the oven up to 240°C (475°F), or as hot as it goes.",
+        "Custard: bring the cream, milk and vanilla to a simmer. Whisk the eggs, yolks and cornflour smooth in a heatproof bowl. Whisk in the hot cream, then pour it all back into the pan.",
+        "The rest of the method is on page 83 of the book."
+      ]
+    },
+    {
+      "id": "otb-pb-tart",
+      "title": "Peanut Butter Chocolate Tart",
+      "kind": "sweet",
+      "source": "One Tin Bakes",
+      "page": "94",
+      "serves": "12–14",
+      "blurb": "Oreo crust, whipped peanut butter filling and a dark chocolate top. An egg white holds the crust together so it lifts out of the tin. Best on the day it is made.",
+      "groups": [
+        { "name": "For the Oreo crust", "items": [
+          {"t": "36 Oreo cookies", "g": "Oreo cookies"},
+          {"t": "60g (2¼oz/4 tablespoons) unsalted butter, melted and cooled", "g": "Unsalted butter"},
+          {"t": "1 large egg white", "g": "Large eggs"},
+          {"t": "¼ teaspoon flaked sea salt", "g": "Flaky sea salt"}
+        ] },
+        { "name": "For the peanut butter filling", "items": [
+          {"t": "315g (11oz/1½ cups) smooth peanut butter", "g": "Smooth peanut butter"},
+          {"t": "45g (1¾oz/3 tablespoons) unsalted butter, at room temperature", "g": "Unsalted butter"},
+          {"t": "60g (2½oz/½ cup) icing (powdered) sugar", "g": "Powdered sugar"},
+          {"t": "1 teaspoon vanilla bean paste", "g": "Vanilla bean paste"},
+          {"t": "360ml (12½fl oz/1½ cups) double (heavy) cream", "g": "Heavy cream"}
+        ] },
+        { "name": "For the chocolate topping", "items": [
+          {"t": "200g (7oz) dark chocolate (60–70% cocoa solids), finely chopped", "g": "Dark chocolate 60–70%"},
+          {"t": "60ml (2¼fl oz/¼ cup) double (heavy) cream", "g": "Heavy cream"},
+          {"t": "15g (½oz/1 tablespoon) unsalted butter", "g": "Unsalted butter"},
+          {"t": "flaked sea salt, for sprinkling", "g": "Flaky sea salt"}
+        ] }
+      ],
+      "steps": [
+        "Oven at 180°C (350°F). Line the tin with a large piece of parchment covering all the sides.",
+        "Crust: blitz the Oreos to fine crumbs, then add the melted butter, egg white and salt and blitz until even. Press over the base and a little up the sides. Chill 20 min.",
+        "Bake 12–15 min, until set. If it loses shape, press it back with a glass. Once well chilled, you can lift it out with the paper to serve on a platter.",
+        "Filling: beat the peanut butter, butter, icing sugar and vanilla smooth. Mix in a quarter of the cream, then another quarter. Whip the rest to soft peaks and fold in, in two goes. Spread in the crust and chill.",
+        "Topping: melt the chocolate and cream in a bowl over simmering water (bowl not touching the water), stirring now and then. Off the heat, stir in the butter. Cool 5 min, pour over the filling and spread evenly.",
+        "Chill 20–30 min, until set. Sprinkle with a little flaked salt and cut into thin slices."
+      ]
+    },
+    {
+      "id": "otb-choc-cream-pie",
+      "title": "Chocolate Cream Pie",
+      "kind": "sweet",
+      "source": "One Tin Bakes",
+      "page": "98–99",
+      "serves": "10–12",
+      "pending": true,
+      "gap": "It needs a fully baked 23 x 33cm (9 x 13in) tart case from page 78 of the book, which wasn't in the photos. Send a photo of page 78 to finish it. Until then, the tart case's own ingredients aren't on this list.",
+      "blurb": "Pastry case filled with silky chocolate custard, brown sugar whipped cream and a pile of chocolate shavings.",
+      "groups": [
+        { "items": [
+          {"t": "1 fully baked 23 x 33cm (9 x 13in) tart case (see page 78)", "ref": true}
+        ] },
+        { "name": "For the filling", "items": [
+          {"t": "5 tablespoons cornflour (cornstarch)", "g": "Cornstarch"},
+          {"t": "4 tablespoons cocoa powder", "g": "Cocoa powder"},
+          {"t": "1 teaspoon flaked sea salt", "g": "Flaky sea salt"},
+          {"t": "250g (9oz/1¼ cups) caster (superfine) sugar", "g": "Caster sugar", "staple": true},
+          {"t": "750ml (25fl oz/3 cups + 3 tablespoons) whole milk", "g": "Whole milk"},
+          {"t": "6 large egg yolks", "g": "Large eggs"},
+          {"t": "225g (8oz) dark chocolate (65–70% cocoa solids), roughly chopped", "g": "Dark chocolate 65–70%"},
+          {"t": "30g (1oz/2 tablespoons) unsalted butter, diced", "g": "Unsalted butter"}
+        ] },
+        { "name": "For the topping", "items": [
+          {"t": "600ml (20fl oz/2½ cups) double (heavy) cream", "g": "Heavy cream"},
+          {"t": "2 tablespoons light brown sugar", "g": "Light brown sugar"},
+          {"t": "1 teaspoon vanilla bean paste", "g": "Vanilla bean paste"}
+        ] },
+        { "name": "To decorate", "items": [
+          {"t": "100g (3½oz) dark chocolate (65–70% cocoa solids), melted", "g": "Dark chocolate 65–70%"}
+        ] }
+      ],
+      "steps": [
+        "Filling: whisk the cornflour, cocoa, salt and sugar in a large heatproof bowl. Whisk in about 120ml (4fl oz/½ cup) of the milk and the yolks until smooth.",
+        "Bring the rest of the milk to a simmer and whisk it into the cocoa mixture. Pour it all back into the pan and cook over medium-high heat, whisking all the time, until bubbling, then 2 min more to cook out the starch.",
+        "Fill the case in its tin, or lift it out first. Off the heat, stir the chocolate and butter into the custard until smooth, pour into the case and spread evenly. Cover with cling film, leave an hour at room temperature, then chill at least 4 hours.",
+        "Topping: whisk the cream, sugar and vanilla just to soft peaks and spread over the custard.",
+        "Shavings: spread the melted chocolate thinly over the back of a baking tray (or the empty tin) and freeze a few minutes, until it loses its gloss but isn't hard. Scrape into curls with a bench scraper or metal spatula; if it softens, freeze again.",
+        "Scatter the chocolate over the tart, slice and serve. Keeps a couple of days in the fridge, but the pastry is crispest soon after making."
+      ]
+    },
+    {
+      "id": "otb-chocoflan",
+      "title": "Espresso Chocoflan",
+      "kind": "sweet",
+      "source": "One Tin Bakes",
+      "page": "120–121",
+      "serves": "15",
+      "swap": "Vanilla extract usually contains alcohol, so the grocery list asks for alcohol-free vanilla.",
+      "swapTag": "No alcohol",
+      "aka": ["Chocoflan", "Impossible cake"],
+      "gap": "The book lists the pecans with the flan, but its steps don't say when to add them. The photo shows them on top.",
+      "blurb": "Chocolate cake and coffee flan that swap places as it bakes, so the cake ends up on top. Needs at least 4 hours in the fridge, or overnight.",
+      "groups": [
+        { "name": "For the caramel topping", "items": [
+          {"t": "200g (7oz/1 cup) caster (superfine) sugar", "g": "Caster sugar", "staple": true}
+        ] },
+        { "name": "For the chocolate cake layer", "items": [
+          {"t": "60g (2¼oz/4 tablespoons) unsalted butter, at room temperature, plus extra for greasing", "g": "Unsalted butter"},
+          {"t": "150g (5½oz/¾ cup) light brown sugar", "g": "Light brown sugar"},
+          {"t": "1 large egg", "g": "Large eggs"},
+          {"t": "125g (4½oz/1 cup) plain (all-purpose) flour", "g": "Plain flour", "staple": true},
+          {"t": "35g (1¼oz/⅓ cup) cocoa powder", "g": "Cocoa powder"},
+          {"t": "½ teaspoon baking powder", "g": "Baking powder", "staple": true},
+          {"t": "1 teaspoon bicarbonate of soda", "g": "Baking soda", "staple": true},
+          {"t": "½ teaspoon fine sea salt", "g": "Sea salt", "staple": true},
+          {"t": "120ml (4fl oz/½ cup) sour cream", "g": "Sour cream"},
+          {"t": "80ml (3fl oz/⅓ cup) boiling water", "g": "Water", "staple": true}
+        ] },
+        { "name": "For the coffee flan", "items": [
+          {"t": "410g (14½oz can) evaporated milk", "g": "Evaporated milk"},
+          {"t": "397g (14oz can) condensed milk", "g": "Sweetened condensed milk"},
+          {"t": "100g (3½oz) cream cheese, at room temperature", "g": "Cream cheese"},
+          {"t": "5 large eggs", "g": "Large eggs"},
+          {"t": "1 teaspoon vanilla extract", "g": "Alcohol-free vanilla"},
+          {"t": "4 teaspoons instant espresso powder", "g": "Instant espresso powder"},
+          {"t": "100g (3½oz) pecans, roughly chopped", "g": "Pecans"}
+        ] }
+      ],
+      "steps": [
+        "Oven at 180°C (350°F). Lightly grease the tin and line the base with parchment.",
+        "Caramel: cook the sugar in a small pan over medium heat, without stirring, until it melts and turns a rich golden brown. Pour straight into the tin and swirl over the base.",
+        "Cake: beat the butter and brown sugar about 5 min, until light and fluffy. Beat in the egg. Sift the flour, cocoa, baking powder, bicarbonate of soda and salt, and mix in two goes with the sour cream in between. Stir in the boiling water and spread in the tin.",
+        "Flan: blend everything smooth and pour gently over the cake batter (over the back of a spoon helps).",
+        "Cover the tin with foil, set it in a large roasting tin and pour in boiling water halfway up its sides. Bake 1 hour to 1 hour 10 min, until a knife in the middle comes out clean.",
+        "Cool fully in the water bath. Then take it out, wrap in cling film and chill at least 4 hours, or overnight.",
+        "To serve, run a knife around the edge and turn it out onto a large platter. If it sticks, warm the tin base over a gas hob for 30 seconds or so. Slice. Best within 1–2 days in the fridge (keep it wrapped), and within a day once turned out."
+      ]
     }
   ]
 }
