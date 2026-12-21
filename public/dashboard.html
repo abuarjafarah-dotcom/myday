@@ -876,7 +876,7 @@ body.cmd-open { overflow: hidden; }
 .h-smart .dec-card { margin-top: 16px; }
 
 /* Today timeline */
-.h-today { order: 2; } .ab-add > summary { cursor: pointer; font-weight: 600; font-size: 0.9375rem; list-style: none; min-height: 44px; display: flex; align-items: center; } .ab-add > summary::-webkit-details-marker { display: none; } .ab-body { padding-top: 6px; } .ab-add input[type="date"], .ab-add select { min-height: 44px; border-radius: 10px; }  .ab-hint { font-size: 0.8125rem; margin: 8px 0 0; } .h-dump { display: none; } .h-carry { display: none; } .h-oldtoday { display: none; } .h-video { order: 11; } .dayvid .btn-add { width: 100%; min-height: 44px; }
+.log-sum { cursor: pointer; list-style: none; min-height: 44px; display: flex; align-items: center; justify-content: space-between; font-weight: 600; font-size: 0.9375rem; } .log-sum::-webkit-details-marker { display: none; } .log-tog::after { content: "Hide"; font-weight: 400; font-size: 0.8125rem; } #logBox:not([open]) .log-tog::after { content: "Show"; } .h-today { order: 2; } .ab-add > summary { cursor: pointer; font-weight: 600; font-size: 0.9375rem; list-style: none; min-height: 44px; display: flex; align-items: center; } .ab-add > summary::-webkit-details-marker { display: none; } .ab-body { padding-top: 6px; } .ab-add input[type="date"], .ab-add select { min-height: 44px; border-radius: 10px; }  .ab-hint { font-size: 0.8125rem; margin: 8px 0 0; } .h-dump { display: none; } .h-carry { display: none; } .h-oldtoday { display: none; } .h-video { order: 11; } .dayvid .btn-add { width: 100%; min-height: 44px; }
 .tl-card { border-radius: 14px; }
 .tl-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
 .tl-chip { font-size: 0.8125rem; padding: 4px 10px; border-radius: 999px; background: var(--soft); color: var(--text); border: 1px solid var(--border); }
@@ -1567,7 +1567,12 @@ body.art-lock { overflow: hidden; }
   <div class="home-main">
     <div id="familyBox" class="h-family"></div>
     <div id="timelineBox" class="h-today"></div>
-    <div class="h-today h-journal" style="margin-bottom:12px"><iframe src="/journal.html?view=log" title="Log today" loading="lazy" style="display:block;width:100%;height:360px;border:0;background:transparent"></iframe></div>
+    <details class="h-today h-journal" id="logBox" style="margin-bottom:12px" open>
+      <summary class="log-sum"><span>Daily log</span><span class="log-tog muted"></span></summary>
+      <iframe src="/journal.html?view=log" title="Log today" loading="lazy" style="display:block;width:100%;height:360px;border:0;background:transparent"></iframe>
+    </details>
+    <script>(function(){var b=document.getElementById('logBox');if(!b)return;try{if(localStorage.getItem('fmd4-logOpen')==='0')b.open=false;}catch(e){}
+      b.addEventListener('toggle',function(){try{localStorage.setItem('fmd4-logOpen',b.open?'1':'0');}catch(e){}});})();</script>
     <details class="card h-today ab-add">
       <summary><span>+ Add a timed block</span></summary>
       <div class="ab-body">
