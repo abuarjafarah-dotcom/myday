@@ -1265,6 +1265,7 @@ input, select, textarea { font-size: max(16px, 1rem); }
 .cp-opts .sy-idea i { font-style: normal; font-size: 0.6875rem; }
 .cp-other { display: flex; gap: 6px; margin-top: 8px; }
 .cp-other input { flex: 1; min-width: 0; min-height: 40px; padding: 0 10px; border: 1px solid var(--border); border-radius: 10px; background: var(--card); color: var(--text); font: inherit; font-size: 1rem; }
+.cp-keep { display: flex; align-items: center; gap: 8px; min-height: 40px; margin-top: 4px; font-size: 0.8125rem; color: var(--muted); } .cp-keep input { width: 20px; height: 20px; accent-color: var(--accent); }
 .cp-acts { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
 .cp-shop { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-top: 8px; font-size: 0.8125rem; color: var(--muted); }
 .cp-shop b { color: var(--text); font-weight: 600; }
@@ -7894,6 +7895,7 @@ Rules:
       <div class="cp-opts">${list.map(g => { const on = cpKeys(g).includes(ck), was = recent.has(g.id), l = cpLast(g, hist);
         return `<button type="button" class="sy-idea${on ? ' on' : ''}${was ? ' was' : ''}" data-act="cp-set" data-k="${k}" data-n="${esc(g.name)}" title="${l ? 'Last ' + esc(cpShort(l)) : 'Not logged yet'}">${esc(g.name)}${was ? ' <i>last wk</i>' : ''}</button>`; }).join('')}</div>
       <div class="cp-other"><input type="text" id="cpOther" data-enter="cp-other" data-k="${k}" placeholder="Something else" aria-label="Something else"><button class="mini" data-act="cp-other" data-k="${k}">Set</button></div>
+      <label class="cp-keep"><input type="checkbox" id="cpKeep" checked> Also save new dishes to go-to dishes</label>
       <div class="cp-acts">${r ? `<button class="mini" data-act="ck-open" data-id="${esc(r.id)}">Recipe</button>` : ''}${cur ? `<button class="mini" data-act="cp-set" data-k="${k}" data-n="">Clear</button>` : ''}<button class="mini" data-act="cp-close">Done</button></div>
     </div>`;
   }
@@ -9020,7 +9022,10 @@ Rules:
         case 'cp-close': ui.cpPick = null; saveUi(); render(); break;
         case 'cp-use': cpSet(cpStart(ui.cpOff || 0), el.dataset.k, el.dataset.n); break;
         case 'cp-set': { const k = el.dataset.k; ui.cpPick = null; saveUi(); cpSet(cpStart(ui.cpOff || 0), k, el.dataset.n); break; }
-        case 'cp-other': { const inp = $('cpOther'), v = inp && inp.value.trim(); if (!v) { inp && inp.focus(); break; } ui.cpPick = null; saveUi(); cpSet(cpStart(ui.cpOff || 0), el.dataset.k, v); break; }
+        case 'cp-other': { const inp = $('cpOther'), v = inp && inp.value.trim(); if (!v) { inp && inp.focus(); break; } const keep = $('cpKeep'), isNew = !cpMatch(v), saveNew = isNew && keep && keep.checked;
+          if (saveNew) setMeta({ cookPlan: Object.assign({}, cpData(), { goTo: cpGoTo().concat({ id: 'go' + Date.now().toString(36), name: v, aka: [] }) }) });
+          ui.cpPick = null; if (saveNew) ui.cpGoOpen = true; saveUi(); cpSet(cpStart(ui.cpOff || 0), el.dataset.k, v);
+          if (saveNew) toast(`${v} added to go-to dishes.`); break; }
         case 'cp-useall': { const start = cpStart(ui.cpOff || 0), prev = cpCycle(start), { out } = cpSuggest(start, prev), n = Object.keys(out).length; if (!n) break;
           cpSave(start, Object.assign(cpCycle(start), out)); render();
           toast(`${n} dish${n === 1 ? '' : 'es'} planned.`, () => { cpSave(start, prev); render(); }); break; }
