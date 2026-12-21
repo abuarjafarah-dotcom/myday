@@ -7131,7 +7131,7 @@ Rules:
       <div class="top"><h1>Our week</h1><div class="legend">${KIDS.map(k => `<span><i style="background:${KID_COLOR[k]}">${k[0]}</i> ${k}</span>`).join('')}<span class="r">${esc(range)}</span></div></div>
       <div class="grid">${cols}</div>
       <div class="bar"><p>Tap any day to add or remove something before printing.</p><button onclick="window.print()">Print</button><button class="alt" onclick="closeSheet()">Close</button></div>
-      <script>function closeSheet(){window.close();setTimeout(function(){location.href='/dashboard';},150);}</script>
+      <script>function closeSheet(){window.close();setTimeout(function(){location.href='/dashboard';},150);}<\/script>
     </body></html>`;
     const w = window.open('', '_blank');
     if (!w) { calNote = { kind: 'err', text: 'Allow pop-ups for this site to open the fridge sheet.' }; render(); return; }
