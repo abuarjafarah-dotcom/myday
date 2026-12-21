@@ -1242,6 +1242,44 @@ input, select, textarea { font-size: max(16px, 1rem); }
 .ck-steps li { margin: 0 0 10px; line-height: 1.45; }
 .sy-idea-more { min-height: 32px; min-width: 32px; padding: 0 8px; border: 0; background: none; color: var(--muted); font: inherit; font-size: 0.9rem; cursor: pointer; }
 
+/* Dec 21: Cook plan (top of Plan → Cookbook): Sat weekend meal, Sun ×2, Thu; suggestions rotate away from last week */
+.cp-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.cp-head h2 { margin: 0; }
+.cp-nav { display: flex; align-items: center; gap: 2px; font-size: 0.8125rem; color: var(--muted); white-space: nowrap; }
+.cp-lead { margin: 4px 0 8px; font-size: 0.8125rem; color: var(--muted); }
+.cp-row { display: flex; align-items: center; gap: 12px; padding: 8px 0; border-top: 1px solid var(--border); }
+.cp-row.past { opacity: .6; }
+.cp-day { flex: 0 0 92px; display: flex; flex-direction: column; line-height: 1.2; }
+.cp-day b { font-size: 0.9375rem; }
+.cp-day i { font-style: normal; font-size: 0.75rem; color: var(--muted); }
+.cp-dishes { flex: 1; display: flex; flex-wrap: wrap; gap: 6px; min-width: 0; }
+.cp-dish { min-height: 40px; padding: 0 14px; border: 1px solid var(--border); border-radius: 999px; background: var(--soft); color: var(--text); font: inherit; font-size: 0.875rem; font-weight: 600; cursor: pointer; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cp-dish.open { border-color: var(--accent); }
+.cp-dish.ghost { background: none; border-style: dashed; color: var(--muted); font-weight: 500; }
+.cp-dish.ghost i { font-style: normal; margin-left: 6px; color: var(--accent); }
+.cp-dish.ghost:hover, .cp-dish.ghost:focus-visible { border-color: var(--accent); color: var(--text); }
+.cp-picker { margin: 0 0 8px; padding: 10px; border-radius: 12px; background: var(--soft); }
+.cp-opts { display: flex; flex-wrap: wrap; gap: 6px; }
+.cp-opts .sy-idea.on { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.cp-opts .sy-idea.was { color: var(--muted); }
+.cp-opts .sy-idea i { font-style: normal; font-size: 0.6875rem; }
+.cp-other { display: flex; gap: 6px; margin-top: 8px; }
+.cp-other input { flex: 1; min-width: 0; min-height: 40px; padding: 0 10px; border: 1px solid var(--border); border-radius: 10px; background: var(--card); color: var(--text); font: inherit; font-size: 1rem; }
+.cp-acts { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.cp-shop { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-top: 8px; font-size: 0.8125rem; color: var(--muted); }
+.cp-shop b { color: var(--text); font-weight: 600; }
+.cp-goto { margin-top: 10px; border-top: 1px solid var(--border); padding-top: 4px; }
+.cp-goto summary { min-height: 40px; display: flex; align-items: center; font-size: 0.8125rem; color: var(--muted); cursor: pointer; }
+.cp-go { display: flex; align-items: center; gap: 6px; padding: 4px 0; }
+.cp-go-name { flex: 1; min-width: 0; font-size: 0.9375rem; }
+.cp-go .mini { min-height: 36px; padding: 0 10px; }
+.cp-go .cp-x { min-width: 36px; color: var(--muted); }
+.cp-nudge { display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; margin: 0 0 12px; padding: 10px 14px; border: 1px dashed var(--accent); border-radius: 14px; background: var(--card); color: var(--text); font: inherit; text-align: left; cursor: pointer; }
+.cp-nudge span:first-child { display: flex; flex-direction: column; line-height: 1.3; }
+.cp-nudge b { font-size: 0.9375rem; }
+.cp-nudge i { font-style: normal; font-size: 0.8125rem; color: var(--muted); }
+.sy-idea.cpi { border-color: var(--accent); font-weight: 600; }
+
 /* Plan Week: empty dinner nights show a small + Dinner until tapped */
 .dn-add { display: inline-flex; align-items: center; min-height: 40px; margin-top: 8px; padding: 0 14px; border: 1px dashed var(--border); border-radius: 999px; background: none; color: var(--muted); font: inherit; font-size: 0.8125rem; font-weight: 500; cursor: pointer; }
 .dn-add:hover, .dn-add:focus-visible { border-color: var(--accent); color: var(--text); }
@@ -1631,6 +1669,7 @@ body.art-lock { overflow: hidden; }
       <button class="rit-mode" role="tab" data-act="ritual" data-mode="road" aria-label="Mom Mastery Road"><b>Mastery Road</b></button>
       <button class="rit-mode" role="tab" data-act="ritual" data-mode="journal"><b>2027 Journal</b></button>
     </div>
+    <div id="cookNudge"></div>
     <div id="ritualDay" class="rit-panel">
       <div id="ritualDayBrief"></div><div id="planBox"></div>
       <details id="evePanel" class="rit-more"><summary>Wrap-up and handoff</summary><div id="ritualEve"></div></details>
@@ -5642,6 +5681,8 @@ Rules:
         case 'proj-add': if (v) { const p = S.projects[el.dataset.id]; el.value = ''; put('tasks', makeTask({ title: v, category: (p && p.category) || 'self', projectId: el.dataset.id })); } break;
         case 'groc-add': if (v) { el.value = ''; addGrocery(v, stores()[+el.dataset.si]); } break;
         case 'groc-quick': quickGrocery(); break;
+        case 'cp-other': if (v) { ui.cpPick = null; saveUi(); cpSet(cpStart(ui.cpOff || 0), el.dataset.k, v); } break;
+        case 'cp-add': cpAddGoTo(); break;
         case 'add-store': if (v && !stores().includes(v)) { el.value = ''; ui.open['g-' + v] = true; saveUi(); setMeta({ stores: [...stores(), v] }); } break;
       }
     });
@@ -7648,10 +7689,12 @@ Rules:
     return mine.length >= 6 ? mine : mine.concat(book.slice(0, 6 - mine.length));
   }
   function ideasRow(d, i, pool) {
-    if (!pool || !pool.length) return '';
-    const n = Math.min(3, pool.length), start = ((i + ideaShift) * n) % pool.length, pick = [];
+    const cp = cpDishesOn(d).map(name => ({ name, cp: true })), cpk = new Set(cp.map(x => mealKey(x.name)));
+    pool = (pool || []).filter(x => !cpk.has(mealKey(x.name)));
+    if (!pool.length && !cp.length) return '';
+    const n = Math.min(Math.max(0, 3 - cp.length), pool.length), start = pool.length ? ((i + ideaShift) * Math.max(n, 1)) % pool.length : 0, pick = cp.slice();
     for (let j = 0; j < n; j++) pick.push(pool[(start + j) % pool.length]);
-    return `<div class="sy-ideas"><span class="sy-ideas-h">Ideas</span>${pick.map(x => `<button type="button" class="sy-idea${x.book ? ' ck' : ''}" data-act="dn-idea" data-d="${d}" data-n="${esc(x.name)}"${x.book ? ' title="From the cookbook"' : ''}>${esc(x.name)}</button>`).join('')}${pool.length > n ? '<button type="button" class="sy-idea-more" data-act="dn-more" aria-label="Show other ideas">↻</button>' : ''}</div>`;
+    return `<div class="sy-ideas"><span class="sy-ideas-h">Ideas</span>${pick.map(x => `<button type="button" class="sy-idea${x.book ? ' ck' : ''}${x.cp ? ' cpi' : ''}" data-act="dn-idea" data-d="${d}" data-n="${esc(x.name)}"${x.book ? ' title="From the cookbook"' : x.cp ? ' title="From your cook plan"' : ''}>${esc(x.name)}</button>`).join('')}${pool.length > n ? '<button type="button" class="sy-idea-more" data-act="dn-more" aria-label="Show other ideas">↻</button>' : ''}</div>`;
   }
   // ---------- cookbook (Plan → Cookbook) ----------
   // Recipes live in public/recipes.json (added from her screenshots). Tap a recipe: tick what you're missing → grocery;
@@ -7695,7 +7738,7 @@ Rules:
         ${r.pending ? '<span class="muted">Part of the recipe is missing</span>' : (m => m ? `<span class="muted">${esc(m)}</span>` : cookArHtml(r))([r.serves && 'Serves ' + r.serves, r.time].filter(Boolean).join(' · '))}<br>
         ${nights.map(d => `<span class="ck-tag on">${esc(wdShort(d))}</span>`).join('')}${made ? `<span class="ck-tag">Made ${made}×</span>` : ''}${r.swap ? '<span class="ck-tag">No pork</span>' : ''}</button>`;
     };
-    return `<div class="ck-head"><h2>Cookbook</h2><span class="muted">${ready.length} recipes</span></div>
+    return `${cpCardHtml()}<div class="ck-head"><h2>Cookbook</h2><span class="muted">${ready.length} recipes</span></div>
       <div class="ck-filters" role="group" aria-label="Filter recipes">${COOK_KINDS.map(([k, l]) => `<button class="ck-chip${f === k ? ' on' : ''}" data-act="ck-kind" data-k="${k}">${l}</button>`).join('')}</div>
       <div class="ck-list">${shown.length ? shown.map(card).join('') : '<div class="empty">No recipes here yet.</div>'}</div>
       ${(p => p.length ? `<p class="ck-grp">Not finished yet</p><div class="ck-list">${p.map(card).join('')}</div>` : '')(pend.filter(r => f === 'all' || r.kind === f))}
@@ -7724,6 +7767,163 @@ Rules:
         <div class="ck-add"><select id="ckStore" aria-label="Store">${st.map(x => `<option${x === pick ? ' selected' : ''}>${esc(x)}</option>`).join('')}</select>
         <button class="btn-add" data-act="ck-grocery" data-id="${esc(r.id)}" ${n ? '' : 'disabled'}>${n ? `Add ${n} to grocery` : 'Tick what you need'}</button></div></div>` : ''}
       ${r.steps ? `<div class="card"><h2>Steps</h2><ol class="ck-steps">${r.steps.map(x => `<li>${esc(x)}</li>`).join('')}</ol></div>` : ''}`;
+  }
+  // ---------- Dec 21: cook plan (Plan → Cookbook, top) ----------
+  // Her rhythm (her words, Dec 20): two meals cooked Sunday, one Thursday, one weekend meal; groceries Monday and Friday;
+  // plan on Thursday or Friday. A cook week runs Saturday to Friday: Sat (weekend meal), Sun ×2, Thu.
+  // Planned on Thu/Fri, the Friday shop covers Sat + Sun and the Monday shop covers Thu.
+  // Suggestions rotate away from last cook week (its plan plus the dinner log), longest-ago go-to first, one kofta a week.
+  const CP_DEFAULT = [
+    ['Mloukhye', ['Mloukhiyeh', 'Molokhia', 'Molokhiya', 'Mulukhiyah', 'Mlukhiyeh']],
+    ['Maqloube', ['Makloube', 'Maqluba', 'Maqlouba', 'Maklouba', 'Makloubeh']],
+    ['Zahra & meat stew', ['Zahra o lahme', 'Zahra w lahme', 'Zahra wa lahme', 'Zahra and meat stew', 'Cauliflower stew', 'Cauliflower & Meat']],
+    ['Bazeela', ['Bazella', 'Bazilla', 'Bazella stew', 'Peas stew']],
+    ['Kofta red sauce', ['Kofta bil bandora', 'Kofta with tomato', 'Kofta tomato', 'Kofta red']],
+    ['Kofta tahini', ['Kofta with tahini', 'Kofta bil tahini', 'Kofta Bil Khall Wal Tahiniya']],
+    ['Spinach stew', ['Sabanekh', 'Sabanikh']],
+    ['Uzi', ['Ouzi', 'Ozi']],
+    ['Bamye', ['Bamia', 'Bamya', 'Bamieh', 'Okra stew']]
+  ].map(([name, aka], i) => ({ id: 'go' + (i + 1), name, aka }));
+  const CP_SLOTS = [['sat', 0], ['sun1', 1], ['sun2', 1], ['thu', 5]];   // [slot, days after the cycle's Saturday]
+  const CP_ROWS = [['Sat', 'weekend', ['sat']], ['Sun', 'cook 2', ['sun1', 'sun2']], ['Thu', '', ['thu']]];
+  const cpData = () => meta().cookPlan || {};
+  const cpGoTo = () => Array.isArray(cpData().goTo) ? cpData().goTo : CP_DEFAULT;
+  const cpCycles = () => cpData().cycles || {};
+  const cpCycle = start => Object.assign({}, cpCycles()[start] || {});
+  const cpKeys = x => [x.name].concat(x.aka || []).map(mealKey);
+  const cpMatch = name => { const k = mealKey(name); return k ? cpGoTo().find(x => cpKeys(x).includes(k)) || null : null; };
+  const cpFam = n => /kofta/i.test(n) ? 'kofta' : mealKey(n);
+  const cpRecipe = x => { if (!cookBook) { cookLoad(); return null; } for (const n of [x.name].concat(x.aka || [])) { const r = cookFind(n); if (r) return r; } return null; };
+  // The Saturday that starts the cook week shown first: on Thu/Fri it's the coming one (the planning moment), otherwise this one.
+  function cpStart(off = 0) {
+    const td = today(), dow = parseYmd(td).getDay();
+    const base = dow === 4 || dow === 5 ? addDays(td, 6 - dow) : addDays(td, -((dow + 1) % 7));
+    return addDays(base, 7 * off);
+  }
+  const cpDate = (start, k) => addDays(start, (CP_SLOTS.find(s => s[0] === k) || [0, 0])[1]);
+  function cpSave(start, cyc) {
+    const all = Object.assign({}, cpCycles()); all[start] = cyc;
+    Object.keys(all).sort().slice(0, -16).forEach(k => delete all[k]);   // keep 16 cook weeks of history
+    setMeta({ cookPlan: Object.assign({}, cpData(), { cycles: all }) });
+  }
+  // Every time a dish was planned or eaten, as {key, date}: cook-plan slots plus the dinner log.
+  function cpHistory() {
+    const out = [];
+    Object.entries(cpCycles()).forEach(([s, c]) => CP_SLOTS.forEach(([k, o]) => { if (c && c[k]) out.push({ name: c[k], date: addDays(s, o) }); }));
+    const doc = dinnerDoc || {}, byId = {};
+    (Array.isArray(doc.dishes) ? doc.dishes : []).forEach(x => { if (x && x.id) byId[x.id] = x; });
+    (Array.isArray(doc.log) ? doc.log : []).forEach(e => { const d = e && byId[e.dishId]; if (d && e.date) out.push({ name: d.name, date: e.date }); });
+    return out;
+  }
+  function cpLast(x, hist) { const ks = cpKeys(x), td = today(); let last = ''; hist.forEach(h => { if (h.date <= td && h.date > last && ks.includes(mealKey(h.name))) last = h.date; }); return last; }
+  // Last cook week = the 7 days before this cook week starts: what was planned for it, and what the dinner log shows.
+  function cpRecent(start, hist) {
+    const from = addDays(start, -7), set = new Set();
+    hist.forEach(h => { if (h.date >= from && h.date < start) { const x = cpMatch(h.name); if (x) set.add(x.id); } });
+    return set;
+  }
+  function cpSuggest(start, cyc) {
+    const hist = cpHistory(), recent = cpRecent(start, hist), list = cpGoTo();
+    const filled = CP_SLOTS.map(s => cyc[s[0]]).filter(Boolean);
+    const used = new Set(filled.map(n => (cpMatch(n) || {}).id || mealKey(n))), usedFam = new Set(filled.map(cpFam));
+    const last = {}; list.forEach(x => { last[x.id] = cpLast(x, hist); });
+    const byAge = (a, b) => last[a.id] < last[b.id] ? -1 : last[a.id] > last[b.id] ? 1 : 0;
+    const pool = list.filter(x => !used.has(x.id));
+    const fresh = pool.filter(x => !recent.has(x.id)).sort(byAge), again = pool.filter(x => recent.has(x.id)).sort(byAge);
+    const sh = fresh.length ? (ui.cpShift || 0) % fresh.length : 0;
+    const order = fresh.slice(sh).concat(fresh.slice(0, sh), again), out = {};
+    CP_SLOTS.forEach(([k]) => {
+      if (cyc[k] || !order.length) return;
+      let i = order.findIndex(x => !usedFam.has(cpFam(x.name))); if (i < 0) i = 0;
+      const x = order.splice(i, 1)[0]; out[k] = x.name; usedFam.add(cpFam(x.name));
+    });
+    return { out, recent };
+  }
+  // Cook-plan dishes for one date (used by the Week's dinner ideas).
+  function cpDishesOn(d) {
+    const dow = parseYmd(d).getDay(), start = addDays(d, -((dow + 1) % 7)), c = cpCycles()[start] || {};
+    return CP_SLOTS.filter(([k, o]) => c[k] && addDays(start, o) === d).map(([k]) => c[k]);
+  }
+  const cpShort = d => parseYmd(d).toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+  function cpCardHtml() {
+    const off = ui.cpOff || 0, start = cpStart(off), cyc = cpCycle(start), { out: sug, recent } = cpSuggest(start, cyc);
+    const ghosts = Object.keys(sug).length, filled = CP_SLOTS.filter(s => cyc[s[0]]).length;
+    const recentNames = cpGoTo().filter(x => recent.has(x.id)).map(x => x.name);
+    const chip = k => cyc[k]
+      ? `<button type="button" class="cp-dish${ui.cpPick === k ? ' open' : ''}" data-act="cp-pick" data-k="${k}" aria-expanded="${ui.cpPick === k}">${esc(cyc[k])}</button>`
+      : sug[k] ? `<button type="button" class="cp-dish ghost" data-act="cp-use" data-k="${k}" data-n="${esc(sug[k])}" aria-label="Use ${esc(sug[k])}">${esc(sug[k])}<i>+</i></button>`
+      : `<button type="button" class="cp-dish ghost" data-act="cp-pick" data-k="${k}">Pick</button>`;
+    const rows = CP_ROWS.map(([day, note, ks]) => {
+      const d = addDays(start, CP_SLOTS.find(s => s[0] === ks[0])[1]), past = d < today();
+      return `<div class="cp-row${past ? ' past' : ''}"><span class="cp-day"><b>${day}</b><i>${esc(cpShort(d))}${note ? ' · ' + note : ''}</i></span><div class="cp-dishes">${ks.map(chip).join('')}</div></div>
+        ${ks.includes(ui.cpPick) && ui.cpStartOpen === start ? cpPickerHtml(start, cyc, ui.cpPick, recent) : ''}`;
+    }).join('');
+    const lead = ghosts
+      ? (recentNames.length ? `Switching up from last week's ${recentNames.slice(0, 4).join(', ')}.` : 'Suggested from your go-to dishes, longest ago first.')
+      : filled ? 'All four cook slots are set.' : '';
+    // Shops: Friday before the cook week (Sat + Sun dishes), Monday after (Thu dish). Saved ingredients add in one tap.
+    const shops = [['fri', 'Fri', addDays(start, -1), ['sat', 'sun1', 'sun2']], ['mon', 'Mon', addDays(start, 2), ['thu']]].map(([id, lbl, d, ks]) => {
+      const names = ks.map(k => cyc[k]).filter(Boolean); if (!names.length) return '';
+      const n = names.reduce((s, nm) => s + mealLines(mealKey(nm)).length, 0), added = (cyc.shopAdded || {})[id];
+      return `<div class="cp-shop"><span><b>${lbl} ${esc(cpShort(d))} shop</b> · ${esc(names.join(', '))}</span>${n ? `<button class="mini${added ? '' : ' primary'}" data-act="cp-shop" data-s="${id}" ${added ? 'disabled' : ''}>${added ? 'On grocery' : `Add ${n} to grocery`}</button>` : ''}</div>`;
+    }).join('');
+    const end = addDays(start, 5);
+    return `<div class="card cp">
+      <div class="cp-head"><h2>Cook plan</h2><div class="cp-nav"><button type="button" class="sy-idea-more" data-act="cp-off" data-v="-1" aria-label="Earlier cook week">‹</button><span>${esc(cpShort(start))} – ${esc(cpShort(end))}${off === 0 && [4, 5].includes(parseYmd(today()).getDay()) ? ' · next' : ''}</span><button type="button" class="sy-idea-more" data-act="cp-off" data-v="1" aria-label="Later cook week">›</button></div></div>
+      ${lead ? `<p class="cp-lead">${esc(lead)}</p>` : ''}
+      ${rows}
+      ${ghosts ? `<div class="cp-acts"><button class="mini primary" data-act="cp-useall">Use ${ghosts === 1 ? 'this idea' : `these ${ghosts}`}</button><button class="mini" data-act="cp-shuffle">Other ideas</button></div>` : ''}
+      ${shops}
+      ${cpGoToHtml()}
+    </div>`;
+  }
+  function cpPickerHtml(start, cyc, k, recent) {
+    const cur = cyc[k] || '', ck = mealKey(cur), hist = cpHistory();
+    const list = cpGoTo().slice().sort((a, b) => (recent.has(a.id) ? 1 : 0) - (recent.has(b.id) ? 1 : 0));
+    const x = cur ? cpMatch(cur) : null, r = x ? cpRecipe(x) : (cur ? cookFind(cur) : null);
+    return `<div class="cp-picker">
+      <div class="cp-opts">${list.map(g => { const on = cpKeys(g).includes(ck), was = recent.has(g.id), l = cpLast(g, hist);
+        return `<button type="button" class="sy-idea${on ? ' on' : ''}${was ? ' was' : ''}" data-act="cp-set" data-k="${k}" data-n="${esc(g.name)}" title="${l ? 'Last ' + esc(cpShort(l)) : 'Not logged yet'}">${esc(g.name)}${was ? ' <i>last wk</i>' : ''}</button>`; }).join('')}</div>
+      <div class="cp-other"><input type="text" id="cpOther" data-enter="cp-other" data-k="${k}" placeholder="Something else" aria-label="Something else"><button class="mini" data-act="cp-other" data-k="${k}">Set</button></div>
+      <div class="cp-acts">${r ? `<button class="mini" data-act="ck-open" data-id="${esc(r.id)}">Recipe</button>` : ''}${cur ? `<button class="mini" data-act="cp-set" data-k="${k}" data-n="">Clear</button>` : ''}<button class="mini" data-act="cp-close">Done</button></div>
+    </div>`;
+  }
+  function cpGoToHtml() {
+    const list = cpGoTo();
+    return `<details class="cp-goto"${ui.cpGoOpen ? ' open' : ''} data-cp-go><summary>Go-to dishes · ${list.length}</summary>
+      ${list.map(x => { const r = cpRecipe(x), k = mealKey(x.name), n = mealLines(k).length, edit = ui.cpIng === x.id;
+        return `<div class="cp-go"><span class="cp-go-name">${esc(x.name)}</span>
+          ${r ? `<button class="mini" data-act="ck-open" data-id="${esc(r.id)}">Recipe</button>` : ''}
+          <button class="mini" data-act="cp-ing" data-id="${esc(x.id)}" aria-expanded="${edit}">${n ? `${n} ingredient${n === 1 ? '' : 's'}` : 'Ingredients'}</button>
+          <button class="mini cp-x" data-act="cp-rm" data-id="${esc(x.id)}" aria-label="Remove ${esc(x.name)} from go-to dishes">×</button></div>
+          ${edit ? `<div class="sy-mealrow"><textarea id="cpIng" aria-label="Ingredients for ${esc(x.name)}" placeholder="One per line. Add the store if you like: rice at Costco">${esc((meta().mealItems || {})[k] || '')}</textarea>
+            <button class="mini primary" data-act="cp-ing-save" data-id="${esc(x.id)}">Save ingredients</button><button class="mini" data-act="cp-ing" data-id="${esc(x.id)}">Cancel</button></div>` : ''}`; }).join('')}
+      <div class="cp-other"><input type="text" id="cpAdd" data-enter="cp-add" placeholder="Add a go-to dish" aria-label="Add a go-to dish"><button class="mini" data-act="cp-add">Add</button></div>
+    </details>`;
+  }
+  // Set one slot (empty name clears it), with Undo.
+  function cpSet(start, k, name) {
+    const cyc = cpCycle(start), prev = cyc[k] || '';
+    name = String(name || '').trim(); if (name === prev) return;
+    cyc[k] = name; if (cyc.shopAdded) delete cyc.shopAdded[k === 'thu' ? 'mon' : 'fri'];
+    cpSave(start, cyc); render();
+    const day = k === 'thu' ? 'Thursday' : k === 'sat' ? 'Saturday' : 'Sunday';
+    toast(name ? `${name} for ${day}.` : `Cleared ${prev} from ${day}.`, () => { const c = cpCycle(start); c[k] = prev; cpSave(start, c); render(); });
+  }
+  // Thu/Fri (and Saturday if still empty): one line above the Plan's panels that opens the cook plan.
+  function cpAddGoTo() {
+    const inp = $('cpAdd'), v = inp && inp.value.trim(); if (!v) { inp && inp.focus(); return; }
+    if (cpMatch(v)) { toast(`${cpMatch(v).name} is already a go-to dish.`); return; }
+    ui.cpGoOpen = true; saveUi();
+    setMeta({ cookPlan: Object.assign({}, cpData(), { goTo: cpGoTo().concat({ id: 'go' + Date.now().toString(36), name: v, aka: [] }) }) }); render();
+    toast(`${v} added to go-to dishes.`);
+  }
+  document.addEventListener('toggle', e => { const t = e.target; if (t && t.matches && t.matches('[data-cp-go]') && !!ui.cpGoOpen !== t.open) { ui.cpGoOpen = t.open; saveUi(); } }, true);
+  function cpNudgeHtml(tab) {
+    if (tab === 'cook') return '';
+    const dow = parseYmd(today()).getDay(); if (![4, 5, 6].includes(dow)) return '';
+    const start = cpStart(0), cyc = cpCycle(start), empty = CP_SLOTS.filter(s => !cyc[s[0]]).length; if (!empty) return '';
+    return `<button type="button" class="cp-nudge" data-act="cp-go"><span><b>Plan ${dow === 6 ? "this week's" : "next week's"} cooking</b><i>Sat, Sun ×2 and Thu · ${empty} to pick</i></span><span aria-hidden="true">›</span></button>`;
   }
   function saveSync(mon, patch) {
     const all = Object.assign({}, syncAll()); all[mon] = Object.assign(syncWeekOf(mon), patch);
@@ -8367,6 +8567,7 @@ Rules:
     document.querySelectorAll('.rit-mode').forEach(b => { const on = b.dataset.mode === tab; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); });
     $('ritualDay').hidden = tab !== 'day'; $('ritualWeek').hidden = tab !== 'week'; $('ritualTax').hidden = tab !== 'tax'; $('ritualRoad').hidden = tab !== 'road'; $('ritualJournal').hidden = tab !== 'journal'; $('ritualCook').hidden = tab !== 'cook';
     if (tab === 'cook') renderCook();
+    { const cn = $('cookNudge'); if (cn) cn.innerHTML = cpNudgeHtml(tab); }
     if (tab === 'journal') { const jf = $('journalFrame'); if (jf && !jf.getAttribute('src')) jf.setAttribute('src', jf.dataset.src); }   // load the journal only when it is opened
     if (!(ui.tab === 'schedule' && ui.sub === 'plan')) { $('ritualEve').innerHTML = ''; return; }   // keeps ids unique while hidden
     // Wrap-up opens itself in the evening, and the check-in opens when you pick Week; otherwise the user's own toggle sticks.
@@ -8801,6 +9002,35 @@ Rules:
         case 'ck-kind': ui.cookKind = el.dataset.k; saveUi(); render(); break;
         case 'ck-open': ui.tab = 'schedule'; ui.sub = 'plan'; ui.ritual = 'cook'; ui.ritualAt = Date.now(); ui.cookOpen = el.dataset.id; saveUi(); render(); window.scrollTo({ top: 0 }); break;
         case 'ck-back': ui.cookOpen = null; saveUi(); render(); break;
+        // cook plan (Dec 21)
+        case 'cp-go': ui.cpOff = 0; ui.cookOpen = null; openRitual('cook'); break;
+        case 'cp-off': ui.cpOff = (ui.cpOff || 0) + Number(el.dataset.v); ui.cpPick = null; ui.cpShift = 0; saveUi(); render(); break;
+        case 'cp-pick': { const k = el.dataset.k, start = cpStart(ui.cpOff || 0), same = ui.cpPick === k && ui.cpStartOpen === start;
+          ui.cpPick = same ? null : k; ui.cpStartOpen = start; saveUi(); render(); break; }
+        case 'cp-close': ui.cpPick = null; saveUi(); render(); break;
+        case 'cp-use': cpSet(cpStart(ui.cpOff || 0), el.dataset.k, el.dataset.n); break;
+        case 'cp-set': { const k = el.dataset.k; ui.cpPick = null; saveUi(); cpSet(cpStart(ui.cpOff || 0), k, el.dataset.n); break; }
+        case 'cp-other': { const inp = $('cpOther'), v = inp && inp.value.trim(); if (!v) { inp && inp.focus(); break; } ui.cpPick = null; saveUi(); cpSet(cpStart(ui.cpOff || 0), el.dataset.k, v); break; }
+        case 'cp-useall': { const start = cpStart(ui.cpOff || 0), prev = cpCycle(start), { out } = cpSuggest(start, prev), n = Object.keys(out).length; if (!n) break;
+          cpSave(start, Object.assign(cpCycle(start), out)); render();
+          toast(`${n} dish${n === 1 ? '' : 'es'} planned.`, () => { cpSave(start, prev); render(); }); break; }
+        case 'cp-shuffle': ui.cpShift = (ui.cpShift || 0) + 1; render(); break;
+        case 'cp-shop': { const start = cpStart(ui.cpOff || 0), cyc = cpCycle(start), id = el.dataset.s, ks = id === 'mon' ? ['thu'] : ['sat', 'sun1', 'sun2'];
+          const before = new Set(Object.keys(S.grocery)); let n = 0;
+          ks.map(k => cyc[k]).filter(Boolean).forEach(nm => mealLines(mealKey(nm)).forEach(l => { n += addGrocery(l) || 0; }));
+          cyc.shopAdded = Object.assign({}, cyc.shopAdded, { [id]: true }); cpSave(start, cyc); render();
+          const fresh = Object.keys(S.grocery).filter(g => !before.has(g));
+          toast(n ? `${n} added to your grocery lists.` : 'Already on your grocery lists.', n ? () => {
+            fresh.forEach(g => { if (S.grocery[g]) stage('grocery', Object.assign({}, S.grocery[g], { archived: true })); });
+            const c = cpCycle(start); if (c.shopAdded) delete c.shopAdded[id]; cpSave(start, c); render(); } : null); break; }
+        case 'cp-ing': ui.cpIng = ui.cpIng === el.dataset.id ? null : el.dataset.id; ui.cpGoOpen = true; saveUi(); render(); break;
+        case 'cp-ing-save': { const x = cpGoTo().find(g => g.id === el.dataset.id), ta = $('cpIng'); if (!x || !ta) break;
+          setMeta({ mealItems: Object.assign({}, meta().mealItems, { [mealKey(x.name)]: ta.value.trim() }) });
+          ui.cpIng = null; saveUi(); render(); toast(`Ingredients saved for ${x.name}.`); break; }
+        case 'cp-rm': { const list = cpGoTo(), x = list.find(g => g.id === el.dataset.id); if (!x) break;
+          setMeta({ cookPlan: Object.assign({}, cpData(), { goTo: list.filter(g => g.id !== x.id) }) }); render();
+          toast(`Removed ${x.name} from go-to dishes.`, () => { setMeta({ cookPlan: Object.assign({}, cpData(), { goTo: list }) }); render(); }); break; }
+        case 'cp-add': cpAddGoTo(); break;
         case 'ck-need': { const id = el.dataset.id, s2 = cookNeedSet(id), k = el.dataset.k; s2.has(k) ? s2.delete(k) : s2.add(k);
           ui.cookNeed[id] = [...s2]; saveUi(); renderCook(); break; }
         case 'ck-grocery': { const r = (cookBook || []).find(x => x.id === el.dataset.id); if (!r) break;
