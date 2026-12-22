@@ -750,6 +750,7 @@ details.fold.sub > summary { min-height: 48px; }
 .dress-pen { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; padding: 0; }
 .as-acts .mini.ico { min-width: 48px; min-height: 48px; padding: 0; font-size: 1.25rem; line-height: 1; display: inline-flex; align-items: center; justify-content: center; }
 .as-acts { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+.as-acts .mini.lbl { min-height: 44px; padding: 0 12px; display: inline-flex; align-items: center; gap: 6px; font-size: 0.8125rem; font-weight: 600; }
 .as-acts a.mini { text-decoration: none; display: inline-flex; align-items: center; }
 .as-wx-t { flex: 1 1 220px; min-width: 0; color: var(--body); line-height: 1.45; }
 .as-top-row { display: flex; align-items: center; gap: 10px; min-height: 40px; font-size: 0.9375rem; }
@@ -934,6 +935,7 @@ body.cmd-open { overflow: hidden; }
 /* Plan ritual */
 .rit-modes { display: flex; gap: 6px; padding: 4px; margin-bottom: 14px; border-radius: 14px; background: var(--soft); border: 1px solid var(--border); overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; scroll-snap-type: x proximity; }
 .rit-modes::-webkit-scrollbar { display: none; }
+.rit-modes { -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent); }
 .rit-mode { flex: 0 0 auto; min-width: 88px; scroll-snap-align: start; min-height: 56px; border: 0; border-radius: 10px; background: none; color: var(--muted); cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; padding: 6px 12px; white-space: nowrap; }
 .rit-mode b { font-size: 0.9375rem; color: inherit; }
 .rit-mode span { font-size: 0.6875rem; }
@@ -6849,7 +6851,8 @@ Rules:
 
   function familyHtml() {
     const parts = [], line = omarLine();
-    const buttons = `<span class="as-acts">${!fam.off && hh.me === 'farah' ? '<button class="mini ico" data-act="ho-open" aria-label="Handoff to Omar" title="Handoff to Omar">📋</button>' : ''}<button class="mini ico" data-act="sick-open" aria-label="Kid sick" title="Kid sick">🤒</button></span>`;
+    const IC = { ho: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4h6v3H9zM9 12h6M9 16h4"/></svg>', sick: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 14.8V5a2 2 0 0 0-4 0v9.8a4 4 0 1 0 4 0zM12 9v7"/></svg>' };
+    const buttons = `<span class="as-acts">${!fam.off && hh.me === 'farah' ? `<button class="mini lbl" data-act="ho-open" aria-label="Handoff to Omar" title="Handoff to Omar">${IC.ho}<span>Handoff</span></button>` : ''}<button class="mini lbl" data-act="sick-open" aria-label="Kid sick" title="Kid sick">${IC.sick}<span>Sick day</span></button></span>`;
     parts.push(`<div class="fam-line">${line ? `<span class="fam-t">${esc(line)}</span>` : '<span></span>'}${buttons}</div>`);
     parts.push(handoffInboxHtml());
     if (sickCfg().active && ui.sickOpen !== false) parts.push(sickHtml());
@@ -8637,7 +8640,7 @@ Rules:
   function renderRitual() {
     const wrap = $('sub-plan'); if (!wrap) return;
     const mode = ritualMode(), tab = mode === 'evening' || mode === 'meals' ? 'day' : mode === 'month' ? 'tax' : mode;   // wrap-up lives inside Today; a saved 'month' is now Tax; dinners moved to the Recap
-    document.querySelectorAll('.rit-mode').forEach(b => { const on = b.dataset.mode === tab; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); });
+    document.querySelectorAll('.rit-mode').forEach(b => { const on = b.dataset.mode === tab; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); if (on && b.scrollIntoView) { try { b.scrollIntoView({ inline: 'center', block: 'nearest' }); } catch (e) {} } });
     $('ritualDay').hidden = tab !== 'day'; $('ritualWeek').hidden = tab !== 'week'; $('ritualTax').hidden = tab !== 'tax'; $('ritualRoad').hidden = tab !== 'road'; $('ritualJournal').hidden = tab !== 'journal'; $('ritualCook').hidden = tab !== 'cook';
     if (tab === 'cook') renderCook();
     { const cn = $('cookNudge'); if (cn) cn.innerHTML = cpNudgeHtml(tab); }
@@ -8712,11 +8715,21 @@ Rules:
     if ((m = s.match(/\b(?:at\s+)?(\d{1,2})(?::(\d{2}))?\s*(am|pm|a\.m\.|p\.m\.)\b/))) { let h = +m[1] % 12; if (/^p/.test(m[3])) h += 12; time = h * 60 + (+m[2] || 0); cut(m[0]); }
     else if ((m = s.match(/\bat\s+(\d{1,2})(?::(\d{2}))?\b/))) { let h = +m[1]; if (h < 8) h += 12; time = h * 60 + (+m[2] || 0); cut(m[0]); }
     else if ((m = s.match(/\b(noon|midday)\b/))) { time = 12 * 60; cut(m[0]); }
+    // Softer phrases: "in 2 hours", "this afternoon", "tomorrow morning", "after school".
+    if (time == null) {
+      if ((m = s.match(/\bin (\d{1,2}) (hours?|hrs?|minutes?|mins?)\b/))) { const n = new Date(), mins = n.getHours() * 60 + n.getMinutes() + (/^h/.test(m[2]) ? +m[1] * 60 : +m[1]); if (mins < 24 * 60) { time = Math.ceil(mins / 5) * 5; date = td; cut(m[0]); } }
+      else if ((m = s.match(/\b(this|tomorrow|tmrw|tmr)\s+(morning|afternoon|evening)\b/))) { time = { morning: 9, afternoon: 15, evening: 18 }[m[2]] * 60; date = m[1] === 'this' ? td : addDays(td, 1); cut(m[0]); }
+      else if ((m = s.match(/\bafter school\b/))) { time = 15 * 60 + 30; cut(m[0]); }
+      else if ((m = s.match(/\bafter lunch\b/))) { time = 13 * 60; cut(m[0]); }
+      else if ((m = s.match(/\bbefore bed\b/))) { time = 20 * 60 + 30; cut(m[0]); }
+    }
     if ((m = s.match(/\b(today|tonight)\b/))) { date = td; if (m[1] === 'tonight' && time == null) time = 19 * 60; cut(m[0]); }
     else if ((m = s.match(/\b(tomorrow|tmrw|tmr)\b/))) { date = addDays(td, 1); cut(m[0]); }
     else if ((m = s.match(/\bnext week\b/))) { const dow = parseYmd(td).getDay(); date = addDays(td, ((8 - dow) % 7) || 7); cut(m[0]); }
     else if ((m = s.match(/\b(this )?weekend\b/))) { const dow = parseYmd(td).getDay(); date = dow === 6 || dow === 0 ? td : addDays(td, 6 - dow); cut(m[0]); }
     else if ((m = s.match(/\bin (\d{1,2}) days?\b/))) { date = addDays(td, +m[1]); cut(m[0]); }
+    else if ((m = s.match(/\bin (\d{1,2}) weeks?\b/))) { date = addDays(td, +m[1] * 7); cut(m[0]); }
+    else if ((m = s.match(/\b(?:on )?the (\d{1,2})(?:st|nd|rd|th)\b/)) && +m[1] >= 1 && +m[1] <= 31) { const y0 = parseYmd(td); let d = ymd(new Date(y0.getFullYear(), y0.getMonth(), +m[1])); if (d < td) d = ymd(new Date(y0.getFullYear(), y0.getMonth() + 1, +m[1])); date = d; cut(m[0]); }
     else if ((m = s.match(/\b(next |this |on )?(sun|mon|tue|tues|wed|thu|thur|thurs|fri|sat)(day|nesday|rsday|urday|sday)?\b/))) {
       const idx = DOW_FULL.findIndex(d => d.startsWith(m[2].slice(0, 3))), dow = parseYmd(td).getDay();
       let add = (idx - dow + 7) % 7; if (add === 0) add = 7; if (m[1] && m[1].trim() === 'next' && add < 7) add += 7;
@@ -8785,14 +8798,30 @@ Rules:
     sortDump(dump);
     setTimeout(() => { const r = $('reviewBox'); if (r && r.scrollIntoView) r.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 60);
   }
+  // Free "smarter" reading: no API key. Copies the text with instructions, opens Claude, and you paste its tidy lines back into this box.
+  function askClaudeResult(q) {
+    return { kind: 'do', title: 'Ask Claude to read this', sub: 'Free. Copies it with instructions, then opens Claude. Paste the answer back here.',
+      run: async () => {
+        const prompt = 'Turn the text below into lines for my family planner. One line per item, plain words, no bullets or numbering. Write dates like "Sat Jan 10 3pm". Events and to-dos as short sentences. Groceries as "milk at Costco". Put anything unclear on the last line starting with "Check:".\n\n' + q;
+        let ok = false; try { await navigator.clipboard.writeText(prompt); ok = true; } catch (e) {}
+        closeCmd(); toast(ok ? 'Copied. Paste it into Claude.' : 'Couldn’t copy. Select the text and copy it yourself.');
+        if (ok) { try { window.open('https://claude.ai/new', '_blank', 'noopener'); } catch (e) {} }
+      } };
+  }
   function cmdResults(raw) {
-    const q = raw.trim(), lc = q.toLowerCase().replace(/[?.!]+$/, '').trim(), out = [];
+    const q = raw.trim(), out = [];
+    // Natural phrasing: drop the polite or filler opening so "can you please remind me to call the dentist" reads like "call the dentist".
+    const FILLER = /^(?:(?:hey|hi|ok|okay|so|um|uh|also)[,\s]+)?(?:(?:can|could|would|will) you(?: please)?|please|(?:(?:i|we)(?:'ll| will|'d| would)? )?(?:need|have|got|want|should|must) to|gotta|don'?t forget to|remember to|make sure (?:to|that i|that we|i|we)|we(?:'ve| have)? (?:got )?to|remind me to|remind me)\s+/i;
+    let lc = q.toLowerCase().replace(/[?.!]+$/, '').trim();
+    for (let i = 0; i < 2 && FILLER.test(lc); i++) lc = lc.replace(FILLER, '');
+    const wasReminder = /^(?:.*?)remind me/i.test(q);
     if (!lc) return [];
     if (isDump(q)) {
       const n = q.split(/\n+|\s*[,;]\s*/).filter(x => x.trim()).length;
       out.push({ kind: 'do', title: `Sort ${n} things into tasks, groceries and ideas`, sub: 'You review before anything is added', top: true, run: () => runDump(q) });
       if (!/\n/.test(q)) out.push({ kind: 'do', title: `Add as one task: “${capFirst(q.length > 50 ? q.slice(0, 49) + '…' : q)}”`, sub: 'Keep it together',
         run: () => { const t = makeTask({ title: capFirst(q), category: guessCategory(q), date: today(), source: 'command' }); put('tasks', t); lsSet(LS.draft, ''); $('cmdInput').value = ''; closeCmd(); toast('Added.', () => { unstage('tasks', t.id); commit(); }); } });
+      if (q.length > 80) out.push(askClaudeResult(q));
       return out;
     }
     const td = today();
@@ -8840,6 +8869,26 @@ Rules:
       const st = stores().find(x => norm(x).replace(/ /g, '').startsWith(norm(storeTxt).replace(/ /g, '').replace(/^tjs?$/, 'traderjoe').slice(0, 5)));
       if (st) out.push({ kind: 'do', title: `Add ${items} to ${st}`, sub: 'Grocery list', top: true, run: () => { addGrocery(items, st); closeCmd(); toast(`Added to ${st}.`); } });
     }
+    // Out of something / running low: groceries, sent to the store you last bought it at.
+    const FOOD = /\b(milk|eggs?|bread|butter|cheese|yogh?urt|labneh|hummus|pita|fruit|apples?|bananas?|berries|grapes|rice|pasta|chicken|beef|lamb|fish|meat|veg(?:gies|etables)?|lettuce|spinach|tomato(?:es)?|cucumbers?|onions?|potato(?:es)?|cereal|oats|juice|water|coffee|tea|snacks?|diapers?|wipes|formula|soap|detergent|paper towels?|toilet paper|olive oil|flour|sugar|salt|dates|nuts|crackers|cheerios|oil)\b/;
+    if ((m = lc.match(/^(?:we(?:'re| are)|i(?:'m| am)|we|i)?\s*(?:out of|low on|running (?:out of|low on)|ran out of|are out of|need more|need some|need|pick up|grab|get|buy)\s+(.+)$/)) && (FOOD.test(m[1]) || /^(?:we(?:'re| are)|i(?:'m| am)|we|i)?\s*(?:out of|low on|running|ran out)/.test(lc)) && !out.some(r => r.kind === 'do')) {
+      const items = m[1].split(/\s*,\s*|\s+and\s+/).map(x => x.replace(/^(?:some|more|a|the)\s+/, '').trim()).filter(Boolean);
+      const known = Object.values(S.grocery);
+      const storeOf = it => { const h = known.filter(g => norm(g.item) === norm(it)).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0))[0]; return h ? h.store : null; };
+      const by = {};
+      items.forEach(it => { const st = storeOf(it) || ui.store || 'Costco'; (by[st] ||= []).push(it); });
+      Object.entries(by).forEach(([st, its], k) => out.push({ kind: 'do', title: `Add ${its.join(', ')} to ${st}`, sub: 'Grocery list', top: k === 0, run: () => { addGrocery(its.join(', '), st); closeCmd(); toast(`Added to ${st}.`); } }));
+    }
+    // Ask Omar: "tell/ask/remind Omar to …".
+    if ((m = lc.match(/^(?:tell|ask|remind)\s+omar\s+(?:to\s+)?(.+)$/)) && hh.me === 'farah') {
+      const w = parseWhen(m[1]), title = capFirst((w.rest || m[1]).replace(/\s+/g, ' ').trim());
+      out.push({ kind: 'do', title: `Ask Omar: ${title}`, sub: w.date ? `For ${dayName(w.date)}` : 'New household task for Omar', top: true, run: () => { closeCmd(); hhSend({ op: 'add', title, to: 'omar', date: w.date || null }, `Sent to Omar: ${title}`); } });
+    }
+    // "When is swim?" answers from your tasks.
+    if ((m = lc.match(/^(?:when(?:'s| is| are| does)|what time(?: is| are| does)|what day(?: is| are| does))\s+(?:the |my |our )?(.+?)(?:\s+(?:start|begin|happen))?$/))) {
+      const hits = findTasks(m[1], 3).filter(isOpen);
+      out.push({ kind: 'say', title: hits.length ? `${capFirst(m[1])}: ${hits.map(t => `${t.date ? dayLabel(t.date) : 'no date'}${t.time ? ' at ' + t.time : ''}`).join(' · ')}` : `I can't find “${m[1]}” on your list.`, items: hits });
+    }
     // Add a task (always offered for free text that isn't a pure question or navigation).
     const isQuestion = /^(what|where|how|when|who|show|list)\b/.test(lc) || out.some(r => r.kind === 'say');
     const isCommand = /^(move|push|reschedule|bump|shift|put|give|hand|send|assign|pass|done|did|finish|complete|check off|tick|mark|drop|let go|delete|remove|cancel|skip)\b/.test(lc) || out.some(r => r.kind === 'do');
@@ -8862,11 +8911,13 @@ Rules:
       Object.values(S.notes).filter(n => hit(n.text)).slice(0, 2).forEach(n => out.push({ kind: 'find', title: n.text, sub: 'Idea', run: () => { ui.tab = 'projects'; saveUi(); closeCmd(); render(); } }));
       Object.values(S.grocery).filter(g => !g.archived && !g.checked && hit(g.item)).slice(0, 2).forEach(g => out.push({ kind: 'find', title: g.item, sub: `On the ${g.store} list`, run: () => { ui.tab = 'grocery'; ui.open['g-' + g.store] = true; saveUi(); closeCmd(); render(); } }));
     }
+    // Free fallback for anything long or unclear: hand it to Claude (your own plan), then paste the answer back here.
+    if (q.length > 80 || (!out.some(r => r.kind !== 'find') && q.length > 25)) out.push(askClaudeResult(q));
     // Put the most likely action first.
     return out.sort((a, b) => (b.top ? 1 : 0) - (a.top ? 1 : 0) || ['say', 'do', 'go', 'find'].indexOf(a.kind) - ['say', 'do', 'go', 'find'].indexOf(b.kind));
   }
   let cmdRes = [];
-  const CMD_EXAMPLES = ['milk, call dentist, pumpkin carving Saturday', 'move swim to Thursday', 'what’s due this week', 'buy milk at Costco', 'give trash to Omar', 'call dentist tomorrow 10am', 'plan my evening', 'school radar'];
+  const CMD_EXAMPLES = ['milk, call dentist, pumpkin carving Saturday', 'we’re out of milk and eggs', 'move swim to Thursday', 'when is swim', 'remind Omar to call the bank', 'call dentist tomorrow morning', 'what’s due this week', 'plan my evening'];
   function renderCmd() {
     const list = $('cmdList'); if (!list) return;
     const q = $('cmdInput').value;

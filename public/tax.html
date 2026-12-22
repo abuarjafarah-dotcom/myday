@@ -14,8 +14,8 @@ header{padding:18px 16px 0;max-width:1000px;margin:0 auto}
 .top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
 h1{font-size:21px;margin:0;font-weight:600}
 .sub{color:var(--muted);font-size:13px;margin:4px 0 12px}
-nav{display:flex;gap:4px;flex-wrap:wrap;border-bottom:1px solid var(--line)}
-nav button{background:none;border:none;padding:10px 12px;cursor:pointer;color:var(--muted);font-size:14px;border-bottom:2px solid transparent;font:inherit}
+nav{display:flex;gap:2px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--line)}nav::-webkit-scrollbar{display:none}
+nav button{background:none;border:none;padding:10px 9px;white-space:nowrap;flex:0 0 auto;cursor:pointer;color:var(--muted);font-size:14px;border-bottom:2px solid transparent;font:inherit}
 nav button.active{color:var(--ink);border-bottom-color:var(--accent);font-weight:600}
 main{padding:16px;max-width:1000px;margin:0 auto}
 #status{max-width:1000px;margin:10px auto 0;padding:0 16px;color:var(--good);font-size:13px;min-height:18px}
@@ -37,6 +37,35 @@ th{font-size:12px;color:var(--muted);font-weight:600}
 .muted{color:var(--muted);font-size:13px}
 .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .wrap{overflow-x:auto}
+.ans-h{font-size:18px;font-weight:600;line-height:1.3;margin-bottom:10px}
+.ans-row{margin:10px 0}.ans-l{display:flex;justify-content:space-between;gap:8px;margin-bottom:4px;flex-wrap:wrap}
+.bar{height:10px;border-radius:99px;background:var(--tag);overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--accent);border-radius:99px;transition:width .3s}
+.bar.over i{background:var(--good)}
+.on{color:var(--muted);font-size:11px;margin-left:4px}
+.grp{border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:10px;background:var(--card);touch-action:pan-y;transition:transform .15s}
+.grp .gh{display:flex;justify-content:space-between;gap:8px;align-items:baseline;margin-bottom:8px}
+.grp .gh b{font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{min-height:44px;padding:0 14px;border-radius:99px;border:1px solid var(--line);background:none;color:var(--ink);font:inherit;cursor:pointer}
+.chip.pri{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.grp details{margin-top:8px}.grp summary{cursor:pointer;color:var(--muted);font-size:13px;min-height:32px;display:flex;align-items:center}
+.one{display:grid;grid-template-columns:1fr auto;gap:6px 8px;padding:8px 0;border-top:1px solid var(--line);align-items:center}
+.one select{grid-column:1/-1}
+#undoBar{position:fixed;left:12px;right:12px;bottom:12px;max-width:560px;margin:0 auto;background:var(--ink);color:var(--bg);padding:10px 14px;border-radius:12px;display:none;align-items:center;justify-content:space-between;gap:12px;z-index:9}
+#undoBar button{background:none;border:1px solid currentColor;color:inherit;border-radius:8px;min-height:40px;padding:0 14px;font:inherit;cursor:pointer}
+@media (max-width:640px){
+ table.rt thead{display:none}
+ table.rt,table.rt tbody{display:block}
+ table.rt tr{display:grid;grid-template-columns:1fr auto;gap:4px 10px;padding:10px 0;border-bottom:1px solid var(--line)}
+ table.rt td{border:0;padding:0;display:block}
+ table.rt td:nth-child(1){grid-column:1;color:var(--muted);font-size:12px}
+ table.rt td:nth-child(5){grid-column:2;grid-row:1/3;text-align:right;font-weight:600}
+ table.rt td:nth-child(2){grid-column:1}
+ table.rt td:nth-child(3){grid-column:1/-1}
+ table.rt td:nth-child(4){grid-column:1;color:var(--muted);font-size:12px}
+ table.rt td:nth-child(6){grid-column:2;text-align:right}
+ table.rt td:nth-child(3) select{width:100%;min-height:44px}
+}
 </style>
 </head>
 <body>
@@ -46,14 +75,14 @@ th{font-size:12px;color:var(--muted);font-weight:600}
     <div class="row"><select id="year" class="auto"></select></div>
   </div>
   <nav id="nav" style="display:none">
-    <button data-tab="list" class="active">Transactions</button>
-    <button data-tab="add">Add</button>
-    <button data-tab="import">Import</button>
-    <button data-tab="summary">Summary</button>
+    <button data-tab="summary" class="active">Summary</button>
+    <button data-tab="sort" id="navSort">To sort</button>
+    <button data-tab="list">Transactions</button>
     <button data-tab="settings">Settings</button>
   </nav>
 </header>
 <div id="status"></div>
+<div id="undoBar" role="status"><span id="undoMsg"></span><button id="undoBtn">Undo</button></div>
 <main>
   <div id="gate" class="card" style="max-width:420px;display:none">
     <p id="gateMsg"></p>
@@ -61,20 +90,28 @@ th{font-size:12px;color:var(--muted);font-weight:600}
   </div>
 
   <div id="app" style="display:none">
-    <section id="tab-list" class="active">
+    <section id="tab-sort">
       <div class="card" id="queueCard" style="display:none">
-        <div class="row" style="justify-content:space-between;margin-bottom:8px"><strong>To sort</strong><span class="muted" id="queueCount"></span></div>
-        <p class="muted" style="margin-top:0">These didn't match a rule. Pick a bucket and the app remembers it for future imports.</p>
-        <div class="wrap"><table><thead><tr><th>Date</th><th>Description</th><th class="num">Amount</th><th>Bucket</th></tr></thead><tbody id="queueBody"></tbody></table></div>
+        <div class="row" style="justify-content:space-between;margin-bottom:6px"><strong>To sort</strong><span class="muted" id="queueCount"></span></div>
+        <p class="muted" style="margin-top:0">One tap sorts every purchase from that merchant and remembers it for future imports. Swipe a merchant left for Personal. Undo is on the bar that appears.</p>
+        <div class="row" style="margin:8px 0 12px"><button class="ghost" id="starterBtn">Send everyday shopping to Personal</button><span class="muted" id="starterNote"></span></div>
+        <div id="queueGroups"></div>
       </div>
+      <div class="card" id="queueDone" style="display:none"><strong>Everything is sorted.</strong><p class="muted" style="margin-bottom:0">New purchases that no rule matches will show up here.</p></div>
+    </section>
+
+    <section id="tab-list">
+      <div class="card row" style="justify-content:space-between"><div class="row"><button class="primary" id="goAdd">Add purchase</button><button class="ghost" id="goImport">Import statement</button></div></div>
+      <div class="card" id="staleCard" style="display:none"><span id="staleMsg"></span></div>
       <div class="card row"><select id="filterBucket" class="auto"></select><span class="muted" id="count"></span></div>
       <div class="card wrap">
-        <table><thead><tr><th>Date</th><th>Description</th><th>Bucket</th><th>Card</th><th class="num">Amount</th><th></th></tr></thead><tbody id="txBody"></tbody></table>
+        <table class="rt"><thead><tr><th>Date</th><th>Description</th><th>Bucket</th><th>Card</th><th class="num">Amount</th><th></th></tr></thead><tbody id="txBody"></tbody></table>
         <p class="muted" id="emptyMsg" style="display:none">No transactions for this year yet. Use Import to add a statement.</p>
       </div>
     </section>
 
     <section id="tab-add">
+      <div class="row" style="margin-bottom:10px"><button class="ghost" data-back>Back to Transactions</button></div>
       <div class="card">
         <div class="grid">
           <div><label>Date</label><input type="date" id="fDate"></div>
@@ -89,6 +126,7 @@ th{font-size:12px;color:var(--muted);font-weight:600}
     </section>
 
     <section id="tab-import">
+      <div class="row" style="margin-bottom:10px"><button class="ghost" data-back>Back to Transactions</button></div>
       <div class="card">
         <p class="muted" style="margin-top:0">Upload a CSV from any card or bank, or a Chase statement PDF. Rules sort each row into a bucket. Duplicates are skipped, so re-uploading a statement is safe.</p>
         <input type="file" id="csvFile" accept=".csv,text/csv">
@@ -111,7 +149,24 @@ th{font-size:12px;color:var(--muted);font-weight:600}
       </div>
     </section>
 
-    <section id="tab-summary">
+    <section id="tab-summary" class="active">
+      <div class="card" id="answerCard">
+        <div class="ans-h" id="ansMain">Add your figures to see the answer.</div>
+        <div class="ans-row"><div class="ans-l"><b>Minnesota</b><span id="ansMN" class="muted"></span></div><div class="bar"><i id="barMN"></i></div></div>
+        <div class="ans-row"><div class="ans-l"><b>Federal (rough)</b><span id="ansFed" class="muted"></span></div><div class="bar"><i id="barFed"></i></div></div>
+        <p class="muted" id="ansNote" style="margin:8px 0 0"></p>
+        <div class="row" style="margin-top:10px"><button class="ghost" id="ansSort" style="display:none"></button></div>
+      </div>
+      <div class="card">
+        <strong>Big items that never show up on a card</strong>
+        <p class="muted" style="margin-top:4px">Type the yearly figure once. The date shows when you last checked it.</p>
+        <div class="grid" style="margin-top:8px">
+          <div><label>Mortgage interest <span class="on" data-on="mortgage_interest"></span></label><input type="number" inputmode="decimal" id="mortgage_interest" data-key="mortgage_interest"></div>
+          <div><label>Property tax <span class="on" data-on="property_tax"></span></label><input type="number" inputmode="decimal" id="property_tax" data-key="property_tax"></div>
+          <div><label>Charitable gifts (incl. payroll giving) <span class="on" data-on="charitable_gifts"></span></label><input type="number" inputmode="decimal" id="charitable_gifts" data-key="charitable_gifts"></div>
+          <div><label>Daycare paid by bank transfer <span class="on" data-on="daycare_transfer"></span></label><input type="number" inputmode="decimal" data-key="daycare_transfer"></div>
+        </div>
+      </div>
       <div class="card wrap">
         <strong>Totals by bucket</strong>
         <table style="margin-top:8px"><thead><tr><th>Bucket</th><th>Treatment</th><th class="num">Total</th></tr></thead><tbody id="bucketTotals"></tbody></table>
@@ -147,13 +202,11 @@ th{font-size:12px;color:var(--muted);font-weight:600}
     <section id="tab-settings">
       <div class="card">
         <strong>Household figures</strong>
-        <p class="muted">Saved on change. Used by the summary.</p>
+        <p class="muted">Saved on change. Used by the summary. Mortgage interest, property tax, charity and daycare transfers moved to Summary.</p>
         <div class="grid" style="margin-top:8px">
           <div><label>Federal AGI (joint)</label><input type="number" id="agi" data-key="agi"></div>
           <div><label>MN standard deduction (joint)</label><input type="number" id="mn_standard_deduction" data-key="mn_standard_deduction"></div>
-          <div><label>Mortgage interest (annual)</label><input type="number" id="mortgage_interest" data-key="mortgage_interest"></div>
-          <div><label>Property tax (annual)</label><input type="number" id="property_tax" data-key="property_tax"></div>
-          <div><label>Charitable gifts (annual)</label><input type="number" id="charitable_gifts" data-key="charitable_gifts"></div>
+          <div><label>Federal standard deduction (joint)</label><input type="number" id="fed_standard_deduction" data-key="fed_standard_deduction"></div>
         </div>
       </div>
       <div class="card">
@@ -250,6 +303,10 @@ function renderAll(){
 function renderList(){
   const bf = $("filterBucket").value;
   const inYear = TXS.filter(t => t.date.startsWith(YR()));
+  const newest = TXS.reduce((m, t) => t.date > m ? t.date : m, "");
+  const age = newest ? Math.floor((Date.now() - new Date(newest + "T12:00:00").getTime()) / 864e5) : null;
+  $("staleCard").style.display = age != null && age > 35 ? "block" : "none";
+  if (age != null && age > 35) $("staleMsg").textContent = `Your newest purchase is ${new Date(newest + "T12:00:00").toLocaleDateString("en-US", {month: "short", day: "numeric"})}, ${age} days ago. Import your latest statements so the totals stay current.`;
   const rows = inYear.filter(t => bf ? t.bucket === bf : (t.bucket !== "personal" && t.bucket !== "review"));
   const personal = bf ? 0 : inYear.filter(t => t.bucket === "personal").length;
   $("count").textContent = `${rows.length} transactions` + (personal ? ` · ${personal} personal hidden (pick Personal in the filter to see them)` : "");
@@ -266,19 +323,76 @@ function renderList(){
   document.querySelectorAll(".del").forEach(b => b.onclick = () => removeTx(b.dataset.id));
 }
 
+// Everyday shopping that is almost always personal. Amazon is left out on purpose: it mixes personal and deductible items.
+const STARTER = ["trader joe","aldi","hy-vee","hyvee","cub foods","kwik trip","walmart","target","starbucks","caribou","dunkin","mcdonald","chipotle","panera","culver","domino","pizza","dairy queen","taco bell","chick-fil-a","subway","bowling","netflix","spotify","hulu","disney","vending","coffee","restaurant","grill","cafe"].map(k => ({keyword: k, bucket: "personal"}));
+const mkey = d => { const w = String(d).toLowerCase().replace(/[^a-z0-9 ]/g, " ").trim().split(/\s+/).slice(0, 2).join(" "); return w.length >= 4 ? w : String(d).toLowerCase(); };
+const mname = d => String(d).replace(/[#*].*$/, "").replace(/\s+\d{3,}.*$/, "").trim().split(/\s+/).slice(0, 3).join(" ") || d;
+const CHIP_ORDER = ["personal","medical","charity","childcare","w2_work","sched_c","mortgage","proptax"];
+let UNDO = null, undoTimer = null;
+function showUndo(msg, fn){
+  UNDO = fn; $("undoMsg").textContent = msg; $("undoBar").style.display = "flex";
+  clearTimeout(undoTimer); undoTimer = setTimeout(() => { $("undoBar").style.display = "none"; UNDO = null; }, 9000);
+}
+$("undoBtn").onclick = async () => { const f = UNDO; UNDO = null; $("undoBar").style.display = "none"; if (f) { try { await f(); } catch (e) { setMsg(e.message); } } };
+
+async function sortGroup(ids, bucket, learn){
+  const r = await api({op: "rebucket-many", ids, bucket, learn});
+  const name = (BY[bucket] || {name: bucket}).name;
+  showUndo(`${r.updated} sorted to ${name}${r.learned ? ` · rule saved for "${r.learned}"` : ""}`, async () => {
+    await api({op: "rebucket-many", ids: r.ids, bucket: "review", learn: false});
+    if (r.learned) { if (r.previous) await api({op: "rule-add", keyword: r.learned, bucket: r.previous}); else await api({op: "rule-del", keyword: r.learned}); }
+    setMsg("Undone."); await loadAll(); showTab("sort");
+  });
+  await loadAll(); showTab("sort");
+}
+
 function renderQueue(){
   const q = TXS.filter(t => t.date.startsWith(YR()) && t.bucket === "review");
   $("queueCard").style.display = q.length ? "block" : "none";
-  $("queueCount").textContent = `${q.length} to sort`;
+  $("queueDone").style.display = q.length ? "none" : "block";
+  $("queueCount").textContent = `${q.length} purchases`;
+  $("navSort").textContent = q.length ? `To sort (${q.length})` : "To sort";
+  const groups = {};
+  q.forEach(t => { const k = mkey(t.desc); (groups[k] ||= {k, items: []}).items.push(t); });
+  const list = Object.values(groups).sort((a, b) => b.items.length - a.items.length || b.items.reduce((x, t) => x + t.amount, 0) - a.items.reduce((x, t) => x + t.amount, 0));
+  $("queueCount").textContent = `${q.length} purchases · ${list.length} merchants`;
+  const chipIds = [...CHIP_ORDER.filter(id => BY[id]), ...BUCKETS.filter(b => b.id !== "review" && !CHIP_ORDER.includes(b.id)).map(b => b.id)];
   const opts = BUCKETS.filter(b => b.id !== "review").map(b => `<option value="${b.id}">${esc(b.name)}</option>`).join("");
-  $("queueBody").innerHTML = q.map(t => `<tr>
-    <td>${t.date}</td>
-    <td>${esc(t.desc)}</td>
-    <td class="num">${money(t.amount)}</td>
-    <td><select class="auto qb" data-id="${t.id}"><option value="">Choose…</option>${opts}</select></td>
-  </tr>`).join("");
-  document.querySelectorAll(".qb").forEach(s => s.onchange = e => { if (e.target.value) rebucket(e.target.dataset.id, e.target.value); });
+  $("queueGroups").innerHTML = list.map((g, gi) => {
+    const tot = g.items.reduce((a, t) => a + t.amount, 0);
+    return `<div class="grp" data-gi="${gi}">
+      <div class="gh"><b>${esc(mname(g.items[0].desc))}</b><span class="muted">${g.items.length} purchase${g.items.length > 1 ? "s" : ""} · ${money(tot)}</span></div>
+      <div class="chips">${chipIds.map((id, i) => `<button class="chip ${id === "personal" ? "pri" : ""}" data-gi="${gi}" data-b="${id}">${esc(BY[id].name)}</button>`).join("")}</div>
+      ${g.items.length > 1 || true ? `<details><summary>${g.items.length > 1 ? "Sort one at a time" : "Details"}</summary>${g.items.map(t => `<div class="one"><span>${t.date} · ${esc(t.desc)}</span><span class="num">${money(t.amount)}</span><select class="auto sone" data-id="${t.id}"><option value="">Just this one…</option>${opts}</select></div>`).join("")}</details>` : ""}
+    </div>`;
+  }).join("");
+  const preview = q.filter(t => STARTER.some(r => t.desc.toLowerCase().includes(r.keyword))).length;
+  $("starterBtn").style.display = q.length && preview ? "" : "none";
+  $("starterNote").textContent = preview ? `Clears about ${preview} of ${q.length}. You can undo any rule in Settings.` : "";
+  document.querySelectorAll("#queueGroups .chip").forEach(b => b.onclick = () => { const g = list[+b.dataset.gi]; sortGroup(g.items.map(t => t.id), b.dataset.b, true).catch(e => setMsg(e.message)); });
+  document.querySelectorAll("#queueGroups .sone").forEach(sel => sel.onchange = e => { if (e.target.value) sortGroup([e.target.dataset.id], e.target.value, false).catch(err => setMsg(err.message)); });
+  // Swipe a merchant left to send it to Personal.
+  document.querySelectorAll("#queueGroups .grp").forEach(el => {
+    let x0 = null, y0 = null;
+    el.addEventListener("touchstart", e => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, {passive: true});
+    el.addEventListener("touchmove", e => { if (x0 == null) return; const dx = e.touches[0].clientX - x0; if (Math.abs(dx) > 12 && Math.abs(e.touches[0].clientY - y0) < 30) el.style.transform = `translateX(${Math.max(-90, Math.min(0, dx))}px)`; }, {passive: true});
+    el.addEventListener("touchend", e => {
+      if (x0 == null) return; const dx = e.changedTouches[0].clientX - x0, dy = Math.abs(e.changedTouches[0].clientY - y0); x0 = null; el.style.transform = "";
+      if (dx < -80 && dy < 30) { const g = list[+el.dataset.gi]; sortGroup(g.items.map(t => t.id), "personal", true).catch(err => setMsg(err.message)); }
+    });
+  });
 }
+$("starterBtn").onclick = async () => {
+  try {
+    const r = await api({op: "rules-bulk", rules: STARTER});
+    showUndo(`${r.sorted} purchases sent to their buckets · ${r.added} starter rules added`, async () => {
+      await api({op: "rebucket-many", ids: r.ids, bucket: "review", learn: false});
+      for (const k of (r.addedKeywords || [])) await api({op: "rule-del", keyword: k}).catch(() => {});
+      setMsg("Undone."); await loadAll(); showTab("sort");
+    });
+    await loadAll(); showTab("sort");
+  } catch (e) { setMsg(e.message); }
+};
 
 function renderSummary(){
   const txs = TXS.filter(t => t.date.startsWith(YR()));
@@ -293,16 +407,39 @@ function renderSummary(){
   const mnWork = Math.max(0, work - floor);
   $("mnWork").value = money(work); $("mnFloor").value = money(floor); $("mnDed").value = money(mnWork);
   const pick = (bucket, key) => tot(bucket) || Number(S[key]) || 0;
-  const itemized = pick("mortgage", "mortgage_interest") + pick("proptax", "property_tax") + pick("charity", "charitable_gifts") + tot("medical") + mnWork;
+  // Medical counts only above 7.5% of AGI (when AGI is entered).
+  const med = agi ? Math.max(0, tot("medical") - agi * 0.075) : tot("medical");
+  const mort = pick("mortgage", "mortgage_interest"), ptax = pick("proptax", "property_tax"), gifts = pick("charity", "charitable_gifts");
+  const itemized = mort + ptax + gifts + med + mnWork;
   const std = Number(S.mn_standard_deduction) || 0;
   $("itemTotal").value = money(itemized);
   $("bestOpt").value = std ? `${itemized > std ? "Itemize" : "Standard"} (${money(Math.abs(itemized - std))} difference)` : "Enter MN standard deduction in Settings";
-  const child = tot("childcare");
+  const child = tot("childcare") + (Number(S.daycare_transfer) || 0);
   $("childTotal").value = money(child); $("childBase").value = money(Math.min(child, 6000));
+
+  // Answer first: itemize or standard, for Minnesota and (roughly) federal, with how far each is from the line.
+  const fedStd = Number(S.fed_standard_deduction) || 0;
+  const fedItem = mort + ptax + gifts + med; // no state income tax or SALT cap handling: rough
+  const line = (el, bar, item, stdv, label) => {
+    if (!stdv) { $(el).textContent = `Enter the ${label} standard deduction in Settings.`; $(bar).style.width = "0"; $(bar).parentNode.classList.remove("over"); return null; }
+    const over = item > stdv;
+    $(el).textContent = over ? `Itemize: ${money(item - stdv)} above the line` : `Standard: ${money(stdv - item)} to reach the line`;
+    $(bar).style.width = Math.min(100, Math.round(item / stdv * 100)) + "%"; $(bar).parentNode.classList.toggle("over", over);
+    return over ? item - stdv : stdv - item;
+  };
+  const dMN = line("ansMN", "barMN", itemized, std, "Minnesota");
+  const dFed = line("ansFed", "barFed", fedItem, fedStd, "federal");
+  const mnOver = std && itemized > std;
+  $("ansMain").textContent = !std ? "Add your standard deduction in Settings to see the answer." : mnOver ? `Minnesota: itemize. You are ${money(itemized - std)} above the standard deduction.` : `Minnesota: take the standard deduction. You are ${money(std - itemized)} short of itemizing.`;
+  const stale = ["mortgage_interest","property_tax","charitable_gifts","daycare_transfer"].filter(k => !S[k]);
+  const open = txs.filter(t => t.bucket === "review");
+  $("ansNote").textContent = (open.length ? `${open.length} purchases are still unsorted, worth ${money(open.reduce((a, t) => a + t.amount, 0))}. ` : "") + (stale.length ? "Fill in the big items below for a fuller picture. " : "") + "The federal line is a rough estimate that skips state income tax and the SALT cap. Confirm with your preparer.";
+  const sb = $("ansSort"); sb.style.display = open.length ? "" : "none"; sb.textContent = `Sort ${open.length} purchases`; sb.onclick = () => showTab("sort");
 }
 
 function renderSettings(){
   document.querySelectorAll("[data-key]").forEach(i => i.value = S[i.dataset.key] ?? "");
+  document.querySelectorAll("[data-on]").forEach(el => { const v = String(S[el.dataset.on + "_on"] || ""); el.textContent = v.length === 8 ? "· checked " + new Date(+v.slice(0, 4), +v.slice(4, 6) - 1, +v.slice(6)).toLocaleDateString("en-US", {month: "short", day: "numeric", year: "numeric"}) : "· not set"; });
   $("bucketTable").innerHTML = BUCKETS.map(b => `<tr><td>${esc(b.name)}</td><td>${esc(b.federal_treatment)}</td><td>${esc(b.mn_treatment)}</td></tr>`).join("");
   $("rulesBody").innerHTML = RULES.map(r => `<tr><td>${esc(r.keyword)}</td><td>${esc(BY[r.bucket] ? BY[r.bucket].name : r.bucket)}</td><td><button class="danger delrule" data-k="${esc(r.keyword)}">Remove</button></td></tr>`).join("");
   document.querySelectorAll(".delrule").forEach(b => b.onclick = async () => {
@@ -311,10 +448,13 @@ function renderSettings(){
 }
 
 function showTab(name){
-  document.querySelectorAll("nav button").forEach(b => b.classList.toggle("active", b.dataset.tab === name));
+  const navName = (name === "add" || name === "import") ? "list" : name;
+  document.querySelectorAll("nav button").forEach(b => b.classList.toggle("active", b.dataset.tab === navName));
   document.querySelectorAll("section").forEach(s => s.classList.toggle("active", s.id === "tab-" + name));
 }
 document.querySelectorAll("nav button").forEach(b => b.onclick = () => showTab(b.dataset.tab));
+$("goAdd").onclick = () => showTab("add"); $("goImport").onclick = () => showTab("import");
+document.querySelectorAll("[data-back]").forEach(b => b.onclick = () => showTab("list"));
 $("year").onchange = renderAll;
 $("filterBucket").onchange = renderList;
 
@@ -345,7 +485,11 @@ $("addBtn").onclick = async () => {
 document.querySelectorAll("[data-key]").forEach(i => i.onchange = async () => {
   const value = i.value === "" ? null : Number(i.value);
   S[i.dataset.key] = value;
-  try { await api({op: "setting", key: i.dataset.key, value}); setMsg("Saved."); renderSummary(); } catch (e) { setMsg(e.message); }
+  try {
+    await api({op: "setting", key: i.dataset.key, value});
+    if (document.querySelector(`[data-on="${i.dataset.key}"]`)) { const d = new Date(), on = d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate(); S[i.dataset.key + "_on"] = on; await api({op: "setting", key: i.dataset.key + "_on", value: on}); }
+    setMsg("Saved."); renderSummary(); renderSettings();
+  } catch (e) { setMsg(e.message); }
 });
 $("addRule").onclick = async () => {
   try {
@@ -455,7 +599,7 @@ $("saveImportBtn").onclick = async () => {
     PREVIEW = [];
     $("previewCard").style.display = "none"; $("mapCard").style.display = "none"; $("csvFile").value = "";
     setMsg(`Imported ${r.inserted} new transactions. ${r.skipped} already existed and were skipped.`);
-    showTab("list");
+    showTab("sort");
     await loadAll();
   } catch (e) { setMsg(e.message); }
 };

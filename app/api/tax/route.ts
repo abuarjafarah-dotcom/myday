@@ -15,6 +15,8 @@ export const dynamic = "force-dynamic";
 //   POST { op: "rule-add", keyword, bucket }
 //   POST { op: "rule-del", keyword }
 //   POST { op: "setting", key, value }
+//   POST { op: "rebucket-many", ids, bucket, learn? }   sorts a merchant's purchases at once; learn saves a rule and also sorts matching unsorted purchases
+//   POST { op: "rules-bulk", rules: [{ keyword, bucket }] }   adds rules (existing keywords are kept) and sorts unsorted purchases they match
 
 const DEFAULT_RULES: [string, string][] = [
   ["staples", "sched_c"], ["adobe", "sched_c"], ["figma", "sched_c"],
@@ -24,7 +26,11 @@ const DEFAULT_RULES: [string, string][] = [
   ["pharmacy", "medical"], ["cvs", "medical"], ["walgreens", "medical"],
   ["uber", "personal"], ["lyft", "personal"], ["costco", "personal"],
 ];
-const SETTING_KEYS = ["agi", "mn_standard_deduction", "mortgage_interest", "property_tax", "charitable_gifts"];
+const SETTING_KEYS = [
+  "agi", "mn_standard_deduction", "fed_standard_deduction", "mortgage_interest", "property_tax", "charitable_gifts", "daycare_transfer",
+  // Date each yearly figure was last checked, as YYYYMMDD.
+  "mortgage_interest_on", "property_tax_on", "charitable_gifts_on", "daycare_transfer_on",
+];
 
 async function context() {
   const session = await getServerSession(authOptions);
@@ -125,6 +131,61 @@ export async function POST(req: Request) {
       const kw = body.learn ? learnKeyword(row.description as string) : null;
       if (kw) await db.from("tax_rules").upsert({ owner_email: email, keyword: kw, bucket: body.bucket }, { onConflict: "owner_email,keyword" });
       return Response.json({ ok: true, learned: kw });
+    }
+
+    case "rebucket-many": {
+      if (!validBucket(body.bucket)) return fail("Unknown bucket.");
+      const ids = Array.isArray(body.ids) ? body.ids.map(String).slice(0, 2000) : [];
+      if (!ids.length) return fail("Nothing selected.");
+      const { data: rows } = await db.from("tax_transactions").select("id, description").eq("owner_email", email).in("id", ids);
+      if (!rows || !rows.length) return fail("Not found.", 404);
+      let target = rows.map((r) => r.id as string);
+      let learned: string | null = null;
+      let previous: string | null = null;
+      if (body.learn) {
+        learned = learnKeyword(rows[0].description as string);
+        if (learned) {
+          const { data: prev } = await db.from("tax_rules").select("bucket").eq("owner_email", email).eq("keyword", learned).maybeSingle();
+          previous = prev ? (prev.bucket as string) : null;
+          const up = await db.from("tax_rules").upsert({ owner_email: email, keyword: learned, bucket: body.bucket }, { onConflict: "owner_email,keyword" });
+          if (up.error) return fail(up.error.message, 500);
+          const { data: more } = await db.from("tax_transactions").select("id").eq("owner_email", email).eq("bucket", "review").ilike("description", `%${learned}%`);
+          target = [...new Set([...target, ...((more || []).map((x) => x.id as string))])];
+        }
+      }
+      const { error } = await db.from("tax_transactions").update({ bucket: body.bucket }).eq("owner_email", email).in("id", target);
+      if (error) return fail(error.message, 500);
+      return Response.json({ ok: true, updated: target.length, ids: target, learned, previous });
+    }
+
+    case "rules-bulk": {
+      const list = (Array.isArray(body.rules) ? body.rules : []).slice(0, 120)
+        .map((r: { keyword?: unknown; bucket?: unknown }) => ({ keyword: String(r.keyword || "").trim().toLowerCase(), bucket: r.bucket }))
+        .filter((r: { keyword: string; bucket: unknown }) => r.keyword.length >= 3 && r.keyword.length <= 40 && validBucket(r.bucket));
+      if (!list.length) return fail("No valid rules.");
+      const { data: have } = await db.from("tax_rules").select("keyword").eq("owner_email", email);
+      const haveSet = new Set((have || []).map((x) => String(x.keyword).toLowerCase()));
+      const fresh = list.filter((r: { keyword: string }) => !haveSet.has(r.keyword));
+      if (fresh.length) {
+        const { error } = await db.from("tax_rules").upsert(fresh.map((r: { keyword: string; bucket: string }) => ({ owner_email: email, keyword: r.keyword, bucket: r.bucket })), { onConflict: "owner_email,keyword", ignoreDuplicates: true });
+        if (error) return fail(error.message, 500);
+      }
+      const { data: rules } = await db.from("tax_rules").select("keyword, bucket").eq("owner_email", email);
+      const { data: open } = await db.from("tax_transactions").select("id, description").eq("owner_email", email).eq("bucket", "review").range(0, 9999);
+      const byBucket: Record<string, string[]> = {};
+      for (const t of open || []) {
+        const b = classify(t.description as string, (rules as Rule[]) || []);
+        if (b !== "review") (byBucket[b] ||= []).push(t.id as string);
+      }
+      let sorted = 0;
+      for (const [b, ids] of Object.entries(byBucket)) {
+        for (let i = 0; i < ids.length; i += 200) {
+          const { error } = await db.from("tax_transactions").update({ bucket: b }).eq("owner_email", email).in("id", ids.slice(i, i + 200));
+          if (error) return fail(error.message, 500);
+          sorted += Math.min(200, ids.length - i);
+        }
+      }
+      return Response.json({ ok: true, added: fresh.length, addedKeywords: fresh.map((r: { keyword: string }) => r.keyword), sorted, ids: Object.values(byBucket).flat() });
     }
 
     case "delete": {
