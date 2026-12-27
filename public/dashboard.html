@@ -1730,6 +1730,69 @@ body.art-lock { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) { :root[data-look="garden"] .gf-new { animation: none; } }
 :root[data-look="garden"] .card, :root[data-look="garden"] .info-strip { border-radius: 24px; }
 :root[data-look="garden"] .headline, :root[data-look="garden"] .pv-title { font-weight: 300; }
+
+/* ---- extras: habit tiles, reading shelf, heatmap, tree (all looks) ---- */
+.hb-card h2 { align-items: baseline; }
+.hb-sub { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 0.8125rem; font-weight: 400; letter-spacing: 0; text-transform: none; margin-left: 8px; }
+.hb-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+@media (min-width: 560px) { .hb-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.hb-tile { position: relative; display: flex; flex-direction: column; align-items: flex-start; min-height: 112px; padding: 10px 12px; border: 1px solid transparent; border-radius: 18px; overflow: hidden; cursor: pointer; text-align: left;
+  background: color-mix(in srgb, var(--hb) 45%, var(--card)); color: var(--text); font: inherit; transition: background-color .2s, transform .15s; }
+.hb-tile.on { background: var(--hb); }
+.hb-tile:active { transform: scale(.98); }
+.hb-top { display: flex; align-items: center; gap: 8px; min-height: 26px; }
+.hb-chk { width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; font-size: 0.8125rem; font-weight: 700; background: rgba(255, 255, 255, .7); box-shadow: inset 0 0 0 1.5px rgba(0, 0, 0, .14); color: #3C4A3E; }
+.hb-tile.on .hb-chk { background: rgba(255, 255, 255, .92); box-shadow: inset 0 0 0 1.5px rgba(60, 74, 62, .5); }
+.hb-fl { font-size: 0.75rem; color: #5C4F45; }
+.hb-name { margin-top: auto; padding-right: 34px; font-size: 0.875rem; font-weight: 600; line-height: 1.25; color: #2F3A31; }
+.hb-flower { position: absolute; right: 6px; bottom: 2px; width: 34px; height: 48px; }
+.hb-flower svg { width: 100%; height: 100%; display: block; }
+.hb-tile.on .hb-bloom { transform-box: fill-box; transform-origin: center bottom; animation: gfBloom .7s cubic-bezier(.3, 1.5, .5, 1) both; }
+.hb-foot { margin: 10px 0 0; font-size: 0.8125rem; }
+@keyframes gfBloom { from { transform: scale(0); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .hb-tile.on .hb-bloom { animation: none; } .hb-tile { transition: none; } }
+
+#reading.active { display: block; }
+.bk-bar { height: 10px; border-radius: 999px; background: var(--soft); overflow: hidden; margin: 4px 0 12px; }
+.bk-bar i { display: block; height: 100%; border-radius: 999px; background: var(--accent); }
+.bk-goal-in { display: flex; align-items: center; gap: 10px; font-size: 0.875rem; color: var(--muted); }
+.bk-goal-in input { width: 84px; min-height: 44px; padding: 0 10px; border: 1px solid var(--border); border-radius: 12px; }
+.bk-shelf { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 6px 4px; padding: 14px 10px 0; min-height: 170px; border-radius: 14px;
+  background: linear-gradient(to bottom, transparent calc(100% - 12px), #B98F68 calc(100% - 12px)), repeating-linear-gradient(to bottom, transparent 0 158px, #B98F68 158px 170px); background-color: color-mix(in srgb, var(--soft) 60%, transparent); }
+.bk-spine { flex: 0 0 auto; width: 38px; display: flex; align-items: center; justify-content: center; margin-bottom: 12px; padding: 8px 0; border: 0; border-radius: 4px 4px 2px 2px; cursor: pointer;
+  background: color-mix(in srgb, var(--bk) 30%, var(--card)); box-shadow: inset -3px 0 0 rgba(0, 0, 0, .06), 0 1px 2px rgba(0, 0, 0, .12); color: #3A2F33; font: inherit; }
+.bk-spine.done { background: var(--bk); color: #fff; }
+.bk-spine span { writing-mode: vertical-rl; transform: rotate(180deg); font-family: var(--serif); font-size: 0.8125rem; line-height: 1.1; max-height: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bk-empty { padding: 40px 6px; margin: 0; }
+.bk-hint { font-size: 0.8125rem; margin: 10px 0; }
+.bk-list summary { cursor: pointer; font-size: 0.875rem; color: var(--muted); min-height: 44px; display: flex; align-items: center; }
+.bk-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 4px 0; border-top: 1px solid var(--hair); font-size: 0.875rem; }
+
+.ht-stats { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 0.8125rem; color: var(--muted); margin-bottom: 12px; }
+.ht-stats b { color: var(--text); font-size: 1rem; }
+.ht-scroll { overflow-x: auto; scrollbar-width: thin; padding-bottom: 4px; }
+.ht-grid { display: grid; grid-template-rows: repeat(7, 11px); grid-auto-flow: column; grid-auto-columns: 11px; gap: 3px; width: max-content; }
+.ht { display: block; width: 11px; height: 11px; border-radius: 3px; background: var(--soft); }
+.ht.lx { background: transparent; }
+.ht.l1 { background: color-mix(in srgb, var(--accent) 28%, var(--soft)); } .ht.l2 { background: color-mix(in srgb, var(--accent) 50%, var(--soft)); }
+.ht.l3 { background: color-mix(in srgb, var(--accent) 74%, var(--soft)); } .ht.l4 { background: var(--accent); }
+.ht.td { box-shadow: 0 0 0 1.5px var(--text); }
+.ht-key { display: flex; align-items: center; gap: 4px; justify-content: flex-end; font-size: 0.75rem; margin-top: 8px; }
+.ht-key span { margin: 0 4px; }
+
+.tree-card { display: flex; align-items: center; gap: 16px; }
+.tree-art { flex: 0 0 128px; max-height: 150px; display: flex; align-items: flex-end; justify-content: center; }
+.tree-art svg { max-height: 150px; }
+.tree-art svg { display: block; width: 100%; height: auto; }
+.tree-txt { min-width: 0; }
+.tree-txt h2 em { font-style: italic; color: var(--pl-em, var(--accent)); }
+.tree-stage { font-weight: 600; margin: 0 0 2px; }
+.tree-txt p { margin: 0 0 4px; font-size: 0.875rem; }
+.tree-kids { display: flex; gap: 14px; font-size: 0.875rem; margin: 6px 0; }
+.tree-kids i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; }
+.tree-note { font-size: 0.75rem !important; }
+#rewards #rwTree .card { margin-bottom: 14px; }
+@media (max-width: 420px) { .tree-art { flex-basis: 108px; } }
 </style>
 </head>
 <body>
@@ -1754,6 +1817,7 @@ body.art-lock { overflow: hidden; }
   <div class="pn-group">2027</div>
   <button type="button" class="pn-item" data-act="pnav" data-go="road"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 19l6-10 4 6 3-4 5 8z"/><circle cx="17" cy="6" r="1.5"/></svg>Mastery Road</button>
   <button type="button" class="pn-item" data-act="pnav" data-go="journal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4.5h11a2 2 0 0 1 2 2v13H7a2 2 0 0 1-2-2z"/><path d="M5 17.5a2 2 0 0 1 2-2h11M9 8.5h5"/></svg>2027 Journal</button>
+  <button type="button" class="pn-item" data-act="pnav" data-go="reading"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20.5h16M5.5 20.5V6h3v14.5M8.5 20.5V8.5h3v12M12.5 20.5l2.2-13.6 3 .5-2.2 13.4"/></svg>Reading shelf</button>
   <button type="button" class="pn-item" data-act="pnav" data-go="tax"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5h12v17l-2-1.3-2 1.3-2-1.3-2 1.3-2-1.3-2 1.3z"/><path d="M9 8h6M9 12h6M9 16h3"/></svg>Tax</button>
   <div class="pn-group">Make it yours</div>
   <div class="pn-looks" role="group" aria-label="Look">
@@ -1793,6 +1857,7 @@ body.art-lock { overflow: hidden; }
   <div class="home-main">
     <div id="familyBox" class="h-family"></div>
     <div id="timelineBox" class="h-today"></div>
+    <div id="habitBox" class="h-today h-habits"></div>
     <details class="h-today h-journal" id="logBox" style="margin-bottom:12px" open>
       <summary class="log-sum"><span>Daily log</span><span class="log-tog muted"></span></summary>
       <iframe src="/journal.html?view=log" title="Log today" loading="lazy" style="display:block;width:100%;height:360px;border:0;background:transparent"></iframe>
@@ -1955,7 +2020,7 @@ body.art-lock { overflow: hidden; }
     <div id="ritualRoad" class="rit-panel"><iframe src="/road.html" title="Mom Mastery Road" loading="lazy" style="display:block;width:100%;height:78vh;min-height:560px;border:0;border-radius:12px;background:var(--bg)"></iframe></div>
     <div id="ritualJournal" class="rit-panel" hidden><iframe id="journalFrame" data-src="/journal.html" title="2027 Journal" style="display:block;width:100%;height:78vh;min-height:560px;border:0;border-radius:12px;background:var(--bg)"></iframe></div>
   </div>
-  <div id="sub-recap" class="hidden"><div id="recapView"></div></div>
+  <div id="sub-recap" class="hidden"><div id="recapHeat"></div><div id="recapView"></div></div>
 </section>
 
 <!-- ======== PROJECTS ======== -->
@@ -2006,7 +2071,13 @@ body.art-lock { overflow: hidden; }
 <!-- ======== REWARDS ======== -->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap">
 <section id="rewards" class="tab-content">
+  <div id="rwTree"></div>
   <div id="rewardsView" class="rw-app"></div>
+</section>
+
+<!-- ======== READING SHELF ======== -->
+<section id="reading" class="tab-content">
+  <div id="readingView"></div>
 </section>
 
 <div class="dock" id="dock">
@@ -2864,7 +2935,7 @@ body.art-lock { overflow: hidden; }
         d.approvals = d.approvals.filter(x => x.id !== id);
         const owner = d.kids[a.kid];
         if (owner) {
-          if (a.type === 'task') owner.points += a.pts;
+          if (a.type === 'task') { owner.grown = rwGrown(owner) + a.pts; owner.points += a.pts; }
           else owner.redeemed.push(a.name);
         }
         rwSave(d); return rwFlash(a.type === 'task' ? `+${a.pts} points for ${owner.name}` : `${a.name} approved for ${owner.name}`);
@@ -2883,7 +2954,7 @@ body.art-lock { overflow: hidden; }
     if (drag) { renderDeferred = true; return; }   // never rebuild the DOM under a finger
     materializeOnce();
     const keep = rememberFocus();
-    renderHeader(); renderTabs(); syncPnav(); renderHint(); renderSync();
+    renderHeader(); renderTabs(); syncPnav(); renderMoreLooks(); renderHint(); renderSync();
     renderReview(); renderWaiting(); renderCarry(); renderToday(); renderAnytime(); renderSuggest();
     renderSchedule(); renderWeek(); renderProjects(); renderDoneProjects(); renderIdeas(); renderGrocery(); renderRewards(); renderLive(); renderFitbit();
     renderTracker(); renderSmart(); renderFamily(); renderSchoolAdmin(); renderNow(); renderPlan(); renderAssist(); renderResetBanner(); renderReset();
@@ -3007,7 +3078,7 @@ body.art-lock { overflow: hidden; }
   }
   // ---------- Looks + side menu (Soft planner and Garden; Original keeps the bottom tabs) ----------
   const curLook = () => ['original', 'planner', 'garden'].includes(ui.look) ? ui.look : 'planner';
-  const PN_TITLES = { dayplan: 'Your <em>day</em>', evening: 'Wrap <em>up</em>', week: 'This <em>week</em>', recap: 'Your <em>month</em>', cook: 'Your <em>recipes</em>', grocery: 'Grocery <em>list</em>', projects: 'Your <em>projects</em>', rewards: 'Kids\' <em>rewards</em>', road: 'Mastery <em>road</em>', journal: '2027 <em>journal</em>', tax: 'Tax <em>tracker</em>' };
+  const PN_TITLES = { dayplan: 'Your <em>day</em>', evening: 'Wrap <em>up</em>', week: 'This <em>week</em>', recap: 'Your <em>month</em>', cook: 'Your <em>recipes</em>', grocery: 'Grocery <em>list</em>', projects: 'Your <em>projects</em>', rewards: 'Kids\' <em>rewards</em>', road: 'Mastery <em>road</em>', journal: '2027 <em>journal</em>', reading: 'Reading <em>shelf</em>', tax: 'Tax <em>tracker</em>' };
   function pnView() {
     if (ui.tab !== 'schedule') return ui.tab;
     if (ui.sub === 'recap') return 'recap';
@@ -3093,6 +3164,175 @@ body.art-lock { overflow: hidden; }
     });
     let rz = 0; window.addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(gardenHero, 200); });
     document.addEventListener('keydown', e => { if (e.key === 'Escape' && isOpenNav()) { setOpen(false); if (menuBtn) menuBtn.focus(); } });
+  }
+  // ---------- Extras (Dec 2026): flower habit tiles, reading shelf, consistency heatmap, the boys' tree ----------
+  // Habits and books live in the 2027 Journal's own doc (kind journal, id y<year>), so the journal page and these cards share one record.
+  const JR = { year: new Date().getFullYear(), st: null, cloud: false, loading: false, saveT: null };
+  const jrLS = () => 'journal-' + JR.year, jrDoc = () => 'y' + JR.year;
+  const JR_LISTS = ['books', 'bucket', 'dates', 'bdays', 'dep', 'rolls'];
+  const JR_HABITS = ['Fajr on time', "Qur'an", 'Move 20 min', 'Water', 'Phone down by 9', '1:1 with a boy', 'Read 10 pages', 'Bed by 10:30'];
+  function jrBlank() { return { v: 1, days: {}, set: { habits: JR_HABITS.slice(), rewards: {}, opts: { work: true, hair: true, dream: true }, goal: '', target: 0, pos: 0, bingo: {}, goals: {}, at: 0 }, books: [], bucket: [], dates: [], bdays: [], dep: [], rolls: [], gone: [], seeded: 0, at: 0 }; }
+  function jrClean(o) {
+    const b = jrBlank(); if (!o || typeof o !== 'object') return b;
+    if (o.days && typeof o.days === 'object') b.days = o.days;
+    if (o.set && typeof o.set === 'object') Object.assign(b.set, o.set);
+    if (!Array.isArray(b.set.habits) || b.set.habits.length !== 8) b.set.habits = JR_HABITS.slice();
+    JR_LISTS.forEach(k => { if (Array.isArray(o[k])) b[k] = o[k]; });
+    if (Array.isArray(o.gone)) b.gone = o.gone;
+    b.seeded = +o.seeded || 0; b.at = +o.at || 0; return b;
+  }
+  function jrMerge(a, b) {
+    const out = jrBlank(), gone = {};
+    a.gone.concat(b.gone).forEach(id => { gone[id] = 1; });
+    out.gone = Object.keys(gone).slice(-800);
+    [a.days, b.days].forEach(src => Object.keys(src).forEach(d => { const x = src[d]; if (x && (!out.days[d] || (x.at || 0) > (out.days[d].at || 0))) out.days[d] = x; }));
+    out.set = (b.set.at || 0) > (a.set.at || 0) ? b.set : a.set;
+    JR_LISTS.forEach(k => { const seen = {}; a[k].concat(b[k]).forEach(x => { if (x && x.id && !seen[x.id] && !gone[x.id]) { seen[x.id] = 1; out[k].push(x); } }); });
+    out.seeded = Math.max(a.seeded, b.seeded); out.at = Math.max(a.at, b.at); return out;
+  }
+  function jrLoad() {
+    if (JR.loading) return; JR.loading = true;
+    if (!JR.st) JR.st = jrClean(lsGet(jrLS(), null));
+    fetch('/api/store?kind=journal', { credentials: 'same-origin', cache: 'no-store' })
+      .then(r => r.ok ? r.json() : null)
+      .then(j => {
+        JR.loading = false; if (!j) return;
+        JR.cloud = true;
+        const remote = j.docs && j.docs.journal && j.docs.journal[jrDoc()];
+        const local = jrClean(lsGet(jrLS(), null));
+        JR.st = remote ? jrMerge(jrMerge(JR.st, local), jrClean(remote)) : jrMerge(JR.st, local);
+        lsSet(jrLS(), JR.st); renderMoreLooks();
+      })
+      .catch(() => { JR.loading = false; });
+  }
+  const jr = () => { if (!JR.st) { JR.st = jrClean(lsGet(jrLS(), null)); jrLoad(); } return JR.st; };
+  function jrSave() {
+    const st = jr(); st.at = Date.now();
+    JR.st = jrMerge(st, jrClean(lsGet(jrLS(), null)));   // keep what the journal page saved meanwhile; this copy wins on the same item
+    lsSet(jrLS(), JR.st);
+    clearTimeout(JR.saveT);
+    JR.saveT = setTimeout(() => {
+      fetch('/api/store', { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ writes: [{ kind: 'journal', id: jrDoc(), data: JR.st }] }) })
+        .then(() => document.querySelectorAll('iframe[src*="journal.html"]').forEach(f => { try { f.contentWindow.location.reload(); } catch (e) {} }))
+        .catch(() => {});
+    }, 500);
+    renderMoreLooks();
+  }
+  const jrUid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+  function jrSetDay(d, patch) { const st = jr(); const e = st.days[d] = Object.assign({}, st.days[d] || {}); Object.assign(e, patch); e.at = Date.now(); jrSave(); }
+  function jrAddDays(s, n) { const d = new Date(s + 'T12:00:00'); d.setDate(d.getDate() + n); return ymd(d); }
+
+  // Habit tiles on Today: each habit is a pastel tile; done today, its flower opens. The flame counts days in a row.
+  const HB_TINT = ['#DCE9F5', '#F8DCCB', '#E3DDF5', '#D8E8DA', '#F2E6CF', '#F5DAE2', '#D6EDE8', '#F4EBC4'];
+  const HB_PETAL = ['#7E9FD6', '#EE9C7D', '#9C8BD9', '#7DAE83', '#D7A85A', '#E08BA6', '#5FAE9E', '#D9B44A'];
+  function hbFlower(i, on) {
+    if (!on) return `<svg viewBox="0 0 40 56" aria-hidden="true"><path d="M20 54V38" stroke="#7FA672" stroke-width="2.2" stroke-linecap="round"/><path d="M20 44c-6 0-9-4-9-8 5 0 9 3 9 8zM20 41c5 0 8-4 8-7-4 0-8 3-8 7z" fill="#93B886"/></svg>`;
+    const c = HB_PETAL[i % 8], shape = i % 3;
+    const head = shape === 0 ? [0, 72, 144, 216, 288].map(a => { const r = (a - 90) * Math.PI / 180; return `<circle cx="${(20 + Math.cos(r) * 7).toFixed(1)}" cy="${(16 + Math.sin(r) * 7).toFixed(1)}" r="6" fill="${c}"/>`; }).join('') + `<circle cx="20" cy="16" r="4.5" fill="#F7E3A1"/>`
+      : shape === 1 ? `<path d="M11 10c2 9 4 13 9 13s7-4 9-13c-3 2-5 3-6 7-1-5-2-7-3-9-1 2-2 4-3 9-1-4-3-5-6-7z" fill="${c}"/>`
+      : `<ellipse cx="20" cy="9" rx="3.5" ry="4.5" fill="${c}"/><ellipse cx="20" cy="17" rx="4.5" ry="4.5" fill="${c}" opacity=".85"/><ellipse cx="20" cy="25" rx="5" ry="4" fill="${c}" opacity=".7"/>`;
+    return `<svg viewBox="0 0 40 56" aria-hidden="true"><path d="M20 54V20" stroke="#5E8A57" stroke-width="2.2" stroke-linecap="round"/><path d="M20 42c-7 0-10-5-10-9 6 0 10 4 10 9z" fill="#78A46C"/><g class="hb-bloom">${head}</g></svg>`;
+  }
+  function hbStreak(st, n) {
+    let d = today(); if (!((st.days[d] || {}).habits || {})[n]) d = jrAddDays(d, -1);
+    let c = 0; while (((st.days[d] || {}).habits || {})[n]) { c++; d = jrAddDays(d, -1); if (c > 400) break; }
+    return c;
+  }
+  function renderHabits() {
+    const el = $('habitBox'); if (!el) return;
+    const st = jr(), td = today(), hb = (st.days[td] || {}).habits || {}, names = st.set.habits;
+    const n = names.filter(x => hb[x]).length;
+    el.innerHTML = `<div class="card hb-card"><h2><span>Habits <span class="muted hb-sub">${n} of ${names.length} done</span></span></h2>
+      <div class="hb-grid">${names.map((x, i) => { const on = !!hb[x], s = hbStreak(st, x); return `<button type="button" class="hb-tile${on ? ' on' : ''}" data-act="hb-tgl" data-v="${esc(x)}" aria-pressed="${on}" style="--hb:${HB_TINT[i % 8]}">
+        <span class="hb-top"><span class="hb-chk" aria-hidden="true">${on ? '✓' : ''}</span>${s ? `<span class="hb-fl">🔥 ${s}</span>` : ''}</span>
+        <span class="hb-name">${esc(x)}</span><span class="hb-flower">${hbFlower(i, on)}</span></button>`; }).join('')}</div>
+      <p class="muted hb-foot">Tap a habit when it's done. Rename them in 2027 Journal settings.</p></div>`;
+  }
+
+  // Reading shelf: books on wooden shelves and a goal for the year. Added by hand (Libby can't share loans with other apps).
+  const BK_COL = ['#C98B94', '#8FAE94', '#D9A86C', '#8D9FCB', '#B693C4', '#D7A0A0', '#7FB2AE', '#C9A27A'];
+  function renderShelf() {
+    const el = $('readingView'); if (!el) return;
+    if (ui.tab !== 'reading') { if (el.innerHTML) el.innerHTML = ''; return; }
+    const st = jr(), books = st.books, done = books.filter(b => b.done), goal = +st.set.bookGoal || 12, pct = Math.min(100, Math.round(done.length / goal * 100));
+    const spine = (b, i) => `<button type="button" class="bk-spine${b.done ? ' done' : ''}" data-act="bk-tgl" data-v="${esc(b.id)}" title="${esc(b.t)}${b.done ? ' · finished' : ' · reading'}" aria-label="${esc(b.t)}, ${b.done ? 'finished' : 'reading'}. Tap to switch." style="--bk:${BK_COL[i % 8]};height:${118 + ((i * 23) % 40)}px"><span>${esc(b.t)}</span></button>`;
+    el.innerHTML = `<div class="card bk-goal"><h2><span>${JR.year} reading goal</span><span class="muted">${done.length} of ${goal} books</span></h2>
+        <div class="bk-bar" role="progressbar" aria-valuenow="${done.length}" aria-valuemin="0" aria-valuemax="${goal}"><i style="width:${pct}%"></i></div>
+        <label class="bk-goal-in">Goal for the year <input type="number" min="1" max="365" inputmode="numeric" id="bkGoal" value="${goal}" data-chg="bk-goal" aria-label="Books goal for the year"></label></div>
+      <div class="card"><h2><span>The shelf</span><span class="muted">${books.length - done.length} reading</span></h2>
+        <div class="bk-shelf">${books.length ? books.map(spine).join('') : '<p class="muted bk-empty">No books yet. Add the first one below.</p>'}</div>
+        <p class="muted bk-hint">Tap a book to mark it finished or still reading. Finished books get their color.</p>
+        <div class="add-row"><input type="text" id="bkTitle" data-enter="bk-add" placeholder="Book title" aria-label="Book title" autocomplete="off"><input type="text" id="bkBy" data-enter="bk-add" placeholder="Author (optional)" aria-label="Author" autocomplete="off"><button class="btn-add" data-act="bk-add">Add</button></div>
+        <p class="muted bk-hint">Libby can't share your loans with other apps, so add books here by hand. They also show on the 2027 Journal shelf.</p>
+        ${books.length ? `<details class="bk-list"><summary>Edit the list</summary>${books.map(b => `<div class="bk-row"><span>${esc(b.t)}${b.by ? ` <span class="muted">${esc(b.by)}</span>` : ''}</span><button class="mini" data-act="bk-del" data-v="${esc(b.id)}" aria-label="Remove ${esc(b.t)}">Remove</button></div>`).join('')}</details>` : ''}</div>`;
+  }
+
+  // Recap: one square per day this year; darker means more got done (tasks finished plus journal habits).
+  function renderHeat() {
+    const el = $('recapHeat'); if (!el) return;
+    if (!(ui.tab === 'schedule' && ui.sub === 'recap')) { if (el.innerHTML) el.innerHTML = ''; return; }
+    const cnt = {}, st = jr(), td = today(), y = td.slice(0, 4);
+    Object.values(S.tasks).forEach(t => { if (t.status !== 'done') return; const d = t.completedAt ? ymd(new Date(t.completedAt)) : t.date; if (d && d.startsWith(y)) cnt[d] = (cnt[d] || 0) + 1; });
+    Object.keys(st.days).forEach(d => { if (!d.startsWith(y)) return; const n = Object.values((st.days[d] || {}).habits || {}).filter(Boolean).length; if (n) cnt[d] = (cnt[d] || 0) + n; });
+    const start = new Date(+y, 0, 1); start.setDate(start.getDate() - start.getDay());
+    let cells = '', d = ymd(start), active = 0, run = 0, best = 0, month = 0;
+    const lv = n => !n ? 0 : n < 3 ? 1 : n < 6 ? 2 : n < 10 ? 3 : 4;
+    for (let i = 0; i < 371; i++) {
+      const inYear = d.startsWith(y), future = d > td, n = cnt[d] || 0;
+      if (inYear && !future) { if (n) { active++; run++; best = Math.max(best, run); } else run = 0; if (d.slice(0, 7) === td.slice(0, 7) && n) month++; }
+      cells += `<i class="ht l${inYear && !future ? lv(n) : 'x'}${d === td ? ' td' : ''}" title="${inYear ? d + ': ' + n + ' done' : ''}"></i>`;
+      d = jrAddDays(d, 1);
+      if (d.slice(0, 4) > y && i % 7 === 6) break;
+    }
+    el.innerHTML = `<div class="card ht-card"><h2><span>Consistency in ${y}</span></h2>
+      <div class="ht-stats"><span><b>${active}</b> days with something done</span><span><b>${best}</b> days in a row at best</span><span><b>${month}</b> days this month</span></div>
+      <div class="ht-scroll" id="htScroll"><div class="ht-grid">${cells}</div></div>
+      <div class="ht-key muted"><span>Less</span><i class="ht l0"></i><i class="ht l1"></i><i class="ht l2"></i><i class="ht l3"></i><i class="ht l4"></i><span>More</span></div></div>`;
+    const sc = $('htScroll'); if (sc) sc.scrollLeft = sc.scrollWidth;
+  }
+
+  // Kids' rewards: every star a boy earns grows the family tree. Spending or resetting stars never shrinks it.
+  const TREE_STAGES = [[0, 'Seed'], [10, 'Sprout'], [30, 'Sapling'], [60, 'Young tree'], [100, 'Big tree'], [160, 'Blossom tree'], [250, 'Fruit tree']];
+  const rwGrown = k => k.grown != null ? +k.grown || 0 : +k.points || 0;
+  function renderTree() {
+    const el = $('rwTree'); if (!el) return;
+    if (ui.tab !== 'rewards') { if (el.innerHTML) el.innerHTML = ''; return; }
+    const d = rwData(), keys = Object.keys(d.kids), per = keys.map(k => [k, rwGrown(d.kids[k])]), total = per.reduce((s, x) => s + x[1], 0);
+    let si = 0; TREE_STAGES.forEach((s, i) => { if (total >= s[0]) si = i; });
+    const next = TREE_STAGES[si + 1];
+    const g = Math.min(1, total / 250), trunkH = 34 + g * 50, cy = 150 - trunkH, r = 26 + g * 34;
+    let crown = '';
+    if (total < 10) crown = `<path d="M90 150v-14" stroke="#7FA672" stroke-width="3" stroke-linecap="round"/><path d="M90 140c-8 0-12-5-12-10 7 0 12 4 12 10zM90 137c7 0 10-5 10-9-6 0-10 4-10 9z" fill="#93B886"/>`;
+    else {
+      crown = `<path d="M90 150V${cy + r * .4}" stroke="#9B7656" stroke-width="${4 + g * 6}" stroke-linecap="round"/>`;
+      [[0, 0, 1], [-.55, .25, .7], [.55, .25, .7], [-.3, -.45, .65], [.32, -.42, .62]].forEach(([dx, dy, s], i) => { if (i < 1 + Math.floor(g * 5)) crown += `<circle cx="${90 + dx * r}" cy="${cy + dy * r}" r="${r * s}" fill="${i % 2 ? '#8DB47F' : '#A2C493'}"/>`; });
+      const fruits = []; per.forEach(([k, n]) => { for (let j = 0; j < Math.min(9, Math.floor(n / 15)); j++) fruits.push(RW_COLOR[k] || '#E89AA8'); });
+      fruits.forEach((c, j) => { const a = j * 2.399, rr = r * (.25 + .6 * ((j * 37) % 10) / 10); crown += `<circle cx="${(90 + Math.cos(a) * rr).toFixed(1)}" cy="${(cy + Math.sin(a) * rr * .8).toFixed(1)}" r="4.2" fill="${c}" stroke="#fff" stroke-width="1.2"/>`; });
+      if (total >= 160) for (let j = 0; j < 10; j++) { const a = j * 1.7 + .4, rr = r * .75; crown += `<circle cx="${(90 + Math.cos(a) * rr).toFixed(1)}" cy="${(cy + Math.sin(a) * rr * .8).toFixed(1)}" r="2.6" fill="#F6C9D6"/>`; }
+    }
+    const span = total < 10 ? 42 : Math.max(46, r * 1.35), top = total < 10 ? 108 : Math.min(cy - r * 1.2, 100), vb = `${(90 - span).toFixed(1)} ${top.toFixed(1)} ${(span * 2).toFixed(1)} ${(162 - top).toFixed(1)}`;
+    el.innerHTML = `<div class="card tree-card"><div class="tree-art"><svg viewBox="${vb}" role="img" aria-label="Family tree, ${TREE_STAGES[si][1]}, ${total} stars grown"><ellipse cx="90" cy="152" rx="70" ry="7" fill="#C9DDB8"/>${crown}</svg></div>
+      <div class="tree-txt"><h2><span>Our <em>tree</em></span></h2><p class="tree-stage">${TREE_STAGES[si][1]} · ${total} stars grown</p>
+      <p class="muted">${next ? `${next[0] - total} more stars until it becomes a ${next[1].toLowerCase()}.` : 'Fully grown. Every new star adds fruit.'}</p>
+      <div class="tree-kids">${per.map(([k, n]) => `<span><i style="background:${RW_COLOR[k] || '#E89AA8'}"></i>${esc(d.kids[k].name)} ${n}</span>`).join('')}</div>
+      <p class="muted tree-note">Each star a parent approves helps it grow. Spending stars or a reset never shrinks it.</p></div></div>`;
+  }
+  function renderMoreLooks() { renderHabits(); renderShelf(); renderHeat(); renderTree(); }
+  function wireMoreLooks() {
+    document.addEventListener('click', e => {
+      const el = e.target.closest('[data-act]'); if (!el) return;
+      const v = el.dataset.v, st = jr();
+      switch (el.dataset.act) {
+        case 'hb-tgl': { const td = today(), hb = Object.assign({}, (st.days[td] || {}).habits || {}); const was = !!hb[v]; if (was) delete hb[v]; else hb[v] = 1; jrSetDay(td, { habits: hb }); if (!was) toast(`${v}: done`, () => { const h2 = Object.assign({}, (jr().days[td] || {}).habits || {}); delete h2[v]; jrSetDay(td, { habits: h2 }); }); break; }
+        case 'bk-tgl': st.books = st.books.map(b => b.id === v ? Object.assign({}, b, { done: !b.done, doneAt: !b.done ? today() : null }) : b); jrSave(); break;
+        case 'bk-add': { const t = ($('bkTitle').value || '').trim(); if (!t) { $('bkTitle').focus(); break; } st.books.push({ id: jrUid(), t: t.slice(0, 100), by: ($('bkBy').value || '').trim().slice(0, 40), done: false, d: today() }); jrSave(); toast(`Added ${t.slice(0, 40)}`); const ti = $('bkTitle'); if (ti) ti.focus(); break; }
+        case 'bk-del': { const b = st.books.find(x => x.id === v); if (!b) break; st.books = st.books.filter(x => x.id !== v); st.gone = st.gone.concat([v]); jrSave(); toast(`Removed ${b.t.slice(0, 40)}`, () => { const s2 = jr(); s2.gone = s2.gone.filter(x => x !== v); s2.books.push(b); jrSave(); }); break; }
+      }
+    });
+    document.addEventListener('keydown', e => { const el = e.target; if (e.key === 'Enter' && el && el.dataset && el.dataset.enter === 'bk-add') { e.preventDefault(); const b = document.querySelector('[data-act="bk-add"]'); if (b) b.click(); } });
+    document.addEventListener('change', e => { const el = e.target; if (el && el.dataset && el.dataset.chg === 'bk-goal') { const n = Math.max(1, Math.min(365, Math.round(+el.value || 12))); const st = jr(); st.set = Object.assign({}, st.set, { bookGoal: n, at: Date.now() }); jrSave(); } });
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) jrLoad(); });
+    jrLoad();
   }
   function renderTabs() {
     if (['reset', 'sync', 'week', 'today'].includes(ui.sub)) { ui.sub = 'plan'; ui.ritual = 'week'; }   // Week now lives in Plan
@@ -9056,7 +9296,8 @@ Rules:
     [/^(week|week view|this week|calendar)$/, 'Week view', 'Plan → Week', () => { ui.tab = 'schedule'; ui.sub = 'plan'; ui.ritual = 'week'; ui.ritualAt = Date.now(); saveUi(); closeCmd(); render(); }],
     [/^(board|kanban|today board)$/, 'Week', 'Plan → Week', () => { ui.tab = 'schedule'; ui.sub = 'plan'; ui.ritual = 'week'; ui.ritualAt = Date.now(); saveUi(); closeCmd(); render(); }],
     [/^(recap|monthly recap)$/, 'Monthly recap', 'Plan → Recap', () => { ui.tab = 'schedule'; ui.sub = 'recap'; saveUi(); closeCmd(); render(); }],
-    [/^((2027 )?journal|trackers?|habits?|sleep|steps|mood|year in pixels|bucket list|reading|book bingo)$/, '2027 Journal', 'Plan → 2027 Journal', () => { ui.tab = 'schedule'; ui.sub = 'plan'; ui.ritual = 'journal'; ui.ritualAt = Date.now(); saveUi(); closeCmd(); render(); }],
+    [/^(reading( shelf)?|books?|bookshelf|my shelf|libby)$/, 'Reading shelf', 'Your books and goal for the year', () => { ui.tab = 'reading'; saveUi(); closeCmd(); render(); window.scrollTo({ top: 0 }); }],
+    [/^((2027 )?journal|trackers?|habits?|sleep|steps|mood|year in pixels|bucket list|book bingo)$/, '2027 Journal', 'Plan → 2027 Journal', () => { ui.tab = 'schedule'; ui.sub = 'plan'; ui.ritual = 'journal'; ui.ritualAt = Date.now(); saveUi(); closeCmd(); render(); }],
     [/^(fridge( sheet)?|print( the)? week)$/, 'Fridge sheet', 'Printable week for the boys', () => { closeCmd(); fridgeSheet(); }],
     [/^(grocer(y|ies)|shopping( list)?|groceries list)$/, 'Grocery', 'Lists by store', () => { ui.tab = 'grocery'; saveUi(); closeCmd(); render(); }],
     [/^(projects?|ideas)$/, 'Projects', 'Projects and ideas', () => { ui.tab = 'projects'; saveUi(); closeCmd(); render(); }],
@@ -9291,7 +9532,7 @@ Rules:
 
   // ---------- wiring ----------
   function wireV2() {
-    wireSwipe(); wireCmd(); wirePnav();
+    wireSwipe(); wireCmd(); wirePnav(); wireMoreLooks();
     // Opening Plan from the tab bar picks the mode that fits the hour.
     // Capture phase: runs before the original handlers.
     document.addEventListener('click', e => {
