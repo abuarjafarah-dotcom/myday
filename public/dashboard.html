@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..600&display=swap">
-<script>/* Look (Original, Soft planner, Garden) before first paint */ try{var lk=(JSON.parse(localStorage.getItem('fmd4-ui')||'{}').look)||'planner';if(lk!=='original')document.documentElement.setAttribute('data-look',lk);}catch(e){}</script>
+<script>/* Look (Original, Soft planner, Garden) before first paint */ try{var lk=(JSON.parse(localStorage.getItem('fmd4-ui')||'{}').look)||'original';if(lk!=='original')document.documentElement.setAttribute('data-look',lk);}catch(e){}</script>
 <link rel="manifest" href="/manifest.json">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -1964,6 +1964,7 @@ body.art-lock { overflow: hidden; }
       <button class="rit-mode" role="tab" data-act="ritual" data-mode="tax"><b>Tax</b></button>
       <button class="rit-mode" role="tab" data-act="ritual" data-mode="road" aria-label="Mom Mastery Road"><b>Mastery Road</b></button>
       <button class="rit-mode" role="tab" data-act="ritual" data-mode="journal"><b>2027 Journal</b></button>
+      <button class="rit-mode" type="button" data-act="pnav" data-go="reading"><b>Reading shelf</b></button>
     </div>
     <div id="cookNudge"></div>
     <div id="ritualDay" class="rit-panel">
@@ -3077,7 +3078,7 @@ body.art-lock { overflow: hidden; }
     }).join('');
   }
   // ---------- Looks + side menu (Soft planner and Garden; Original keeps the bottom tabs) ----------
-  const curLook = () => ['original', 'planner', 'garden'].includes(ui.look) ? ui.look : 'planner';
+  const curLook = () => ['original', 'planner', 'garden'].includes(ui.look) ? ui.look : 'original';
   const PN_TITLES = { dayplan: 'Your <em>day</em>', evening: 'Wrap <em>up</em>', week: 'This <em>week</em>', recap: 'Your <em>month</em>', cook: 'Your <em>recipes</em>', grocery: 'Grocery <em>list</em>', projects: 'Your <em>projects</em>', rewards: 'Kids\' <em>rewards</em>', road: 'Mastery <em>road</em>', journal: '2027 <em>journal</em>', reading: 'Reading <em>shelf</em>', tax: 'Tax <em>tracker</em>' };
   function pnView() {
     if (ui.tab !== 'schedule') return ui.tab;
