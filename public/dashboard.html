@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..600&family=Archivo:wdth,wght@112,800;112,900&family=DM+Sans:opsz,wght@9..40,400;9..40,600;9..40,700&display=swap">
-<script>/* Look (Original, Soft planner, Garden) before first paint */ try{var lk=(JSON.parse(localStorage.getItem('fmd4-ui')||'{}').look)||'original';if(lk!=='original')document.documentElement.setAttribute('data-look',lk);}catch(e){}</script>
+<script>/* Look before first paint; ?look=wrapped (or planner, garden, original) switches and saves it */ try{var u=JSON.parse(localStorage.getItem('fmd4-ui')||'{}'),q=new URLSearchParams(location.search).get('look');if(q&&/^(original|planner|garden|wrapped)$/.test(q)){u.look=q;localStorage.setItem('fmd4-ui',JSON.stringify(u));}var lk=u.look||'original';if(lk!=='original')document.documentElement.setAttribute('data-look',lk);}catch(e){}</script>
 <link rel="manifest" href="/manifest.json">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
