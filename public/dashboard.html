@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#F8F7F4">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..600&family=Archivo:wdth,wght@112,800;112,900&family=DM+Sans:opsz,wght@9..40,400;9..40,600;9..40,700&display=swap">
 <script>/* Look (Original, Soft planner, Garden) before first paint */ try{var lk=(JSON.parse(localStorage.getItem('fmd4-ui')||'{}').look)||'original';if(lk!=='original')document.documentElement.setAttribute('data-look',lk);}catch(e){}</script>
 <link rel="manifest" href="/manifest.json">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -1610,7 +1610,37 @@ body.art-lock { overflow: hidden; }
   --pl-shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 12px 32px rgba(0, 0, 0, .28); --pl-shadow-sm: 0 1px 2px rgba(0, 0, 0, .3), 0 4px 14px rgba(0, 0, 0, .25);
   --pl-paper: linear-gradient(165deg, #151B15 0%, #18211A 50%, #131713 100%);
 }
-:root[data-look] { background: var(--bg) var(--pl-paper) fixed; }
+:root[data-look="wrapped"] {
+  --accent: #2338FF; --on-accent: #FFFFFF; --now: #111111;
+  --primary: #111111; --text: #111111; --body: #1E1A22; --muted: #5E5566; --faint: #7D7485;
+  --border: #EEDFCB; --hair: #F4E8D8; --bg: #FFF8EF; --card: #FFFFFF; --soft: #FFF0DC; --chip: #FFE9A3;
+  --serif: "Archivo", "Arial Black", Impact, sans-serif;
+  --pl-em: #FF5A4E; --pl-ink: #2B0F3F; --pl-on-ink: #FFFFFF; --pl-line: rgba(43, 15, 63, .08); --pl-glass: #2B0F3F;
+  --pl-shadow: 0 2px 0 rgba(43, 15, 63, .06), 0 14px 30px rgba(43, 15, 63, .08);
+  --pl-shadow-sm: 0 2px 0 rgba(43, 15, 63, .06), 0 6px 14px rgba(43, 15, 63, .08);
+  --pl-paper: radial-gradient(circle at 104% -4%, #FFD23F 0 180px, transparent 181px), radial-gradient(circle at -6% 108%, #A6F2CF 0 150px, transparent 151px), linear-gradient(#FFF8EF, #FFF8EF);
+}
+@media (prefers-color-scheme: dark) {
+  :root[data-look="wrapped"]:not([data-theme="light"]) {
+  --accent: #FFD23F; --on-accent: #111111; --now: #FFFFFF;
+  --primary: #FFFFFF; --text: #FFFFFF; --body: #F2EAF7; --muted: #C9B8D6; --faint: #A897B6;
+  --border: #45235E; --hair: #3A1C50; --bg: #1C0A2A; --card: #2B0F3F; --soft: #35164D; --chip: #45235E;
+  --serif: "Archivo", "Arial Black", Impact, sans-serif;
+  --pl-em: #FF5A4E; --pl-ink: #FFD23F; --pl-on-ink: #111111; --pl-line: rgba(255, 255, 255, .08); --pl-glass: #12061C;
+  --pl-shadow: 0 2px 0 rgba(0, 0, 0, .3), 0 14px 30px rgba(0, 0, 0, .3); --pl-shadow-sm: 0 2px 0 rgba(0, 0, 0, .3), 0 6px 14px rgba(0, 0, 0, .25);
+  --pl-paper: radial-gradient(circle at 104% -4%, #2338FF 0 180px, transparent 181px), linear-gradient(#1C0A2A, #1C0A2A);
+  }
+}
+:root[data-look="wrapped"][data-theme="dark"], :root[data-look="wrapped"][data-night="1"]:not([data-theme="light"]) {
+  --accent: #FFD23F; --on-accent: #111111; --now: #FFFFFF;
+  --primary: #FFFFFF; --text: #FFFFFF; --body: #F2EAF7; --muted: #C9B8D6; --faint: #A897B6;
+  --border: #45235E; --hair: #3A1C50; --bg: #1C0A2A; --card: #2B0F3F; --soft: #35164D; --chip: #45235E;
+  --serif: "Archivo", "Arial Black", Impact, sans-serif;
+  --pl-em: #FF5A4E; --pl-ink: #FFD23F; --pl-on-ink: #111111; --pl-line: rgba(255, 255, 255, .08); --pl-glass: #12061C;
+  --pl-shadow: 0 2px 0 rgba(0, 0, 0, .3), 0 14px 30px rgba(0, 0, 0, .3); --pl-shadow-sm: 0 2px 0 rgba(0, 0, 0, .3), 0 6px 14px rgba(0, 0, 0, .25);
+  --pl-paper: radial-gradient(circle at 104% -4%, #2338FF 0 180px, transparent 181px), linear-gradient(#1C0A2A, #1C0A2A);
+}
+:root[data-look] { background-color: var(--bg); background-image: var(--pl-paper); background-attachment: fixed; }
 :root[data-look] body { background: transparent; }
 
 /* titles: big serif, one italic word in rose */
@@ -1711,13 +1741,14 @@ body.art-lock { overflow: hidden; }
 }
 @media (prefers-reduced-motion: reduce) { :root[data-look] .pnav, :root[data-look] .pscrim, :root[data-look] .pn-item { transition: none !important; } }
 :root[data-look] body[data-cap="survival"] .pn-item[data-go="projects"] { display: none; }
-:root[data-look] .pn-looks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; padding: 4px 2px 2px; }
+:root[data-look] .pn-looks { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; padding: 4px 2px 2px; }
 :root[data-look] .pn-look { display: flex; flex-direction: column; align-items: center; gap: 5px; min-height: 60px; padding: 8px 2px; border: 0; border-radius: 14px; background: none; color: var(--muted); font: inherit; font-size: 0.6875rem; line-height: 1.2; text-align: center; cursor: pointer; }
 :root[data-look] .pn-look i { width: 24px; height: 24px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .08), 0 2px 6px rgba(0, 0, 0, .08); }
 :root[data-look] .pn-look .lk-o { background: linear-gradient(135deg, #F5EFE4 50%, #5D6635 50%); }
 :root[data-look] .pn-look .lk-p { background: radial-gradient(circle at 35% 30%, #FBE3EA, #C97C97 70%, #9B4565); }
 :root[data-look] .pn-look .lk-g { background: radial-gradient(circle at 35% 30%, #E6F0DA, #9CBD8A 65%, #5E7D5B); }
 :root[data-look] .pn-look[aria-pressed="true"] { background: var(--card); color: var(--text); font-weight: 600; box-shadow: var(--pl-shadow-sm); }
+:root[data-look] .pn-look .lk-w { background: conic-gradient(#2338FF 0 25%, #FFD23F 0 50%, #FF5A4E 0 75%, #2B0F3F 0); }
 
 :root:not([data-look]) .ptop, :root:not([data-look]) .pnav, :root:not([data-look]) .pscrim, :root:not([data-look]) .pv-title { display: none; }
 .ghero { display: none; }
@@ -1730,6 +1761,46 @@ body.art-lock { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) { :root[data-look="garden"] .gf-new { animation: none; } }
 :root[data-look="garden"] .card, :root[data-look="garden"] .info-strip { border-radius: 24px; }
 :root[data-look="garden"] .headline, :root[data-look="garden"] .pv-title { font-weight: 300; }
+
+/* ---- Wrapped look (Jan 2027): cobalt, sunflower, coral and plum; bold wide numbers; rounded white tiles ---- */
+:root[data-look="wrapped"] body { font-family: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+:root[data-look="wrapped"] .headline, :root[data-look="wrapped"] .pv-title { font-family: "Archivo", "Arial Black", Impact, sans-serif; font-stretch: 112%; font-weight: 900; letter-spacing: -.02em; line-height: 1; font-size: clamp(2.25rem, 6vw, 3.5rem); }
+:root[data-look="wrapped"] .headline em, :root[data-look="wrapped"] .pv-title em, :root[data-look="wrapped"] .pn-brand em, :root[data-look="wrapped"] .pt-brand em { font-style: normal; font-weight: 900; color: var(--pl-em); }
+:root[data-look="wrapped"] .headline .l2 { font-family: "DM Sans", sans-serif; font-weight: 600; color: var(--muted); }
+:root[data-look="wrapped"] .card h2, :root[data-look="wrapped"] .card h3, :root[data-look="wrapped"] .pn-brand, :root[data-look="wrapped"] .pt-brand { font-family: "Archivo", "Arial Black", sans-serif; font-stretch: 112%; font-weight: 800; letter-spacing: -.01em; }
+:root[data-look="wrapped"] .card, :root[data-look="wrapped"] .info-strip { border-radius: 22px; border: 0; }
+:root[data-look="wrapped"] .btn-add, :root[data-look="wrapped"] .mini.primary { background: var(--pl-em); color: #fff; border-color: var(--pl-em); box-shadow: none; font-weight: 700; }
+:root[data-look="wrapped"] .rit-mode.on { background: #FFD23F; color: #111; }
+/* side menu: a plum slab with a sunflower pill for where you are */
+:root[data-look="wrapped"] .pnav { background: #2B0F3F; border-color: transparent; color: #fff; }
+:root[data-look="wrapped"] .pn-brand { color: #fff; }
+:root[data-look="wrapped"] .pn-brand em { color: #FFD23F; }
+:root[data-look="wrapped"] .pn-close { color: rgba(255, 255, 255, .75); }
+:root[data-look="wrapped"] .pn-add { background: #FF5A4E; color: #fff; box-shadow: none; }
+:root[data-look="wrapped"] .pn-group { color: rgba(255, 255, 255, .6); }
+:root[data-look="wrapped"] .pn-item { color: #fff; }
+:root[data-look="wrapped"] .pn-item svg { color: rgba(255, 255, 255, .7); }
+:root[data-look="wrapped"] .pn-item:hover { background: rgba(255, 255, 255, .08); }
+:root[data-look="wrapped"] .pn-item[aria-current="page"] { background: #FFD23F; color: #111; box-shadow: none; }
+:root[data-look="wrapped"] .pn-item[aria-current="page"] svg { color: #111; }
+:root[data-look="wrapped"] .pn-count { background: #FF5A4E; color: #fff; }
+:root[data-look="wrapped"] .pn-look { color: rgba(255, 255, 255, .75); }
+:root[data-look="wrapped"] .pn-look[aria-pressed="true"] { background: #fff; color: #111; }
+:root[data-look="wrapped"] .pt-menu { background: #2B0F3F; color: #fff; border-color: transparent; }
+:root[data-look="wrapped"] .cmd-pill { background: var(--card); }
+/* big bold numbers */
+:root[data-look="wrapped"] .ht-stats b, :root[data-look="wrapped"] .tree-stage, :root[data-look="wrapped"] .bk-goal h2 .muted { font-family: "Archivo", "Arial Black", sans-serif; font-stretch: 112%; font-weight: 900; }
+:root[data-look="wrapped"] .ht-stats b { font-size: 1.75rem; color: var(--accent); display: block; line-height: 1; }
+:root[data-look="wrapped"] .ht-stats span { display: flex; flex-direction: column; gap: 2px; }
+:root[data-look="wrapped"] .bk-bar i { background: #FF5A4E; }
+:root[data-look="wrapped"] .bk-shelf { background-color: #FFF0DC; }
+/* habit tiles in the Wrapped colors */
+:root[data-look="wrapped"] .hb-tile { border-radius: 22px; }
+:root[data-look="wrapped"] .hb-tile:nth-child(8n+1) { --hb: #8FD3FF !important; } :root[data-look="wrapped"] .hb-tile:nth-child(8n+2) { --hb: #FFD23F !important; }
+:root[data-look="wrapped"] .hb-tile:nth-child(8n+3) { --hb: #FF9AD1 !important; } :root[data-look="wrapped"] .hb-tile:nth-child(8n+4) { --hb: #A6F2CF !important; }
+:root[data-look="wrapped"] .hb-tile:nth-child(8n+5) { --hb: #FFB8A8 !important; } :root[data-look="wrapped"] .hb-tile:nth-child(8n+6) { --hb: #C7CDFF !important; }
+:root[data-look="wrapped"] .hb-tile:nth-child(8n+7) { --hb: #FFE38A !important; } :root[data-look="wrapped"] .hb-tile:nth-child(8n+8) { --hb: #D9C2F0 !important; }
+:root[data-look="wrapped"] .hb-name { font-family: "Archivo", sans-serif; font-weight: 800; color: #111; }
 
 /* ---- extras: habit tiles, reading shelf, heatmap, tree (all looks) ---- */
 .hb-card h2 { align-items: baseline; }
@@ -1824,6 +1895,7 @@ body.art-lock { overflow: hidden; }
     <button type="button" class="pn-look" data-act="set-look" data-look="original" aria-pressed="false"><i class="lk-o"></i>Original</button>
     <button type="button" class="pn-look" data-act="set-look" data-look="planner" aria-pressed="false"><i class="lk-p"></i>Soft planner</button>
     <button type="button" class="pn-look" data-act="set-look" data-look="garden" aria-pressed="false"><i class="lk-g"></i>Garden</button>
+    <button type="button" class="pn-look" data-act="set-look" data-look="wrapped" aria-pressed="false"><i class="lk-w"></i>Wrapped</button>
   </div>
 </nav>
 <header class="header">
@@ -3078,7 +3150,7 @@ body.art-lock { overflow: hidden; }
     }).join('');
   }
   // ---------- Looks + side menu (Soft planner and Garden; Original keeps the bottom tabs) ----------
-  const curLook = () => ['original', 'planner', 'garden'].includes(ui.look) ? ui.look : 'original';
+  const curLook = () => ['original', 'planner', 'garden', 'wrapped'].includes(ui.look) ? ui.look : 'original';
   const PN_TITLES = { dayplan: 'Your <em>day</em>', evening: 'Wrap <em>up</em>', week: 'This <em>week</em>', recap: 'Your <em>month</em>', cook: 'Your <em>recipes</em>', grocery: 'Grocery <em>list</em>', projects: 'Your <em>projects</em>', rewards: 'Kids\' <em>rewards</em>', road: 'Mastery <em>road</em>', journal: '2027 <em>journal</em>', reading: 'Reading <em>shelf</em>', tax: 'Tax <em>tracker</em>' };
   function pnView() {
     if (ui.tab !== 'schedule') return ui.tab;
@@ -7825,7 +7897,7 @@ Rules:
         <p class="muted">Quiet from 9 PM to 5 AM, except the wind-down. Over the limit, extras wait in the app.</p></div>
       <div class="set-sec"><div class="set-h">Display</div>
         <div class="set-grid">
-          <label>Look<select data-ui="look">${[['original', 'Original'], ['planner', 'Soft planner'], ['garden', 'Garden']].map(([v, l]) => `<option value="${v}" ${curLook() === v ? 'selected' : ''}>${l}</option>`).join('')}</select></label>
+          <label>Look<select data-ui="look">${[['original', 'Original'], ['planner', 'Soft planner'], ['garden', 'Garden'], ['wrapped', 'Wrapped']].map(([v, l]) => `<option value="${v}" ${curLook() === v ? 'selected' : ''}>${l}</option>`).join('')}</select></label>
           <label>Theme on this phone<select data-ui="theme">${[['auto', 'Match phone'], ['light', 'Light'], ['dark', 'Dark']].map(([v, l]) => `<option value="${v}" ${(ui.theme || 'auto') === v ? 'selected' : ''}>${l}</option>`).join('')}</select></label>
         </div>
         <label class="set-row"><input type="checkbox" data-ui="night" ${ui.night !== false ? 'checked' : ''}><span><b>Night layout, 8 PM to 4 AM</b><span class="muted">Darker, larger text, only what’s left tonight.</span></span></label>
