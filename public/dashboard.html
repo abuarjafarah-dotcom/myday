@@ -1934,8 +1934,8 @@ body.art-lock { overflow: hidden; }
       <summary class="log-sum"><span>Daily log</span><span class="log-tog muted"></span></summary>
       <iframe src="/journal.html?view=log" title="Log today" loading="lazy" style="display:block;width:100%;height:360px;border:0;background:transparent"></iframe>
     </details>
-    <script>(function(){var b=document.getElementById('logBox');if(!b)return;try{if(localStorage.getItem('fmd4-logOpen')==='0')b.open=false;}catch(e){}
-      b.addEventListener('toggle',function(){try{localStorage.setItem('fmd4-logOpen',b.open?'1':'0');}catch(e){}});})();</script>
+    <script>(function(){var b=document.getElementById('logBox');if(!b)return;try{if(localStorage.getItem('fmd4-logOpen2')!=='1')b.open=false;}catch(e){}
+      b.addEventListener('toggle',function(){try{localStorage.setItem('fmd4-logOpen2',b.open?'1':'0');}catch(e){}});})();</script>
     <details class="card h-today ab-add">
       <summary><span>+ Add a timed block</span></summary>
       <div class="ab-body">
@@ -1957,7 +1957,7 @@ body.art-lock { overflow: hidden; }
       </div>
     </details>
     <div id="assistBox" class="h-assist"></div>
-    <div id="nowBox" class="h-now"></div>
+    <details class="card fold h-now" data-fold="now" id="nowFold"><summary><span>Right now</span></summary><div class="fold-body"><div id="nowBox"></div></div></details>
     <div class="card dump h-dump">
       <h2 class="sr-only">Brain dump</h2>
       <div class="dump-field">
@@ -1981,7 +1981,7 @@ body.art-lock { overflow: hidden; }
     <div id="carryBox" class="h-carry"></div>
   </div>
   <div class="home-side">
-    <div id="fitBox" class="h-fit"></div>
+    <details class="card fold h-fit" data-fold="fit" id="fitFold"><summary><span>Fitbit</span></summary><div class="fold-body"><div id="fitBox"></div></div></details>
     <details class="card fold h-more" data-fold="more">
       <summary><span>More</span><span class="count" id="moreCount"></span></summary>
       <div class="fold-body more-list">
@@ -2014,10 +2014,10 @@ body.art-lock { overflow: hidden; }
         </details>
       </div>
     </details>
-    <div class="card h-video dayvid">
+    <details class="card fold h-video dayvid" data-fold="kvideo"><summary><span>Kids' video prompt</span></summary><div class="fold-body">
       <button type="button" class="btn-add" data-act="day-video">🎬 Copy today's kids prompt for Gemini video</button>
       <p class="muted ab-hint">Copies a prompt built from today's kids' tasks. Paste it into Gemini to make a short video of the day.</p>
-    </div>
+    </div></details>
   </div>
 </section>
 
@@ -3315,11 +3315,11 @@ body.art-lock { overflow: hidden; }
     const el = $('habitBox'); if (!el) return;
     const st = jr(), td = today(), hb = (st.days[td] || {}).habits || {}, names = st.set.habits;
     const n = names.filter(x => hb[x]).length;
-    el.innerHTML = `<div class="card hb-card"><h2><span>Habits <span class="muted hb-sub">${n} of ${names.length} done</span></span></h2>
+    el.innerHTML = `<details class="card fold hb-card" data-fold="habits"${ui.open['fold-habits'] ? ' open' : ''}><summary><span>Habits</span><span class="count">${n} of ${names.length}</span></summary><div class="fold-body">
       <div class="hb-grid">${names.map((x, i) => { const on = !!hb[x], s = hbStreak(st, x); return `<button type="button" class="hb-tile${on ? ' on' : ''}" data-act="hb-tgl" data-v="${esc(x)}" aria-pressed="${on}" style="--hb:${HB_TINT[i % 8]}">
         <span class="hb-top"><span class="hb-chk" aria-hidden="true">${on ? '✓' : ''}</span>${s ? `<span class="hb-fl">🔥 ${s}</span>` : ''}</span>
         <span class="hb-name">${esc(x)}</span><span class="hb-flower">${hbFlower(i, on)}</span></button>`; }).join('')}</div>
-      <p class="muted hb-foot">Tap a habit when it's done. Rename them in 2027 Journal settings.</p></div>`;
+      <p class="muted hb-foot">Tap a habit when it's done. Rename them in 2027 Journal settings.</p></div></details>`;
   }
 
   // Reading shelf: books on wooden shelves and a goal for the year. Added by hand (Libby can't share loans with other apps).
@@ -3390,7 +3390,9 @@ body.art-lock { overflow: hidden; }
       <div class="tree-kids">${per.map(([k, n]) => `<span><i style="background:${RW_COLOR[k] || '#E89AA8'}"></i>${esc(d.kids[k].name)} ${n}</span>`).join('')}</div>
       <p class="muted tree-note">Each star a parent approves helps it grow. Spending stars or a reset never shrinks it.</p></div></div>`;
   }
-  function renderMoreLooks() { renderHabits(); renderShelf(); renderHeat(); renderTree(); }
+  // Today's folds (Jan 2027): hide a fold whose card has nothing to show right now.
+  function foldEmpties() { [['nowBox', 'nowFold'], ['fitBox', 'fitFold']].forEach(([b, f]) => { const box = $(b), fold = $(f); if (box && fold) fold.hidden = !box.innerHTML.trim(); }); }
+  function renderMoreLooks() { renderHabits(); renderShelf(); renderHeat(); renderTree(); foldEmpties(); }
   function wireMoreLooks() {
     document.addEventListener('click', e => {
       const el = e.target.closest('[data-act]'); if (!el) return;
